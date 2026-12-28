@@ -9,8 +9,14 @@ are *not assessable*, which is not the same as discordant.
 
 ``events`` datasets use the AAMOS-00 configurations and one of its worlds
 (default: the main analysis). ``paired`` datasets have one configuration per
-``round_to`` step. AAMOS-00 run through here reproduces its committed main
+``round_to`` step. AAMOS-00 run through here reproduces its committed
 results exactly (``tests/test_datasets.py``).
+
+``score`` picks the main score or one of two sensitivity checks (:data:`SCORES`):
+``wide`` adds the last 48 h and the 24 h ending a day before the answer
+(``events`` only); ``mean`` averages instead of taking the median. A mean cannot
+hold a perfect correlation, whose Fisher Z is infinite, so it leaves those out,
+as it does for AAMOS-00.
 
 One person is processed at a time and only one summary number per permutation
 is kept, so memory does not grow with the cohort.
@@ -32,12 +38,12 @@ from .configs import generate_param_combinations
 from .datasets import REPORT_VALUE, Dataset, DatasetSettings
 from .null_schemes import block_length_for
 from .pipeline import world_frames
-from .summary import ALPHA, DEFAULT_THRESHOLD, PRIMARY, permutation_p_values
+from .summary import ALPHA, DEFAULT_THRESHOLD, MEAN_SPEC, PRIMARY, WIDE_SPEC, SummarySpec, permutation_p_values
 from .worlds import PRIMARY_WORLD, WorldSpec, as_world
 
 CONCORDANT, NOT_CONCORDANT, NOT_ASSESSABLE = "concordant", "not concordant", "not assessable"
 MIN_PERMUTATIONS = 10_000
-NULL_COLUMN = f"null_{PRIMARY.measure}_z"
+SCORES: Dict[str, SummarySpec] = {"main": PRIMARY, "wide": WIDE_SPEC, "mean": MEAN_SPEC}
 PERMUTATIONS_PER_PERSON = 100   # five times the 1 / (alpha / n) a Bonferroni decision needs at all
 
 
@@ -55,37 +61,38 @@ def _paired_tables(s: DatasetSettings, key: int, rep: pd.DataFrame, dev: pd.Data
     return tables, np.arange(len(m)), r, list(per_config)
 
 
-def _events_tables(key: int, rep: pd.DataFrame, dev: pd.DataFrame, world: WorldSpec):
+def _events_tables(key: int, rep: pd.DataFrame, dev: pd.DataFrame, world: WorldSpec, spec: SummarySpec):
     q, inh, span = world_frames(world, rep, dev, key)
     if span is None or len(q) == 0:
         return None
     tables = engine.precompute_patient(key, q, inh, generate_param_combinations(), world=world)
-    return tables, engine.chronological_order(q), q[REPORT_VALUE].to_numpy(float), PRIMARY.config_indices_in(world.absence_case)
+    return tables, engine.chronological_order(q), q[REPORT_VALUE].to_numpy(float), spec.config_indices_in(world.absence_case)
 
 
 def _person(job: Tuple) -> Dict:
     """One person's observed Z and null summary. Runs in a worker process, so it sets the definitions itself."""
-    s, key, rep, dev, world_id, n_perm, seed = job
+    s, key, rep, dev, world_id, spec, n_perm, seed = job
     world = as_world(world_id)
-    out = {"user_key": key, "n_answers": len(rep), "n_used": 0, "observed_z": np.nan, "n_configs": 0,
+    out = {"user_key": key, "n_answers": len(rep), "n_used": 0, "observed_z": np.nan, "n_configs": 0, "n_perfect": 0,
            "block_length": None, "attainable_p": np.nan, "null": None}
     with definitions.use_definitions(replace(definitions.CURRENT, self_report_top_code=s.top_answer)):
-        built = _paired_tables(s, key, rep, dev, world) if s.kind == "paired" else _events_tables(key, rep, dev, world)
+        built = _paired_tables(s, key, rep, dev, world) if s.kind == "paired" else _events_tables(key, rep, dev, world, spec)
         if built is None or built[0].n_rows == 0:
             return out
         tables, order, values, configs = built
         out["n_used"] = tables.n_rows
         z = engine.run_patient(tables, np.arange(tables.n_rows, dtype=np.intp)[None, :], [-1], configs)["spearman_z"]
-        z = keep_perfect(z[z.notna()])
+        out["n_perfect"] = int(np.isinf(z).sum())
+        z = keep_perfect(z[z.notna()]) if spec.perfect == "keep" else z[np.isfinite(z)]
         out["n_configs"] = len(z)
         if len(z) == 0:
             return out
-        out["observed_z"] = float(z.median())
+        out["observed_z"] = float(getattr(z, spec.measure)())
         out["block_length"] = block_length_for(world.null_scheme, tables.n_rows)
         parts = []
         for part, out["attainable_p"] in engine.iter_block_null(tables, order, values, range(n_perm), seed, out["block_length"],
                                                                 config_indices=configs):
-            parts.append(null_from_per_config(part, perfect=PRIMARY.perfect)[["patient_id", "permutation_idx", "n_valid_configs", NULL_COLUMN]])
+            parts.append(null_from_per_config(part, perfect=spec.perfect)[["patient_id", "permutation_idx", "n_valid_configs", f"null_{spec.measure}_z"]])
         out["null"] = pd.concat(parts, ignore_index=True)
     return out
 
@@ -94,6 +101,7 @@ def run_dataset(
     dataset: Dataset,
     *,
     world: "WorldSpec | str" = PRIMARY_WORLD,
+    score: str = "main",
     groups: Optional[Sequence[str]] = None,
     n_perm: Optional[int] = None,
     seed: int = 42,
@@ -101,11 +109,15 @@ def run_dataset(
     threshold: float = DEFAULT_THRESHOLD,
 ) -> pd.DataFrame:
     """One row per person: agreement, p-values and status. Groups are analysed separately."""
-    s, w = dataset.settings, as_world(world)
+    if score not in SCORES:
+        raise ValueError(f"score must be one of {tuple(SCORES)}, got {score!r}")
+    s, w, spec = dataset.settings, as_world(world), SCORES[score]
     if block_length_for(w.null_scheme, 1) is None:
         raise ValueError("datasets are run with the block-permutation test; use a world with __null=block")
     if s.kind == "paired" and w != PRIMARY_WORLD:
         raise ValueError("worlds describe how device events are read; a paired dataset has none")
+    if s.kind == "paired" and score == "wide":
+        raise ValueError("a paired dataset has one value per night and no windows, so there are no wider ones")
     tables: List[pd.DataFrame] = []
     for group in groups or dataset.group_names():
         people = dataset.people[dataset.people["group"] == group]
@@ -114,7 +126,7 @@ def run_dataset(
             raise ValueError(f"{n} permutations cannot give a significant result for {len(people)} people; "
                              f"use at least {permutations_needed(len(people))}")
         jobs = [(s, int(k), dataset.report[dataset.report.user_key == k].drop(columns="group"),
-                 dataset.device[dataset.device.user_key == k], w.world_id, n, seed) for k in people["user_key"]]
+                 dataset.device[dataset.device.user_key == k], w.world_id, spec, n, seed) for k in people["user_key"]]
         if workers > 1:
             with ProcessPoolExecutor(workers) as ex:
                 done = list(ex.map(_person, jobs))
@@ -124,7 +136,7 @@ def run_dataset(
         nulls = [r["null"] for r in done if r["null"] is not None]
         columns = ["p_value", "p_bonferroni", "null_mean", "null_std", "resampling_risk", "n_patients_bonferroni"]
         if nulls:
-            p = permutation_p_values(t["observed_z"], pd.concat(nulls, ignore_index=True), null_column=NULL_COLUMN).set_index("patient_id")
+            p = permutation_p_values(t["observed_z"], pd.concat(nulls, ignore_index=True), null_column=f"null_{spec.measure}_z").set_index("patient_id")
             t = t.join(p[columns])
         else:
             t[columns] = np.nan
@@ -133,7 +145,8 @@ def run_dataset(
         t["status"] = np.where(concordant, CONCORDANT, np.where(reachable, NOT_CONCORDANT, NOT_ASSESSABLE))
         t["reason"] = np.where(t["status"] != NOT_ASSESSABLE, "", np.where(
             t["n_used"] < 3, "fewer than 3 usable answers", np.where(
-                t["observed_z"].isna(), "device or answers never vary", "too few answers to reach significance")))
+                t["observed_z"].notna(), "too few answers to reach significance", np.where(
+                    t["n_perfect"] > 0, "every analysis matches perfectly, which a mean cannot use", "device or answers never vary"))))
         t["n_permutations"] = n
         tables.append(people.set_index("user_key")[["person", "group"]].join(t).reset_index())
     return pd.concat(tables, ignore_index=True)

@@ -7,10 +7,10 @@ import pandas as pd
 import pytest
 
 from aamos_concordance import pipeline, summary as summary_module
-from aamos_concordance.dataset_run import CONCORDANT, NOT_ASSESSABLE, NOT_CONCORDANT, describe, permutations_needed, run_dataset
+from aamos_concordance.dataset_run import CONCORDANT, NOT_ASSESSABLE, NOT_CONCORDANT, SCORES, describe, permutations_needed, run_dataset
 from aamos_concordance.datasets import SETTINGS_DIR, Columns, DatasetError, DatasetSettings, load_dataset, read_settings
 from aamos_concordance.definitions import CURRENT
-from aamos_concordance.summary import PRIMARY, select
+from aamos_concordance.summary import MEAN_SPEC, PRIMARY, WIDE_SPEC, select
 from aamos_concordance.worlds import PRIMARY_WORLD, world_dir
 
 # --------------------------------------------------------------------------
@@ -81,13 +81,14 @@ def test_aamos_settings_say_what_the_code_already_assumes():
     assert s.top_answer == CURRENT.self_report_top_code and not s.unfinished
 
 
-def test_aamos_through_the_new_path_reproduces_the_committed_main_result(data_dir):
-    r = run_dataset(load_dataset(read_settings("aamos00"), data_dir), workers=4).set_index("user_key")
-    c = select(pd.read_csv(world_dir(PRIMARY_WORLD) / "summary.csv"), PRIMARY).set_index("patient_id")
+@pytest.mark.parametrize("score, concordant", [("main", [190, 294, 473, 702]), ("wide", [190, 294, 473, 702]), ("mean", [190, 473, 702])])
+def test_aamos_through_the_new_path_reproduces_the_committed_results(data_dir, score, concordant):
+    r = run_dataset(load_dataset(read_settings("aamos00"), data_dir), score=score, workers=4).set_index("user_key")
+    c = select(pd.read_csv(world_dir(PRIMARY_WORLD) / "summary.csv"), SCORES[score]).set_index("patient_id")
     r = r.loc[c.index]
     for col in ("observed_z", "p_value", "p_bonferroni", "null_mean", "null_std", "attainable_p", "resampling_risk"):
         assert np.allclose(r[col].astype(float), c[col], rtol=0, atol=1e-12), col
-    assert r.index[r.status == CONCORDANT].tolist() and sorted(r.index[r.status == CONCORDANT]) == [190, 294, 473, 702]
+    assert sorted(r.index[r.status == CONCORDANT]) == concordant
     assert sorted(r.index[r.status == NOT_ASSESSABLE]) == [328, 398, 454, 917]
 
 
@@ -124,6 +125,36 @@ def test_sleep_study_in_mixed_units_with_two_arms(tmp_path):
     assert (r.n_used <= r.n_answers).all() and (r.block_length == 4).all()    # only nights with both records
     d = describe(r).set_index("group")
     assert d.loc["control", "concordant"] == 3 and d.loc["control", "share_low"] < 0.5 < d.loc["control", "share_high"]
+
+
+def test_sensitivity_scores(tmp_path):
+    assert SCORES == {"main": PRIMARY, "wide": WIDE_SPEC, "mean": MEAN_SPEC}
+    inhaler = load_dataset(write_inhaler_study(tmp_path, n_people=4), tmp_path)
+    main, wide, mean = (run_dataset(inhaler, n_perm=500, score=k) for k in SCORES)
+    pd.testing.assert_frame_equal(main, run_dataset(inhaler, n_perm=500))         # main is the default
+    assert (wide.n_configs > main.n_configs).all() and (wide.observed_z != main.observed_z).all()
+    # exact reporters have perfect windows: the median counts them, the mean leaves them out
+    assert (mean.n_configs + mean.n_perfect == main.n_configs).all() and (mean.n_perfect[::2] > 0).all()
+    with pytest.raises(ValueError, match="score must be one of"):
+        run_dataset(inhaler, score="best")
+
+
+def test_mean_score_for_a_paired_study(tmp_path):
+    s = write_sleep_study(tmp_path, n_people=4)
+    q, f = pd.read_csv(tmp_path / "diary.csv"), pd.read_csv(tmp_path / "fitbit.csv")
+    f["tst_min"] = np.where(f.id == 1, f.id * 300 + f.night, f.tst_min)           # person 1: diary = device, every night
+    q = q.merge(f, on=["id", "night"], how="left")
+    q["tst_diary"] = np.where((q.id == 1) & q.tst_min.notna(), q.tst_min / 60, q.tst_diary)
+    q.drop(columns="tst_min").to_csv(tmp_path / "diary.csv", index=False)
+    f.to_csv(tmp_path / "fitbit.csv", index=False)
+    ds = load_dataset(s, tmp_path)
+    main, mean = (run_dataset(ds, n_perm=1000, score=k).set_index("person") for k in ("main", "mean"))
+    assert main.loc["1", "status"] == CONCORDANT and main.loc["1", "n_perfect"] == 3
+    # an honest limit of the mean: with nothing but perfect matches there is no number to average
+    assert mean.loc["1", "status"] == NOT_ASSESSABLE and "matches perfectly" in mean.loc["1", "reason"]
+    assert mean.loc["3", "observed_z"] != main.loc["3", "observed_z"]
+    with pytest.raises(ValueError, match="no wider ones"):
+        run_dataset(ds, score="wide")
 
 
 def test_workers_do_not_change_results(tmp_path):
