@@ -8,10 +8,13 @@ import pytest
 from scipy.stats import rankdata
 
 from aamos_concordance.engine import run_patient_blocks, run_patient_sampled, sampled_permutations
-from aamos_concordance.null_schemes import BLOCK_LENGTHS, attainable_p, block_permutations
+from aamos_concordance.null_schemes import BLOCK_LENGTHS, attainable_p, block_length_for, block_permutations
 from aamos_concordance.pipeline import generate_world_null, observed_per_config_table
 from aamos_concordance.sensitivity import load_world_summaries
-from aamos_concordance.worlds import BASELINE, V2_DIR, WorldSpec, all_world_specs, list_worlds, null_scheme_world_specs
+from aamos_concordance.summary import PRIMARY, concordant_set, select
+from aamos_concordance.worlds import (
+    BASELINE, PRIMARY_WORLD, V2_DIR, WorldSpec, all_world_specs, list_worlds, null_scheme_world_specs, read_world_config, world_dir,
+)
 from tests.synthetic import make_dataset
 
 
@@ -102,16 +105,54 @@ def test_world_ids_and_grid_are_unchanged_by_the_new_axis():
     for bad in ("span=Q__case=A__null=shuffle", "span=Q__case=A__null=block5"):
         with pytest.raises(ValueError):
             WorldSpec.parse(bad)
-    grid = all_world_specs()
-    assert len(grid) == 336 and {x.null_scheme for x in grid} == {"shuffle"}
+    for scheme in ("block", "shuffle"):
+        grid = all_world_specs(null_scheme=scheme)
+        assert len(grid) == 336 and {x.null_scheme for x in grid} == {scheme}
     extra = null_scheme_world_specs()
     assert len(extra) == len(set(extra)) == 22 and {x.null_scheme for x in extra} == set(BLOCK_LENGTHS)
 
 
-def test_grid_outputs_ignore_block_worlds():
-    loaded = load_world_summaries()
+def test_length_rule():
+    assert [block_length_for("block", n) for n in (9, 29, 55, 56, 173)] == [4, 4, 4, 7, 7]
+    assert block_length_for("shuffle", 100) is None and block_length_for("block14", 9) == 14
+
+
+def test_the_rule_can_detect_agreement_in_a_29_answer_record_and_fixed_7_cannot():
+    n, m = 29, 56                                            # the insomnia trial's control arm
+    floor = {length: m * attainable_p(np.arange(float(n)), block_permutations(np.arange(n), length, 0, range(10000))) for length in (4, 7)}
+    assert floor[4] < 0.05 < floor[7]
+
+
+def test_shuffle_grid_is_kept_apart():
+    loaded = load_world_summaries(null_scheme="shuffle")
     assert len(loaded) == 336 and not any("__null=" in k for k in loaded)
     assert set(loaded) <= set(list_worlds())
+
+
+def test_main_world_uses_the_rule_and_marks_who_can_be_assessed():
+    d = world_dir(PRIMARY_WORLD)
+    modes = read_world_config(PRIMARY_WORLD)["null_modes"]
+    assert all(m["block_length"] == block_length_for("block", m["n_rows"]) for m in modes.values())
+    s = select(pd.read_csv(d / "summary.csv"), PRIMARY).set_index("patient_id")
+    shuffled = select(pd.read_csv(world_dir(BASELINE) / "summary.csv"), PRIMARY).set_index("patient_id")
+    assert sorted(s.index[~s.assessable]) == [328, 398, 454, 917]
+    assert concordant_set(s.reset_index(), PRIMARY) == [190, 702]
+    assert np.allclose(s["observed_z"], shuffled.loc[s.index, "observed_z"], atol=1e-12)  # only the test changed
+
+
+def test_identical_configurations_are_evaluated_once_without_changing_the_result(monkeypatch):
+    from aamos_concordance import engine
+    q, inh = make_dataset(3)
+    pid = int(q.user_key.value_counts().idxmax())
+    tables = engine.precompute_patient(pid, q[q.user_key == pid], inh[inh.user_key == pid], world="span=union__case=C")
+    P = sampled_permutations(tables.n_rows, 0, range(5))
+    calls = []
+    real = engine.evaluate_config
+    monkeypatch.setattr(engine, "evaluate_config", lambda *a: calls.append(1) or real(*a))
+    out = engine.run_patient(tables, P, range(5)).set_index(["config_idx", "permutation_idx"])["spearman_z"]
+    assert len(calls) <= 66                                  # the inert zero filter doubles every configuration
+    for ci in (0, 40, 131):
+        assert np.array_equal(out.loc[ci].to_numpy(), real(*tables.per_config[ci][:3], P, tables.per_config[ci][3])["spearman"], equal_nan=True)
 
 
 def test_committed_block_null_headline():

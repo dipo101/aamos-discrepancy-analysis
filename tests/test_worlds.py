@@ -53,11 +53,14 @@ def test_duplicate_reading_is_a_world_axis_omitted_at_its_default():
 
 
 def test_all_world_specs_is_the_336_grid_with_the_baseline_first():
-    ws = worlds.all_world_specs()
+    ws = worlds.all_world_specs(null_scheme="shuffle")
     assert len(ws) == len({w.world_id for w in ws}) == 4 * 12 * 7
     assert ws[0] == BASELINE
     assert {w.duplicates for w in ws} == {"artefact", "real", "resolution", "anchor30", "chain30", "anchor60", "chain60"}
     assert sum(w.absence_case == "B" for w in ws) == 4 * 10 * 7
+    main = worlds.all_world_specs()
+    assert main[0] == worlds.PRIMARY_WORLD and worlds.PRIMARY_WORLD.world_id == "span=union__case=A__null=block"
+    assert [w.world_id for w in main] == [f"{w.world_id}__null=block" for w in ws]
     assert WorldSpec.parse("span=Q__case=B__k=04__dup=chain60") == WorldSpec("Q", "B", 4, "chain60")
 
 

@@ -59,11 +59,19 @@ def test_frozen_observed_statistics_are_derived_from_per_config_table(frozen_res
     assert (summary["median_spearman_z"] - derived.loc[summary.index, "median"]).abs().max() < 1e-12
 
 
-def test_group_config_matches_primary_spec_on_regenerated_null():
-    from config import GROUPS
+def test_group_config_defaults_to_the_main_analysis():
+    import config
+    from aamos_concordance.worlds import BASELINE, PRIMARY_WORLD
     from tests.test_baseline_world import BASELINE_CONCORDANT_MEAN, BASELINE_CONCORDANT_MEDIAN
-    assert sorted(GROUPS["concordant"]["patients"]) == BASELINE_CONCORDANT_MEAN
-    assert sorted(GROUPS["median_concordant"]["patients"]) == BASELINE_CONCORDANT_MEDIAN
+    assert config.ACTIVE_WORLD == PRIMARY_WORLD
+    assert config.GROUPS["concordant"]["patients"] == [190, 702]
+    assert config.GROUPS["median_concordant"]["patients"] == [190, 294, 702]
+    try:
+        config.set_active_world(BASELINE)  # the plain-shuffle world is still selectable, with its own sets
+        assert config.GROUPS["concordant"]["patients"] == BASELINE_CONCORDANT_MEAN
+        assert config.GROUPS["median_concordant"]["patients"] == BASELINE_CONCORDANT_MEDIAN
+    finally:
+        config.set_active_world(PRIMARY_WORLD)
 
 
 # --------------------------------------------------------------------------
