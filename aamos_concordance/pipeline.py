@@ -37,6 +37,7 @@ from .batch import null_from_per_config
 from .configs import OBSERVED_CONFIG_KEY, generate_param_combinations
 from .data import RawData
 from .duplicates import apply_duplicate_reading
+from .null_schemes import BLOCK_LENGTHS
 from .provenance import git_state, write_sidecar
 from .spans import Span, apply_span
 from .summary import (
@@ -143,7 +144,12 @@ def generate_world_null(
             continue
         t0 = time.time()
         n_exact = engine.n_distinct_permutations(q["daily_relief_inhaler"].to_numpy(float))
-        if exact_max and n_exact <= exact_max:
+        if w.null_scheme in BLOCK_LENGTHS:
+            pc, floor = engine.run_patient_blocks(pid, q, inh, 0, n_perm, seed, BLOCK_LENGTHS[w.null_scheme],
+                                                  param_combinations=combos, world=w)
+            modes[pid] = {"mode": "sampled", "n_permutations": n_perm, "seed": seed,
+                          "block_length": BLOCK_LENGTHS[w.null_scheme], "attainable_p": floor}
+        elif exact_max and n_exact <= exact_max:
             pc = engine.run_patient_exact(pid, q, inh, param_combinations=combos, limit=exact_max, world=w)
             modes[pid] = {"mode": "exact", "n_permutations": int(n_exact)}
         else:

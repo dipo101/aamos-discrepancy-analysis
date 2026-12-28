@@ -32,22 +32,31 @@ no permutation is rerun.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Dict, Iterable, List, Optional, Sequence
 
 import pandas as pd
 
 from .summary import (
-    ALL_SPECS, DEFAULT_THRESHOLD, DEFAULT_THRESHOLDS, PRIMARY, SENSITIVITY_SPECS, SPEC_COLUMNS, V1_SPEC, SummarySpec,
+    ALL_SPECS, ALPHA, DEFAULT_THRESHOLD, DEFAULT_THRESHOLDS, PRIMARY, SENSITIVITY_SPECS, SPEC_COLUMNS, V1_SPEC, SummarySpec,
     concordant_set, select,
 )
 from .duplicates import DEFAULT_DUPLICATES, DUPLICATE_READINGS
-from .worlds import BASELINE, SUMMARY_CSV, WorldSpec, list_worlds, world_dir
+from .null_schemes import DEFAULT_NULL_SCHEME
+from .worlds import BASELINE, SUMMARY_CSV, WorldSpec, list_worlds, read_world_config, world_dir
 
 
 def load_world_summaries(world_ids: Optional[Iterable[str]] = None) -> Dict[str, pd.DataFrame]:
-    """``{world_id: summary}`` for every built world that has a summary.csv."""
+    """``{world_id: summary}`` for every built world of the grid that has a summary.csv.
+
+    Worlds with a non-default null scheme answer a different question (is the
+    test itself valid?) and are left out unless named in ``world_ids``; see
+    :func:`null_scheme_comparison`.
+    """
     out = {}
-    for wid in (world_ids if world_ids is not None else list_worlds()):
+    if world_ids is None:
+        world_ids = [wid for wid in list_worlds() if WorldSpec.parse(wid).null_scheme == DEFAULT_NULL_SCHEME]
+    for wid in world_ids:
         p = world_dir(wid) / SUMMARY_CSV
         if p.exists():
             out[wid] = pd.read_csv(p)
@@ -203,6 +212,37 @@ def spec_stability(
                          "joiners": _fmt(sorted(set(members) - set(ref))), "leavers": _fmt(sorted(set(ref) - set(members)))})
     cols = ["world_id", "span", "absence_case", "duplicates", "spec", "n_assessed", "n_concordant", "concordant", "changed", "joiners", "leavers"]
     return pd.DataFrame(rows, columns=cols)
+
+
+def null_scheme_comparison(*, spec: SummarySpec = PRIMARY, threshold: float = DEFAULT_THRESHOLD) -> pd.DataFrame:
+    """Per patient, each block-null world next to its shuffle twin: same observed Z, two p-values.
+
+    ``can_reach_significance`` is False when even the strongest possible
+    result could not pass Bonferroni under the block null (too few answers).
+    """
+    parts: List[pd.DataFrame] = []
+    for wid in list_worlds():
+        w = WorldSpec.parse(wid)
+        if w.null_scheme == DEFAULT_NULL_SCHEME:
+            continue
+        twin = replace(w, null_scheme=DEFAULT_NULL_SCHEME).world_id
+        s = load_world_summaries([wid, twin])
+        if len(s) < 2:
+            continue
+        a, b = (select(s[k], spec).set_index("patient_id") for k in (twin, wid))
+        floor = {int(p): m.get("attainable_p") for p, m in read_world_config(wid).get("null_modes", {}).items()}
+        t = pd.DataFrame({"observed_z": b["observed_z"], "p_bonferroni_shuffle": a["p_bonferroni"].reindex(b.index),
+                          "p_bonferroni_block": b["p_bonferroni"], "null_std_shuffle": a["null_std"].reindex(b.index),
+                          "null_std_block": b["null_std"], "resampling_risk_block": b["resampling_risk"]})
+        t["can_reach_significance"] = [floor[p] * n < ALPHA for p, n in b["n_patients_bonferroni"].items()]
+        t["concordant_shuffle"] = t.index.isin(concordant_set(s[twin], spec, threshold))
+        t["concordant_block"] = t.index.isin(concordant_set(s[wid], spec, threshold))
+        t.insert(0, "world_id", twin)
+        t.insert(1, "null_scheme", w.null_scheme)
+        parts.append(t.reset_index())
+    if not parts:
+        return pd.DataFrame()
+    return pd.concat(parts, ignore_index=True).sort_values(["null_scheme", "world_id", "patient_id"], kind="stable").reset_index(drop=True)
 
 
 def threshold_curve(summary: pd.DataFrame, thresholds: Sequence[float] = DEFAULT_THRESHOLDS,

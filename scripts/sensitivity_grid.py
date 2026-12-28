@@ -8,6 +8,7 @@ Writes to results/v2/sensitivity/:
   case_b_stability.csv     item 17: per span x patient, counts over imputations of significant /
                            above threshold / concordant
   spec_stability.csv       one-at-a-time analytical sensitivities vs the primary spec, per world
+  null_schemes.csv         block-permutation p-values next to the shuffle ones (worlds built with --null-schemes)
   threshold_curve.csv      item 16 marginal: set size vs threshold for the baseline, per spec
   worlds_to_rerun.json     item 18: worlds whose primary set differs from the baseline (exact set equality)
 
@@ -25,7 +26,7 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from aamos_concordance import write_sidecar  # noqa: E402
 from aamos_concordance.sensitivity import (  # noqa: E402
-    case_b_stability, grid, load_world_summaries, spec_stability, threshold_curve, world_stability, worlds_to_rerun,
+    case_b_stability, grid, load_world_summaries, null_scheme_comparison, spec_stability, threshold_curve, world_stability, worlds_to_rerun,
 )
 from aamos_concordance.summary import PRIMARY  # noqa: E402
 from aamos_concordance.worlds import BASELINE, V2_DIR  # noqa: E402
@@ -52,6 +53,11 @@ def main(argv=None) -> int:
     ss = spec_stability(summaries)
     ss.to_csv(out / "spec_stability.csv", index=False)
     write_sidecar(out / "spec_stability.csv", extra=extra)
+
+    ns = null_scheme_comparison()
+    if not ns.empty:
+        ns.to_csv(out / "null_schemes.csv", index=False)
+        write_sidecar(out / "null_schemes.csv", extra=extra)
 
     tc = threshold_curve(summaries[BASELINE.world_id])
     tc.to_csv(out / "threshold_curve.csv", index=False)

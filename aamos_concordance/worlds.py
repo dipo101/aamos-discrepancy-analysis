@@ -13,7 +13,11 @@ sensitivity analysis varies around the fixed 132-configuration multiverse:
 * ``duplicates``    how duplicate device rows are read: ``artefact``
                     (exact repeats dropped; primary, omitted from the world id),
                     ``real``, ``resolution``, or a 30/60 s anchored/chained window
-                    (see :mod:`aamos_concordance.duplicates`).
+                    (see :mod:`aamos_concordance.duplicates`);
+* ``null_scheme``   how the null rearranges the self-reports: ``shuffle`` (v1;
+                    default, omitted from the world id) or time-ordered blocks
+                    (see :mod:`aamos_concordance.null_schemes`). It changes
+                    p-values only, never an observed statistic.
 
 The baseline world ``span=union__case=A`` is the published v1 analysis and must
 reproduce it exactly (``tests/test_regression_v1.py``). v1 trimmed nothing,
@@ -57,6 +61,7 @@ from pathlib import Path
 from typing import Dict, Iterable, Iterator, List, Optional
 
 from .duplicates import DEFAULT_DUPLICATES, DUPLICATE_READINGS
+from .null_schemes import DEFAULT_NULL_SCHEME, NULL_SCHEMES
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RESULTS_ROOT = REPO_ROOT / "results"
@@ -75,7 +80,7 @@ THRESHOLD_SWEEP_CSV = "threshold_sweep.csv"
 OBSERVED_CSV = "observed.csv"  # observed statistics under every spec, no p-values
 CONFIG_JSON = "config.json"
 
-_WORLD_ID_RE = re.compile(r"^span=(?P<span>[A-Za-z]+)__case=(?P<case>[ABC])(?:__k=(?P<k>\d{2}))?(?:__dup=(?P<dup>[a-z0-9]+))?$")
+_WORLD_ID_RE = re.compile(r"^span=(?P<span>[A-Za-z]+)__case=(?P<case>[ABC])(?:__k=(?P<k>\d{2}))?(?:__dup=(?P<dup>[a-z0-9]+))?(?:__null=(?P<null>[a-z0-9]+))?$")
 
 
 @dataclass(frozen=True)
@@ -84,6 +89,7 @@ class WorldSpec:
     absence_case: str = "A"
     imputation: Optional[int] = None
     duplicates: str = DEFAULT_DUPLICATES
+    null_scheme: str = DEFAULT_NULL_SCHEME
 
     def __post_init__(self):
         if self.span not in SPANS:
@@ -96,6 +102,8 @@ class WorldSpec:
             raise ValueError("imputation index must be in [0, 100)")
         if self.duplicates not in DUPLICATE_READINGS:
             raise ValueError(f"duplicates must be one of {DUPLICATE_READINGS}, got {self.duplicates!r}")
+        if self.null_scheme not in NULL_SCHEMES:
+            raise ValueError(f"null_scheme must be one of {NULL_SCHEMES}, got {self.null_scheme!r}")
 
     @property
     def world_id(self) -> str:
@@ -104,6 +112,8 @@ class WorldSpec:
             wid += f"__k={self.imputation:02d}"
         if self.duplicates != DEFAULT_DUPLICATES:
             wid += f"__dup={self.duplicates}"
+        if self.null_scheme != DEFAULT_NULL_SCHEME:
+            wid += f"__null={self.null_scheme}"
         return wid
 
     @classmethod
@@ -112,14 +122,19 @@ class WorldSpec:
         if not m:
             raise ValueError(f"not a world id: {world_id!r} (expected e.g. span=union__case=A, span=D__case=B__k=03 "
                              "or span=Q__case=C__dup=real)")
-        k, dup = m.group("k"), m.group("dup")
+        k, dup, null = m.group("k"), m.group("dup"), m.group("null")
+        if null == DEFAULT_NULL_SCHEME:
+            raise ValueError(f"not a canonical world id: {world_id!r} (the default null scheme is omitted)")
         if dup == DEFAULT_DUPLICATES:
             raise ValueError(f"not a canonical world id: {world_id!r} (the default duplicates reading is omitted)")
         return cls(span=m.group("span"), absence_case=m.group("case"), imputation=int(k) if k is not None else None,
-                   duplicates=dup or DEFAULT_DUPLICATES)
+                   duplicates=dup or DEFAULT_DUPLICATES, null_scheme=null or DEFAULT_NULL_SCHEME)
 
     def to_dict(self) -> Dict:
-        return {"world_id": self.world_id, **asdict(self)}
+        d = {"world_id": self.world_id, **asdict(self)}
+        if self.null_scheme == DEFAULT_NULL_SCHEME:
+            d.pop("null_scheme")  # records of worlds built before the axis existed stay as they are
+        return d
 
     def __str__(self) -> str:
         return self.world_id
@@ -130,7 +145,10 @@ N_IMPUTATIONS = 10
 
 
 def all_world_specs(n_imputations: int = N_IMPUTATIONS, duplicates: Iterable[str] = DUPLICATE_READINGS) -> List[WorldSpec]:
-    """Every world of the grid: span x case (x imputation for B) x duplicate reading, baseline first."""
+    """Every world of the grid: span x case (x imputation for B) x duplicate reading, baseline first.
+
+    Worlds with a non-default null scheme are not part of the grid; see :func:`null_scheme_world_specs`.
+    """
     out = []
     for dup in duplicates:
         for span in ("union", "Q", "D", "intersection"):
@@ -138,6 +156,14 @@ def all_world_specs(n_imputations: int = N_IMPUTATIONS, duplicates: Iterable[str
                 ks = range(n_imputations) if case == "B" else [None]
                 out.extend(WorldSpec(span, case, k, dup) for k in ks)
     return out
+
+
+def null_scheme_world_specs(n_imputations: int = N_IMPUTATIONS) -> List[WorldSpec]:
+    """The worlds that check the test itself: cases A and C on every span plus case B on union under ``block7``,
+    and A and C on union under the other block lengths."""
+    out = [WorldSpec(span, case, null_scheme="block7") for span in ("union", "Q", "D", "intersection") for case in ("A", "C")]
+    out += [WorldSpec("union", case, null_scheme=s) for s in ("block4", "block14") for case in ("A", "C")]
+    return out + [WorldSpec("union", "B", k, null_scheme="block7") for k in range(n_imputations)]
 
 
 def as_world(world: "WorldSpec | str | None") -> WorldSpec:
