@@ -10,6 +10,12 @@ data/raw/*
 !data/raw/MANIFEST.sha256
 !data/raw/README.md
 
+# Other studies' files and person-level results never go into git: their data agreements may forbid it.
+# Add an exception by hand for an aggregate table that may be shared.
+data/*
+!data/raw
+results/datasets/
+
 # Large cache files
 permutation_cloudrun/aggregator/batch_results_cache*.json
 permutation_cloudrun/aggregator/*.parquet

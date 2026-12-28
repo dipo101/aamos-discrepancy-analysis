@@ -1,0 +1,209 @@
+"""Per-dataset settings: AAMOS-00 is reproduced exactly, and other studies' formats load or fail clearly."""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from aamos_concordance import pipeline, summary as summary_module
+from aamos_concordance.dataset_run import CONCORDANT, NOT_ASSESSABLE, NOT_CONCORDANT, describe, permutations_needed, run_dataset
+from aamos_concordance.datasets import SETTINGS_DIR, Columns, DatasetError, DatasetSettings, load_dataset, read_settings
+from aamos_concordance.definitions import CURRENT
+from aamos_concordance.summary import PRIMARY, select
+from aamos_concordance.worlds import PRIMARY_WORLD, world_dir
+
+# --------------------------------------------------------------------------
+# Made-up studies, written the way real ones arrive
+# --------------------------------------------------------------------------
+
+BANDS = {"None": 0, "1 to 2": 1, "3 to 4": 3, "5 to 8": 5, "9 to 12": 9, "More than 12": 12}
+
+
+def _band(n):
+    return next(k for k, lo in reversed(list(BANDS.items())) if n >= lo) if n else "None"
+
+
+def write_inhaler_study(folder, n_people=8, days=70, seed=0):
+    """Dates, text ids, labelled answers, a preventer sensor to ignore. Even-numbered people report what they took."""
+    g = np.random.default_rng(seed)
+    q, dev = [], []
+    for p in range(n_people):
+        start, spell = pd.Timestamp("2025-03-01") + pd.Timedelta(days=int(g.integers(60))), 0.0
+        for d in range(days):
+            spell = 0.6 * spell + g.normal()
+            n = int(g.poisson(np.exp(0.5 + 0.8 * spell)))
+            for h in g.uniform(0, 21, n):
+                dev.append((f"P-{p:03d}", start + pd.Timedelta(days=d, hours=float(h)), "salbutamol"))
+            dev.append((f"P-{p:03d}", start + pd.Timedelta(days=d, hours=8), "symbicort"))
+            if g.random() < 0.85:
+                said = n if p % 2 == 0 else int(g.poisson(2.0))
+                q.append((f"P-{p:03d}", start + pd.Timedelta(days=d, hours=22), _band(said)))
+    pd.DataFrame(q, columns=["subject", "answered_at", "rescue"]).to_csv(folder / "diary.csv", index=False)
+    pd.DataFrame(dev, columns=["subject", "actuated_at", "drug"]).sample(frac=1, random_state=1).to_csv(folder / "sensor.csv", index=False)
+    return DatasetSettings(
+        name="made-up inhaler", kind="events", description="", unit="puffs", answer_values=BANDS, top_answer=12,
+        report=Columns("diary.csv", "subject", datetime="answered_at", value="rescue"),
+        device=Columns("sensor.csv", "subject", datetime="actuated_at", name="drug", keep={"drug": ("salbutamol",)}))
+
+
+def write_sleep_study(folder, n_people=12, nights=35, seed=0):
+    """Hours in the diary, minutes on the wearable, two arms, missing nights. Even-numbered people are accurate."""
+    g = np.random.default_rng(seed)
+    q, dev = [], []
+    for p in range(n_people):
+        base, x = g.normal(6.5, 0.7), 0.0
+        for d in range(1, nights + 1):
+            x = 0.3 * x + g.normal(0, 1.1)
+            true = float(np.clip(base + x, 1, 12))
+            said = true + g.normal(0, 0.3) if p % 2 == 0 else base + g.normal(0, 1.1)
+            if g.random() < 0.85:
+                q.append((p + 1, d, round(float(np.clip(said, 0, 14)) * 4) / 4, "control" if p % 4 < 2 else "feedback"))
+            if g.random() < 0.92:
+                dev.append((p + 1, d, round(true * 60)))
+    pd.DataFrame(q, columns=["id", "night", "tst_diary", "arm"]).to_csv(folder / "diary.csv", index=False)
+    pd.DataFrame(dev, columns=["id", "night", "tst_min"]).to_csv(folder / "fitbit.csv", index=False)
+    return DatasetSettings(
+        name="made-up sleep", kind="paired", description="", unit="hours", primary_group="control", valid_range=(0, 16),
+        round_to=(0, 0.5, 1),
+        report=Columns("diary.csv", "id", day="night", value="tst_diary", group="arm"),
+        device=Columns("fitbit.csv", "id", day="night", value="tst_min", scale=1 / 60))
+
+
+# --------------------------------------------------------------------------
+# AAMOS-00
+# --------------------------------------------------------------------------
+
+def test_aamos_settings_say_what_the_code_already_assumes():
+    s = read_settings("aamos00")
+    assert list(s.people) == pipeline.DEFAULT_PATIENTS
+    assert s.exclusions["fostair"] == summary_module.PATIENT_EXCLUSIONS["fostair"]
+    assert s.top_answer == CURRENT.self_report_top_code and not s.unfinished
+
+
+def test_aamos_through_the_new_path_reproduces_the_committed_main_result(data_dir):
+    r = run_dataset(load_dataset(read_settings("aamos00"), data_dir), workers=4).set_index("user_key")
+    c = select(pd.read_csv(world_dir(PRIMARY_WORLD) / "summary.csv"), PRIMARY).set_index("patient_id")
+    r = r.loc[c.index]
+    for col in ("observed_z", "p_value", "p_bonferroni", "null_mean", "null_std", "attainable_p", "resampling_risk"):
+        assert np.allclose(r[col].astype(float), c[col], rtol=0, atol=1e-12), col
+    assert r.index[r.status == CONCORDANT].tolist() and sorted(r.index[r.status == CONCORDANT]) == [190, 702]
+    assert sorted(r.index[r.status == NOT_ASSESSABLE]) == [328, 398, 454, 917]
+
+
+# --------------------------------------------------------------------------
+# Other studies
+# --------------------------------------------------------------------------
+
+def test_inhaler_study_with_dates_labels_and_two_sensors(tmp_path):
+    ds = load_dataset(write_inhaler_study(tmp_path), tmp_path)
+    assert set(ds.device["name"]) == {"salbutamol"} and set(ds.report["daily_relief_inhaler"]) <= set(BANDS.values())
+    assert ds.report.date.min() == 0 or ds.device.date.min() == 0
+    # "None" is an answer worth 0, not a blank cell
+    assert len(ds.report) == len(pd.read_csv(tmp_path / "diary.csv", keep_default_na=False)) and (ds.report["daily_relief_inhaler"] == 0).sum() > 20
+    assert not any("blank" in n for n in ds.notes)
+    r = run_dataset(ds, n_perm=1000)
+    assert r.person.tolist() == [f"P-{p:03d}" for p in range(8)]        # study ids come back
+    exact, unrelated = r[::2], r[1::2]
+    assert (exact.p_bonferroni < 0.05).all() and (unrelated.status == NOT_CONCORDANT).all()
+    # KNOWN LIMITATION: these people report exactly what the device logged, yet some miss Z >= 0.5. The primary mean
+    # includes windows that end one or two days before the answer, and the one window that matches the question
+    # ("past 24 hours") correlates perfectly and is dropped as invalid. Open question for the frozen method.
+    assert exact.observed_z.min() > unrelated.observed_z.max() + 0.3
+    assert (exact.status == CONCORDANT).any() and not (exact.status == CONCORDANT).all()
+    assert (r.n_configs > 0).all() and (r.block_length == 7).any()
+
+
+def test_sleep_study_in_mixed_units_with_two_arms(tmp_path):
+    ds = load_dataset(write_sleep_study(tmp_path), tmp_path)
+    assert ds.device["value"].between(0, 16).all()                       # minutes became hours
+    assert ds.group_names() == ["control", "feedback"]
+    r = run_dataset(ds, n_perm=1000)
+    accurate = r.person.astype(int) % 2 == 1
+    assert (r.status[accurate] == CONCORDANT).all() and not (r.status[~accurate] == CONCORDANT).any()
+    assert (r.n_patients_bonferroni == 6).all() and (r.n_configs == 3).all()  # arms are corrected separately
+    assert (r.n_used <= r.n_answers).all() and (r.block_length == 4).all()    # only nights with both records
+    d = describe(r).set_index("group")
+    assert d.loc["control", "concordant"] == 3 and d.loc["control", "share_low"] < 0.5 < d.loc["control", "share_high"]
+
+
+def test_workers_do_not_change_results(tmp_path):
+    ds = load_dataset(write_sleep_study(tmp_path, n_people=4), tmp_path)
+    pd.testing.assert_frame_equal(run_dataset(ds, n_perm=500), run_dataset(ds, n_perm=500, workers=2))
+
+
+def test_short_and_constant_records_are_not_assessable(tmp_path):
+    s = write_sleep_study(tmp_path, n_people=4)
+    q, f = pd.read_csv(tmp_path / "diary.csv"), pd.read_csv(tmp_path / "fitbit.csv")
+    q = q[(q.id != 1) | (q.night <= 6)]
+    q.loc[q.id == 2, "tst_diary"] = 7.0
+    q.to_csv(tmp_path / "diary.csv", index=False)
+    r = run_dataset(load_dataset(s, tmp_path), n_perm=1000).set_index("person")
+    assert r.loc["1", "status"] == r.loc["2", "status"] == NOT_ASSESSABLE
+    assert "too few" in r.loc["1", "reason"] and "never vary" in r.loc["2", "reason"]
+    assert r.loc["1", "n_patients_bonferroni"] == 1                      # the constant record is not counted
+
+
+def test_permutations_grow_with_the_cohort(tmp_path):
+    assert permutations_needed(15) == 10_000 and permutations_needed(250) == 25_000
+    ds = load_dataset(write_sleep_study(tmp_path), tmp_path)
+    with pytest.raises(ValueError, match="cannot give a significant result"):
+        run_dataset(ds, n_perm=60)
+    with pytest.raises(ValueError, match="block-permutation"):
+        run_dataset(ds, world="span=union__case=A")
+    with pytest.raises(ValueError, match="paired dataset has none"):
+        run_dataset(ds, world="span=union__case=C__null=block")
+
+
+# --------------------------------------------------------------------------
+# Problems are reported, not guessed around
+# --------------------------------------------------------------------------
+
+def _break(tmp_path, change):
+    s = write_sleep_study(tmp_path, n_people=4)
+    q, f = pd.read_csv(tmp_path / "diary.csv"), pd.read_csv(tmp_path / "fitbit.csv")
+    q, f = change(q, f)
+    q.to_csv(tmp_path / "diary.csv", index=False)
+    f.to_csv(tmp_path / "fitbit.csv", index=False)
+    return s
+
+
+@pytest.mark.parametrize("change,message", [
+    (lambda q, f: (q.rename(columns={"tst_diary": "tst"}), f), "no column"),
+    (lambda q, f: (q, pd.concat([f, f.iloc[:1]])), "share a person and a day"),
+    (lambda q, f: (q.assign(tst_diary=q.tst_diary.astype(str) + "h"), f), "are not numbers"),
+    (lambda q, f: (q, f.assign(night="2025-01-05")), "cannot be lined up"),
+    (lambda q, f: (q.assign(arm=["x", "y"] * (len(q) // 2) + ["x"] * (len(q) % 2)), f), "more than one group"),
+    (lambda q, f: (q.assign(arm="other"), f), "primary_group"),
+    (lambda q, f: (q, f.assign(id=f.id + 100)), "nobody has both"),
+])
+def test_unusable_files_are_explained(tmp_path, change, message):
+    with pytest.raises(DatasetError, match=message):
+        load_dataset(_break(tmp_path, change), tmp_path)
+
+
+def test_unknown_answer_labels_are_listed(tmp_path):
+    s = write_inhaler_study(tmp_path, n_people=2, days=10)
+    q = pd.read_csv(tmp_path / "diary.csv", keep_default_na=False)
+    q.loc[0, "rescue"] = "not sure"
+    q.to_csv(tmp_path / "diary.csv", index=False)
+    with pytest.raises(DatasetError, match="not sure"):
+        load_dataset(s, tmp_path)
+
+
+def test_implausible_values_and_lost_people_are_noted(tmp_path):
+    s = _break(tmp_path, lambda q, f: (q.assign(tst_diary=q.tst_diary.where(q.index != 0, 40)), f[f.id != 4]))
+    notes = " | ".join(load_dataset(s, tmp_path).notes)
+    assert "1 reported values outside 0-16 hours" in notes and "1 people have answers but no device record" in notes
+
+
+def test_templates_refuse_to_run_until_filled_in(tmp_path):
+    for name in ("ipredict", "insomnia"):
+        s = read_settings(name)
+        assert s.unfinished
+        with pytest.raises(DatasetError, match="need filling in"):
+            load_dataset(s, tmp_path)
+    assert read_settings("ipredict").kind == "events" and read_settings("insomnia").kind == "paired"
+    assert {p.stem for p in SETTINGS_DIR.glob("*.toml")} == {"aamos00", "ipredict", "insomnia"}
+    with pytest.raises(DatasetError, match="available"):
+        read_settings("nope")

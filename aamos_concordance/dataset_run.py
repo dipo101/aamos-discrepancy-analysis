@@ -1,0 +1,151 @@
+"""Run the frozen method on any dataset described by :mod:`aamos_concordance.datasets`.
+
+Same steps for everyone, whatever is measured: the person's summary Z is the
+mean over the primary configurations; its p-value comes from the
+block-permutation null (:mod:`aamos_concordance.null_schemes`); Bonferroni
+counts the people of the same group with a usable Z; concordant means Z at
+least 0.5 and corrected p below 0.05. People too short to reach significance
+are *not assessable*, which is not the same as discordant.
+
+``events`` datasets use the AAMOS-00 configurations and one of its worlds
+(default: the main analysis). ``paired`` datasets have one configuration per
+``round_to`` step. AAMOS-00 run through here reproduces its committed main
+results exactly (``tests/test_datasets.py``).
+
+One person is processed at a time and only one summary number per permutation
+is kept, so memory does not grow with the cohort.
+"""
+
+from __future__ import annotations
+
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import replace
+from typing import Dict, List, Optional, Sequence, Tuple
+
+import numpy as np
+import pandas as pd
+from scipy.stats import beta
+
+from . import definitions, engine
+from .batch import null_from_per_config
+from .configs import generate_param_combinations
+from .datasets import REPORT_VALUE, Dataset, DatasetSettings
+from .null_schemes import block_length_for
+from .pipeline import world_frames
+from .summary import ALPHA, DEFAULT_THRESHOLD, PRIMARY, permutation_p_values
+from .worlds import PRIMARY_WORLD, WorldSpec, as_world
+
+CONCORDANT, NOT_CONCORDANT, NOT_ASSESSABLE = "concordant", "not concordant", "not assessable"
+MIN_PERMUTATIONS = 10_000
+PERMUTATIONS_PER_PERSON = 100   # five times the 1 / (alpha / n) a Bonferroni decision needs at all
+
+
+def permutations_needed(n_people: int) -> int:
+    return max(MIN_PERMUTATIONS, PERMUTATIONS_PER_PERSON * n_people)
+
+
+def _paired_tables(s: DatasetSettings, key: int, rep: pd.DataFrame, dev: pd.DataFrame, world: WorldSpec):
+    m = rep.merge(dev[["date", "value"]], on="date").sort_values("date", kind="stable")
+    d, r = m["value"].to_numpy(float), m[REPORT_VALUE].to_numpy(float)
+    keep = np.ones(len(m), dtype=bool)
+    step = lambda x, by: x if by == 0 else np.round(x / by) * by  # noqa: E731
+    per_config = {j: (step(d, by), step(r, by), False, keep) for j, by in enumerate(s.round_to)}
+    tables = engine.PatientTables(patient_id=key, n_rows=len(m), per_config=per_config, world=world)
+    return tables, np.arange(len(m)), r, list(per_config)
+
+
+def _events_tables(key: int, rep: pd.DataFrame, dev: pd.DataFrame, world: WorldSpec):
+    q, inh, span = world_frames(world, rep, dev, key)
+    if span is None or len(q) == 0:
+        return None
+    tables = engine.precompute_patient(key, q, inh, generate_param_combinations(), world=world)
+    return tables, engine.chronological_order(q), q[REPORT_VALUE].to_numpy(float), PRIMARY.config_indices_in(world.absence_case)
+
+
+def _person(job: Tuple) -> Dict:
+    """One person's observed Z and null summary. Runs in a worker process, so it sets the definitions itself."""
+    s, key, rep, dev, world_id, n_perm, seed = job
+    world = as_world(world_id)
+    out = {"user_key": key, "n_answers": len(rep), "n_used": 0, "observed_z": np.nan, "n_configs": 0,
+           "block_length": None, "attainable_p": np.nan, "null": None}
+    with definitions.use_definitions(replace(definitions.CURRENT, self_report_top_code=s.top_answer)):
+        built = _paired_tables(s, key, rep, dev, world) if s.kind == "paired" else _events_tables(key, rep, dev, world)
+        if built is None or built[0].n_rows == 0:
+            return out
+        tables, order, values, configs = built
+        out["n_used"] = tables.n_rows
+        z = engine.run_patient(tables, np.arange(tables.n_rows, dtype=np.intp)[None, :], [-1], configs)["spearman_z"]
+        z = z[np.isfinite(z)]
+        out["n_configs"] = len(z)
+        if len(z) == 0:
+            return out
+        out["observed_z"] = float(z.mean())
+        out["block_length"] = block_length_for(world.null_scheme, tables.n_rows)
+        parts = []
+        for part, out["attainable_p"] in engine.iter_block_null(tables, order, values, range(n_perm), seed, out["block_length"],
+                                                                config_indices=configs):
+            parts.append(null_from_per_config(part)[["patient_id", "permutation_idx", "n_valid_configs", "null_mean_z"]])
+        out["null"] = pd.concat(parts, ignore_index=True)
+    return out
+
+
+def run_dataset(
+    dataset: Dataset,
+    *,
+    world: "WorldSpec | str" = PRIMARY_WORLD,
+    groups: Optional[Sequence[str]] = None,
+    n_perm: Optional[int] = None,
+    seed: int = 42,
+    workers: int = 1,
+    threshold: float = DEFAULT_THRESHOLD,
+) -> pd.DataFrame:
+    """One row per person: agreement, p-values and status. Groups are analysed separately."""
+    s, w = dataset.settings, as_world(world)
+    if block_length_for(w.null_scheme, 1) is None:
+        raise ValueError("datasets are run with the block-permutation test; use a world with __null=block")
+    if s.kind == "paired" and w != PRIMARY_WORLD:
+        raise ValueError("worlds describe how device events are read; a paired dataset has none")
+    tables: List[pd.DataFrame] = []
+    for group in groups or dataset.group_names():
+        people = dataset.people[dataset.people["group"] == group]
+        n = n_perm or permutations_needed(len(people))
+        if n + 1 <= len(people) / ALPHA:
+            raise ValueError(f"{n} permutations cannot give a significant result for {len(people)} people; "
+                             f"use at least {permutations_needed(len(people))}")
+        jobs = [(s, int(k), dataset.report[dataset.report.user_key == k].drop(columns="group"),
+                 dataset.device[dataset.device.user_key == k], w.world_id, n, seed) for k in people["user_key"]]
+        if workers > 1:
+            with ProcessPoolExecutor(workers) as ex:
+                done = list(ex.map(_person, jobs))
+        else:
+            done = [_person(j) for j in jobs]
+        t = pd.DataFrame([{k: v for k, v in r.items() if k != "null"} for r in done]).set_index("user_key")
+        nulls = [r["null"] for r in done if r["null"] is not None]
+        columns = ["p_value", "p_bonferroni", "null_mean", "null_std", "resampling_risk", "n_patients_bonferroni"]
+        if nulls:
+            p = permutation_p_values(t["observed_z"], pd.concat(nulls, ignore_index=True), null_column="null_mean_z").set_index("patient_id")
+            t = t.join(p[columns])
+        else:
+            t[columns] = np.nan
+        reachable = t["attainable_p"] * t["n_patients_bonferroni"] < ALPHA
+        concordant = (t["observed_z"] >= threshold) & (t["p_bonferroni"] < ALPHA)
+        t["status"] = np.where(concordant, CONCORDANT, np.where(reachable, NOT_CONCORDANT, NOT_ASSESSABLE))
+        t["reason"] = np.where(t["status"] != NOT_ASSESSABLE, "", np.where(
+            t["n_used"] < 3, "fewer than 3 usable answers", np.where(
+                t["observed_z"].isna(), "device or answers never vary", "too few answers to reach significance")))
+        t["n_permutations"] = n
+        tables.append(people.set_index("user_key")[["person", "group"]].join(t).reset_index())
+    return pd.concat(tables, ignore_index=True)
+
+
+def describe(result: pd.DataFrame) -> pd.DataFrame:
+    """Per group: how many people have each status, and the share concordant among those who can be assessed (exact 95 % CI)."""
+    rows = []
+    for group, g in result.groupby("group", sort=False):
+        k, n = int((g.status == CONCORDANT).sum()), int((g.status != NOT_ASSESSABLE).sum())
+        rows.append({"group": group, "people": len(g), "assessable": n, "concordant": k,
+                     "share": k / n if n else np.nan,
+                     "share_low": (beta.ppf(0.025, k, n - k + 1) if k else 0.0) if n else np.nan,
+                     "share_high": (beta.ppf(0.975, k + 1, n - k) if k < n else 1.0) if n else np.nan,
+                     "median_answers": float(g.n_used.median())})
+    return pd.DataFrame(rows)

@@ -1,0 +1,26 @@
+# Insomnia wearable-feedback trial (ACTRN12619001636145), requested 2026-12-28.
+# TEMPLATE: every "FILL IN" waits for the data dictionary.
+name = "insomnia"
+kind = "paired"
+description = "Insomnia: total sleep time per night, sleep diary against Fitbit"
+unit = "hours"
+# The control arm's Fitbit sleep was hidden from participants, so it is the primary analysis.
+primary_group = "FILL IN: label of the control arm"
+# PROVISIONAL, to be agreed before the data arrive:
+valid_range = [0, 16]        # anything outside is treated as missing
+round_to = [0, 0.5, 1]       # as recorded, to the half hour, to the hour
+
+[report]
+file = "FILL IN"
+person = "FILL IN"
+day = "FILL IN: study day or date of the night"
+value = "FILL IN: diary total sleep time"
+group = "FILL IN: trial arm"
+# scale = 0.016666666666666666   # if the diary is in minutes
+
+[device]
+file = "FILL IN"
+person = "FILL IN"
+day = "FILL IN: same day convention as the diary"
+value = "FILL IN: Fitbit total sleep time"
+# scale = 0.016666666666666666   # if Fitbit is in minutes
