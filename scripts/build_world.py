@@ -24,7 +24,10 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from aamos_concordance import load_raw  # noqa: E402
 from aamos_concordance.pipeline import DEFAULT_PATIENTS, build_world, is_current_build  # noqa: E402
-from aamos_concordance.worlds import DEFAULT_NULL_SCHEME, PRIMARY_NULL_SCHEME, PRIMARY_WORLD, all_world_specs, as_world, null_scheme_world_specs, world_dir  # noqa: E402
+from aamos_concordance.worlds import (  # noqa: E402
+    DEFAULT_NULL_SCHEME, NULL_PARQUET, NULL_PER_CONFIG_PARQUET, PRIMARY_NULL_SCHEME, PRIMARY_WORLD, all_world_specs, as_world,
+    null_scheme_world_specs, world_dir,
+)
 
 
 def main(argv=None) -> int:
@@ -34,6 +37,8 @@ def main(argv=None) -> int:
     parser.add_argument("--shuffle", action="store_true", help="with --all: the comparison grid under v1's plain shuffle")
     parser.add_argument("--null-schemes", action="store_true", help="the worlds that check the test with a block-permutation null")
     parser.add_argument("--skip-current", action="store_true", help="skip worlds already built with the current build version")
+    parser.add_argument("--discard-null", action="store_true",
+                        help="delete each world's permutation parquets (~60 MB) once summarised; a full grid otherwise needs ~20 GB")
     parser.add_argument("--shard", default=None, help="i/n: build every n-th world starting at i (parallel processes)")
     parser.add_argument("--patients", nargs="*", type=int, default=DEFAULT_PATIENTS)
     parser.add_argument("--n-perm", type=int, default=10000)
@@ -55,6 +60,9 @@ def main(argv=None) -> int:
         print(f"[{i}/{len(worlds)}] {world}", flush=True)
         sets = build_world(world, raw, args.patients, n_perm=args.n_perm, seed=args.seed, exact_max=args.exact_max,
                            script="build_world.py", progress=lambda m: print(f"  {m}", flush=True))
+        if args.discard_null:
+            for name in (NULL_PARQUET, NULL_PER_CONFIG_PARQUET):
+                (world_dir(world) / name).unlink(missing_ok=True)
         print(f"Built {world_dir(world)} in {time.time() - t0:.1f}s")
         for k, v in sets.items():
             print(f"  {k:40s} {v}")
