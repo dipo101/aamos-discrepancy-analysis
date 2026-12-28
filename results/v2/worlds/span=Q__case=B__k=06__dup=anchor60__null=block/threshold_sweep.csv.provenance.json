@@ -1,0 +1,168 @@
+{
+  "config": {
+    "exact_max": 20000,
+    "n_perm": 10000,
+    "patients": [
+      113,
+      190,
+      294,
+      328,
+      343,
+      398,
+      447,
+      454,
+      473,
+      514,
+      625,
+      701,
+      702,
+      917,
+      939
+    ],
+    "per_patient": {
+      "113": {
+        "attainable_p": 9.999000099990002e-05,
+        "block_length": 7,
+        "mode": "sampled",
+        "n_permutations": 10000,
+        "n_rows": 163,
+        "seed": 42
+      },
+      "190": {
+        "attainable_p": 9.999000099990002e-05,
+        "block_length": 7,
+        "mode": "sampled",
+        "n_permutations": 10000,
+        "n_rows": 163,
+        "seed": 42
+      },
+      "294": {
+        "attainable_p": 9.999000099990002e-05,
+        "block_length": 7,
+        "mode": "sampled",
+        "n_permutations": 10000,
+        "n_rows": 173,
+        "seed": 42
+      },
+      "328": {
+        "attainable_p": 0.023397660233976603,
+        "block_length": 4,
+        "mode": "sampled",
+        "n_permutations": 10000,
+        "n_rows": 17,
+        "seed": 42
+      },
+      "343": {
+        "attainable_p": 9.999000099990002e-05,
+        "block_length": 7,
+        "mode": "sampled",
+        "n_permutations": 10000,
+        "n_rows": 173,
+        "seed": 42
+      },
+      "398": {
+        "attainable_p": 0.0046995300469953,
+        "block_length": 4,
+        "mode": "sampled",
+        "n_permutations": 10000,
+        "n_rows": 25,
+        "seed": 42
+      },
+      "447": {
+        "attainable_p": 9.999000099990002e-05,
+        "block_length": 7,
+        "mode": "sampled",
+        "n_permutations": 10000,
+        "n_rows": 99,
+        "seed": 42
+      },
+      "454": {
+        "attainable_p": 0.0841915808419158,
+        "block_length": 4,
+        "mode": "sampled",
+        "n_permutations": 10000,
+        "n_rows": 10,
+        "seed": 42
+      },
+      "473": {
+        "attainable_p": 9.999000099990002e-05,
+        "block_length": 7,
+        "mode": "sampled",
+        "n_permutations": 10000,
+        "n_rows": 69,
+        "seed": 42
+      },
+      "514": {
+        "attainable_p": 9.999000099990002e-05,
+        "block_length": 4,
+        "mode": "sampled",
+        "n_permutations": 10000,
+        "n_rows": 54,
+        "seed": 42
+      },
+      "625": {
+        "attainable_p": 9.999000099990002e-05,
+        "block_length": 7,
+        "mode": "sampled",
+        "n_permutations": 10000,
+        "n_rows": 62,
+        "seed": 42
+      },
+      "701": {
+        "attainable_p": 9.999000099990002e-05,
+        "block_length": 7,
+        "mode": "sampled",
+        "n_permutations": 10000,
+        "n_rows": 127,
+        "seed": 42
+      },
+      "702": {
+        "attainable_p": 9.999000099990002e-05,
+        "block_length": 7,
+        "mode": "sampled",
+        "n_permutations": 10000,
+        "n_rows": 124,
+        "seed": 42
+      },
+      "917": {
+        "attainable_p": 0.05729427057294271,
+        "block_length": 4,
+        "mode": "sampled",
+        "n_permutations": 10000,
+        "n_rows": 9,
+        "seed": 42
+      },
+      "939": {
+        "attainable_p": 9.999000099990002e-05,
+        "block_length": 7,
+        "mode": "sampled",
+        "n_permutations": 10000,
+        "n_rows": 158,
+        "seed": 42
+      }
+    },
+    "seed": 42,
+    "world": {
+      "absence_case": "B",
+      "duplicates": "anchor60",
+      "imputation": 6,
+      "null_scheme": "block",
+      "span": "Q",
+      "world_id": "span=Q__case=B__k=06__dup=anchor60__null=block"
+    }
+  },
+  "data": {
+    "data_dir": "/Users/ladidisu/aamos-discrepancy-analysis/data/raw",
+    "manifest_verified": true,
+    "sha256": {
+      "anonym_aamos00_dailyquestionnaire_dt.csv": "9e15599dc01235d472acd56a9a4a60450364db4541a50f8f91ac2c66b7e789f5",
+      "anonym_aamos00_patient_info.csv": "0563743582c295a87d488c8f51c7f7682fa51b25cadb91bc83b7af8201872644",
+      "anonym_aamos00_smartinhaler_dt.csv": "adff777b4aa141f71f82183a69412e313a91fba0d6859304b9ed9a4425731efc"
+    }
+  },
+  "git_commit": "aa1c1b8a33081b6acd87a5b5d07e904e0b79d1f6",
+  "git_dirty": true,
+  "git_source": "working-tree",
+  "script": "build_world.py",
+  "written_at": "2026-12-28T17:38:29+00:00"
+}

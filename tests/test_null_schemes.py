@@ -166,9 +166,60 @@ def test_committed_block_null_headline():
         assert sets[("block7", f"span={span}__case=C")][1] == [294, 473, 702]
     base = n[(n.world_id == "span=union__case=A") & (n.null_scheme == "block7")].set_index("patient_id")
     assert sorted(base.index[~base.can_reach_significance]) == [328, 398, 454, 917]   # too few answers to judge
-    # 190 is lost under D and intersection because only 19 of its answers remain, not because agreement is weaker
-    d = n[(n.world_id == "span=D__case=A") & (n.patient_id == 190)].iloc[0]
-    assert not d.can_reach_significance and d.observed_z > 0.5
+    # 190 keeps only 19 answers under D and intersection. Its Z does not fall, but the evidence is too thin:
+    # blocks of 7 cannot reach significance at all; the rule's blocks of 4 barely can, and it does not pass.
+    d = n[(n.world_id == "span=D__case=A") & (n.patient_id == 190)].set_index("null_scheme")
+    assert (d.observed_z > 0.5).all() and not d.concordant_block.any()
+    assert not d.can_reach_significance["block7"] and d.can_reach_significance["block"]
+    assert d.p_bonferroni_block["block"] == pytest.approx(0.175, abs=0.001)
     # no deciding A or C call rests on Monte Carlo error
-    deciding = n[(n.observed_z >= 0.5) & ~n.world_id.str.contains("case=B") & n.can_reach_significance]
+    fixed = n[n.null_scheme != "block"]                      # the main grid has its own check below
+    deciding = fixed[(fixed.observed_z >= 0.5) & ~fixed.world_id.str.contains("case=B") & fixed.can_reach_significance]
     assert (deciding.resampling_risk_block < 1e-3).all()
+
+
+# --------------------------------------------------------------------------
+# Committed grid of the main analysis
+# --------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def main_grid():
+    return load_world_summaries()
+
+
+def test_committed_main_grid_matches_recomputation(main_grid):
+    from aamos_concordance.sensitivity import grid
+    committed = pd.read_csv(V2_DIR / "sensitivity" / "grid.csv", keep_default_na=False)
+    fresh = grid(main_grid)
+    assert len(main_grid) == 336 and len(committed) == len(fresh)
+    for col in fresh.columns:
+        a, b = committed[col].astype(str).tolist(), fresh[col].astype(str).tolist()
+        assert a == b, col
+
+
+def test_committed_main_grid_headline():
+    ws = pd.read_csv(V2_DIR / "sensitivity" / "world_stability.csv", keep_default_na=False).set_index("world_id")
+    assert len(ws) == 84
+    a, b, c = (ws[ws.absence_case == k] for k in "ABC")
+    # A: the duplicate reading never matters; 190 has only 19 answers left under D and intersection
+    assert set(a[a.span.isin(["union", "Q"])].concordant) == {"190 702"} and set(a[a.span.isin(["D", "intersection"])].concordant) == {"702"}
+    windows = c.duplicates.isin(["anchor30", "chain30", "anchor60", "chain60"])
+    assert set(c[~windows].concordant) == {"294 473 702"} and set(c[windows].concordant) == {"473 702"}
+    assert all("702" in s.split() for s in [*a.concordant, *c.concordant])   # 702 is concordant in every A and C world
+    assert set(b.concordant) == {"", "702"}
+    ss = pd.read_csv(V2_DIR / "sensitivity" / "spec_stability.csv", keep_default_na=False)
+    main = ss[ss.world_id == PRIMARY_WORLD.world_id].set_index("spec")["concordant"].to_dict()
+    assert main.pop("effective_lookahead/spearman/mean") == "702" and main.pop("all/spearman/mean") == "294 473 702"
+    assert len(main) == 5 and set(main.values()) == {"190 702"}
+
+
+def test_main_grid_calls_do_not_rest_on_monte_carlo_error(main_grid):
+    """Known exceptions, pinned: 702 under C with a 60 s window reading, and 190 in one case B imputation."""
+    unsettled = set()
+    for wid, s in main_grid.items():
+        stopped = s[s.sequential_stopped.astype(bool)]
+        assert stopped.sequential_matches_full.astype(bool).all(), wid
+        p = select(s, PRIMARY)
+        p = p[(p.observed_z >= 0.5) & p.assessable.astype(bool) & (p.resampling_risk > 1e-3)]
+        unsettled |= {(WorldSpec.parse(wid).absence_case, WorldSpec.parse(wid).imputation, int(x)) for x in p.patient_id}
+    assert unsettled == {("C", None, 702), ("B", 6, 190)}
