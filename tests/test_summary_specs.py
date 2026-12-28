@@ -21,7 +21,9 @@ from aamos_concordance.summary import (
     BASE_SPECS,
     MIN_ROWS_GRID,
     SENSITIVITY_SPECS,
-    PRIMARY,
+    PREVIOUS_PRIMARY,
+    PREVIOUS_SPECS,
+    PRIMARY as MAIN,
     V1_SPEC,
     SummarySpec,
     available_specs,
@@ -37,6 +39,8 @@ from aamos_concordance.summary import (
 )
 from tests.synthetic import make_dataset
 
+PRIMARY = PREVIOUS_PRIMARY  # the long-standing checks below are about this spec; MAIN has its own at the end
+
 # --------------------------------------------------------------------------
 # SummarySpec
 # --------------------------------------------------------------------------
@@ -49,8 +53,8 @@ def test_spec_keys_and_parse_round_trip():
         assert sp.null_key == f"{sp.config_set}/{sp.correlation_type}"
     assert PRIMARY == SummarySpec("effective", "spearman", "mean") and PRIMARY.min_rows == 3 and PRIMARY.exclude == "none"
     assert V1_SPEC == SummarySpec("all", "spearman", "mean")
-    assert len(BASE_SPECS) == 12 and len(ALL_SPECS) == 16
-    assert [sp.key for sp in SENSITIVITY_SPECS] == [
+    assert len(BASE_SPECS) == 12 and len(PREVIOUS_SPECS) == 16 and len(ALL_SPECS) == len(set(ALL_SPECS)) == 25
+    assert [sp.key for sp in PREVIOUS_SPECS[12:]] == [
         "effective/spearman/mean/min_rows=5", "effective/spearman/mean/min_rows=20",
         "effective/spearman/mean/min_rows=37", "effective/spearman/mean/exclude=fostair"]
     assert SummarySpec.parse("effective/spearman/mean/min_rows=20").null_key == "effective/spearman/min_rows=20"
@@ -59,7 +63,8 @@ def test_spec_keys_and_parse_round_trip():
 
 
 @pytest.mark.parametrize("bad", [("nope", "spearman", "mean"), ("all", "kendall", "mean"), ("all", "spearman", "mode"),
-                                 ("all", "spearman", "mean", 2), ("all", "spearman", "mean", 3, "everyone")])
+                                 ("all", "spearman", "mean", 2), ("all", "spearman", "mean", 3, "everyone"), ("all", "spearman", "median", 3, "none", "maybe"),
+                                 ("all", "spearman", "mean", 3, "none", "keep")])
 def test_spec_rejects_unknown_values(bad):
     with pytest.raises(ValueError):
         SummarySpec(*bad)
@@ -121,13 +126,13 @@ def synthetic_world():
 
 def test_null_sources_cover_every_spec_with_per_config_null(synthetic_world):
     observed, per_config_null, _ = synthetic_world
-    sources = null_sources_for(per_config_null=per_config_null)
+    sources = null_sources_for(per_config_null=per_config_null, specs=PREVIOUS_SPECS)
     assert set(sources) == {f"{c}/{t}" for c in ("all", "effective", "effective_lookahead") for t in ("spearman", "pearson")} | {
         f"effective/spearman/min_rows={n}" for n in MIN_ROWS_GRID if n != 3}
     # legacy-only gives just the v1 key
     assert set(null_sources_for(legacy_null=sources["all/spearman"])) == {"all/spearman"}
     # a per-config null without row counts cannot serve a minimum above 3
-    assert set(null_sources_for(per_config_null=per_config_null.drop(columns="n_rows"))) == {
+    assert set(null_sources_for(per_config_null=per_config_null.drop(columns="n_rows"), specs=PREVIOUS_SPECS)) == {
         f"{c}/{t}" for c in ("all", "effective", "effective_lookahead") for t in ("spearman", "pearson")}
 
 
@@ -283,7 +288,49 @@ def test_exclusion_removes_patients_and_shrinks_bonferroni(synthetic_world, monk
 def test_select_reads_summaries_written_before_the_options_existed(synthetic_world):
     observed, per_config_null, _ = synthetic_world
     summary = build_world_summary(observed, null_sources=null_sources_for(per_config_null=per_config_null))
-    old = summary[(summary.min_rows == 3) & (summary.exclude == "none")].drop(columns=["min_rows", "exclude"])
+    old = summary[(summary.min_rows == 3) & (summary.exclude == "none") & (summary.perfect == "drop") & summary.config_set.isin(
+        ["all", "effective", "effective_lookahead"])].drop(columns=["min_rows", "exclude", "perfect"])
     assert {sp.key for sp in available_specs(old)} == {sp.key for sp in BASE_SPECS}
     assert select(old, PRIMARY)["observed_z"].tolist() == select(summary, PRIMARY)["observed_z"].tolist()
     assert select(old, SENSITIVITY_SPECS[0]).empty
+
+
+# --------------------------------------------------------------------------
+# The main spec: median over the plausible windows, perfect correlations kept
+# --------------------------------------------------------------------------
+
+def test_main_spec():
+    assert MAIN.key == "plausible/spearman/median/perfect=keep" and SummarySpec.parse(MAIN.key) == MAIN
+    assert MAIN.null_key == "plausible/spearman/perfect=keep"
+    assert [sp.key for sp in SENSITIVITY_SPECS] == [
+        "plausible_wide/spearman/median/perfect=keep", "plausible/spearman/mean", "effective/spearman/median/perfect=keep",
+        "plausible/pearson/median/perfect=keep", "plausible/spearman/median/min_rows=5/perfect=keep",
+        "plausible/spearman/median/min_rows=20/perfect=keep", "plausible/spearman/median/min_rows=37/perfect=keep",
+        "plausible/spearman/median/exclude=fostair/perfect=keep"]
+    with pytest.raises(ValueError, match="only a median"):
+        SummarySpec("plausible", "spearman", "mean", perfect="keep")
+
+
+def test_a_perfect_match_counts_as_the_highest_value_in_observed_and_null_alike():
+    from aamos_concordance.batch import PERFECT_Z, null_from_per_config
+    z = [0.2, 0.4, np.inf, np.nan, 0.6]                       # a perfect window and an undefined one
+    obs = pd.DataFrame({"user_key": 1, "spearman_z": z, "sample_size": 30})
+    kept, dropped = (observed_statistics(obs, perfect=p).iloc[0] for p in ("keep", "drop"))
+    assert kept["median"] == pytest.approx(0.5) and kept["n_valid"] == 4      # median of 0.2 0.4 0.6 perfect
+    assert dropped["median"] == pytest.approx(0.4) and dropped["n_valid"] == 3
+    null = pd.DataFrame({"patient_id": 1, "permutation_idx": 0, "config_idx": range(5), "spearman_z": z, "n_rows": 30})
+    for p, o in (("keep", kept), ("drop", dropped)):
+        assert null_from_per_config(null, perfect=p)["null_median_z"].iloc[0] == pytest.approx(o["median"])
+    # finite even when every window is perfect, and never ranked below an imperfect match
+    all_perfect = observed_statistics(pd.DataFrame({"user_key": 1, "spearman_z": [np.inf] * 3, "sample_size": 30}), perfect="keep")
+    assert all_perfect["median"].iloc[0] == PERFECT_Z == pytest.approx(np.arctanh(0.999))
+    near = observed_statistics(pd.DataFrame({"user_key": 1, "spearman_z": [9.0, 9.0, -np.inf], "sample_size": 30}), perfect="keep")
+    assert near["median"].iloc[0] == PERFECT_Z
+
+
+def test_engine_marks_perfect_correlations():
+    from aamos_concordance.engine import evaluate_config
+    x = np.array([0.0, 1, 2, 3, 4])
+    P = np.vstack([np.arange(5), np.arange(5)[::-1], [1, 0, 2, 3, 4]])
+    z = evaluate_config(x, x, False, P)["spearman"]
+    assert z[0] == np.inf and z[1] == -np.inf and np.isfinite(z[2])

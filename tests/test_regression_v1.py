@@ -64,11 +64,11 @@ def test_group_config_defaults_to_the_main_analysis():
     from aamos_concordance.worlds import BASELINE, PRIMARY_WORLD
     from tests.test_baseline_world import BASELINE_CONCORDANT_MEAN, BASELINE_CONCORDANT_MEDIAN
     assert config.ACTIVE_WORLD == PRIMARY_WORLD
-    assert config.GROUPS["concordant"]["patients"] == [190, 702]
-    assert config.GROUPS["median_concordant"]["patients"] == [190, 294, 702]
+    assert config.GROUPS["concordant"]["patients"] == [190, 294, 473, 702]
+    assert config.GROUPS["mean_concordant"]["patients"] == [190, 473, 702] and "median_concordant" not in config.GROUPS
     # too few answers to judge: in the sample, but in neither group
     assert config.NOT_ASSESSABLE_PATIENTS == [328, 398, 454, 917]
-    assert config.get_remaining_patients("concordant") == [113, 294, 343, 447, 473, 514, 625, 701, 939]
+    assert config.get_remaining_patients("concordant") == [113, 343, 447, 514, 625, 701, 939]
     assert len(config.ASSESSED_PATIENTS) == 15
     try:
         config.set_active_world(BASELINE)  # the plain-shuffle world is still selectable, with its own sets

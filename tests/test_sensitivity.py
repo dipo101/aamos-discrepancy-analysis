@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 
 import pandas as pd
 import pytest
@@ -18,14 +19,15 @@ from aamos_concordance.sensitivity import (
     world_stability,
     worlds_to_rerun,
 )
-from aamos_concordance.summary import PRIMARY, SummarySpec
+from aamos_concordance.summary import PREVIOUS_PRIMARY, PRIMARY, SENSITIVITY_SPECS, SPEC_COLUMNS, SummarySpec
 from aamos_concordance.worlds import BASELINE
 
 
 def _summary(rows):
     """rows: (patient_id, observed_z, significant) for the primary spec only."""
     df = pd.DataFrame(rows, columns=["patient_id", "observed_z", "significant_bonferroni"])
-    df["config_set"], df["correlation_type"], df["measure"] = "effective", "spearman", "mean"
+    for c in SPEC_COLUMNS:
+        df[c] = getattr(PRIMARY, c)
     return df
 
 
@@ -134,7 +136,7 @@ def test_committed_grid_matches_recomputation():
     sens = SHUFFLE
     committed = pd.read_csv(sens / "grid.csv", keep_default_na=False)
     summaries = load_world_summaries(null_scheme="shuffle")
-    fresh = grid(summaries)
+    fresh = grid(summaries).drop(columns="perfect")  # an option newer than the archive
     fresh["imputation"] = fresh["imputation"].astype(str)
     fresh["threshold"] = fresh["threshold"].astype(float)
     committed["threshold"] = committed["threshold"].astype(float)
@@ -142,7 +144,7 @@ def test_committed_grid_matches_recomputation():
     fresh["changed"] = fresh["changed"].astype(bool)
     pd.testing.assert_frame_equal(committed, fresh, check_dtype=False)
     listing = json.loads((sens / "worlds_to_rerun.json").read_text())
-    fresh = worlds_to_rerun(summaries)
+    fresh = worlds_to_rerun(summaries, spec=PREVIOUS_PRIMARY)
     assert {k: listing[k] for k in fresh} == fresh
     assert BASELINE.world_id not in listing["rerun"]
     # A worlds that lose 917 (other spans, real/resolution readings) and every C world, whose set always differs
@@ -215,11 +217,11 @@ def test_committed_spec_stability_headline():
 def test_spec_stability_compares_each_option_with_the_primary():
     def rows(spec, members_z):
         df = pd.DataFrame(members_z, columns=["patient_id", "observed_z", "significant_bonferroni"])
-        for c in ("config_set", "correlation_type", "measure", "min_rows", "exclude"):
+        for c in SPEC_COLUMNS:
             df[c] = getattr(spec, c)
         return df
-    excl = SummarySpec("effective", "spearman", "mean", exclude="fostair")
-    mr20 = SummarySpec("effective", "spearman", "mean", min_rows=20)
+    excl, mr20 = replace(PRIMARY, exclude="fostair"), replace(PRIMARY, min_rows=20)
+    assert {excl, mr20} <= set(SENSITIVITY_SPECS)
     summary = pd.concat([
         rows(PRIMARY, [(1, 0.9, True), (2, 0.6, True), (917, 0.99, True)]),
         rows(excl, [(1, 0.9, True), (2, 0.6, True)]),
