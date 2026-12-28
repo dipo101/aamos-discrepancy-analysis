@@ -114,6 +114,7 @@ class SummarySpec:
     measure: str = "mean"
     min_rows: int = MIN_ROWS_FOR_CORRELATION_V1
     exclude: str = "none"
+    perfect: str = "drop"
 
     def __post_init__(self):
         if self.config_set not in CONFIG_SETS:
@@ -127,22 +128,28 @@ class SummarySpec:
         object.__setattr__(self, "min_rows", int(self.min_rows))
         if self.exclude not in PATIENT_EXCLUSIONS:
             raise ValueError(f"exclude must be one of {tuple(PATIENT_EXCLUSIONS)}, got {self.exclude!r}")
+        if self.perfect not in ("drop", "keep"):
+            raise ValueError(f"perfect must be 'drop' or 'keep', got {self.perfect!r}")
+        if self.perfect == "keep" and self.measure != "median":
+            raise ValueError("perfect correlations have an infinite Fisher Z, so only a median can keep them")
 
     @property
     def _suffix(self) -> str:
-        """Non-default options as ``/min_rows=N`` and ``/exclude=X`` (empty for the defaults, so v1 keys are unchanged)."""
+        """Non-default options as ``/min_rows=N``, ``/exclude=X`` and ``/perfect=keep`` (empty for the defaults)."""
         out = ""
         if self.min_rows != MIN_ROWS_FOR_CORRELATION_V1:
             out += f"/min_rows={self.min_rows}"
         if self.exclude != "none":
             out += f"/exclude={self.exclude}"
+        if self.perfect != "drop":
+            out += f"/perfect={self.perfect}"
         return out
 
     @property
     def null_key(self) -> str:
         """Identifies the null distribution a spec needs (statistic and exclusion are applied afterwards)."""
         mr = f"/min_rows={self.min_rows}" if self.min_rows != MIN_ROWS_FOR_CORRELATION_V1 else ""
-        return f"{self.config_set}/{self.correlation_type}{mr}"
+        return f"{self.config_set}/{self.correlation_type}{mr}" + ("" if self.perfect == "drop" else f"/perfect={self.perfect}")
 
     @property
     def key(self) -> str:
@@ -160,7 +167,7 @@ class SummarySpec:
         options = {}
         for part in parts[3:]:
             name, sep, value = part.partition("=")
-            if not sep or name not in ("min_rows", "exclude") or name in options:
+            if not sep or name not in ("min_rows", "exclude", "perfect") or name in options:
                 raise ValueError(f"not a summary spec: {key!r} (bad option {part!r})")
             options[name] = int(value) if name == "min_rows" else value
         return cls(*parts[:3], **options)
@@ -178,13 +185,24 @@ class SummarySpec:
         return self.key
 
 
-PRIMARY = SummarySpec("effective", "spearman", "mean")
+PRIMARY = SummarySpec("plausible", "spearman", "median", perfect="keep")
 V1_SPEC = SummarySpec("all", "spearman", "mean")
-BASE_SPECS = [SummarySpec(c, t, m) for c in CONFIG_SETS for t in CORRELATION_TYPES for m in MEASURES]
-# One option at a time around the primary (the look-ahead variant is a config set, so it is in BASE_SPECS).
-SENSITIVITY_SPECS = ([replace(PRIMARY, min_rows=n) for n in MIN_ROWS_GRID if n != PRIMARY.min_rows]
-                     + [replace(PRIMARY, exclude=x) for x in PATIENT_EXCLUSIONS if x != PRIMARY.exclude])
-ALL_SPECS = BASE_SPECS + SENSITIVITY_SPECS
+PREVIOUS_PRIMARY = SummarySpec("effective", "spearman", "mean")  # until 2026-12-28; the archived shuffle grid uses it
+
+
+def _one_option_at_a_time(spec: SummarySpec) -> List[SummarySpec]:
+    return ([replace(spec, min_rows=n) for n in MIN_ROWS_GRID if n != spec.min_rows]
+            + [replace(spec, exclude=x) for x in PATIENT_EXCLUSIONS if x != spec.exclude])
+
+
+BASE_SPECS = [SummarySpec(c, t, m) for c in ("all", "effective", "effective_lookahead") for t in CORRELATION_TYPES for m in MEASURES]
+PREVIOUS_SPECS = BASE_SPECS + _one_option_at_a_time(PREVIOUS_PRIMARY)
+# Around the primary: the wider windows, the mean (which cannot keep perfect matches), every non-look-ahead
+# window, Pearson, then the minimum rows and the exclusion.
+WIDE_SPEC, MEAN_SPEC = replace(PRIMARY, config_set="plausible_wide"), SummarySpec("plausible", "spearman", "mean")
+SENSITIVITY_SPECS = [WIDE_SPEC, MEAN_SPEC, replace(PRIMARY, config_set="effective"), replace(PRIMARY, correlation_type="pearson"),
+                     *_one_option_at_a_time(PRIMARY)]
+ALL_SPECS = [PRIMARY, *SENSITIVITY_SPECS, *PREVIOUS_SPECS]
 # Null values whose distance from the centre is this close to the observed
 # distance are ties; they count as exceedances (see module docstring).
 TIE_TOLERANCE = 1e-12
@@ -197,12 +215,13 @@ def observed_statistics(
     *,
     min_rows: int = MIN_ROWS_FOR_CORRELATION_V1,
     exclude: Iterable[int] = (),
+    perfect: str = "drop",
 ) -> pd.DataFrame:
     """Per-patient mean and median of finite Z, plus the count of finite configs.
 
     ``config_indices`` restricts to a configuration set (``None`` = all).
     ``min_rows`` drops configurations whose ``sample_size`` is below it;
-    ``exclude`` drops patients.
+    ``exclude`` drops patients; ``perfect="keep"`` counts perfect correlations.
 
     Computed per patient with ``Series.mean()`` / ``Series.median()`` on the
     finite subset, exactly as v1's ``create_summary_statistics`` did. The
@@ -218,6 +237,9 @@ def observed_statistics(
     exclude = set(int(x) for x in exclude)
     if exclude:
         per_config = per_config[~per_config["user_key"].isin(exclude)]
+    if perfect == "keep":
+        from .batch import keep_perfect
+        per_config = per_config.assign(**{z_column: keep_perfect(per_config[z_column])})
     rows = []
     for pid, g in per_config.groupby("user_key", sort=True):
         if min_rows > MIN_ROWS_FOR_CORRELATION_V1:
@@ -334,7 +356,7 @@ def null_sources_for(
             sources[key] = null_from_per_config(
                 per_config_null, correlation_type=sp.correlation_type,
                 config_indices=config_indices_for(sp.config_set, sp.correlation_type, absence_case),
-                min_rows=sp.min_rows)
+                min_rows=sp.min_rows, perfect=sp.perfect)
     return sources
 
 
@@ -369,7 +391,7 @@ def build_world_summary(
             continue
         indices = spec.config_indices_in(absence_case)
         obs = observed_statistics(per_config, f"{spec.correlation_type}_z", indices,
-                                  min_rows=spec.min_rows, exclude=spec.excluded_patients).set_index("patient_id")
+                                  min_rows=spec.min_rows, exclude=spec.excluded_patients, perfect=spec.perfect).set_index("patient_id")
         null = null_sources[spec.null_key]
         if spec.excluded_patients:
             null = null[~null["patient_id"].isin(spec.excluded_patients)]
@@ -389,7 +411,7 @@ def build_world_summary(
     return out.sort_values([*SPEC_COLUMNS, "p_value", "patient_id"], kind="stable").reset_index(drop=True)
 
 
-SPEC_COLUMNS = ["config_set", "correlation_type", "measure", "min_rows", "exclude"]
+SPEC_COLUMNS = ["config_set", "correlation_type", "measure", "min_rows", "exclude", "perfect"]
 
 
 def _insert_spec_columns(table: pd.DataFrame, spec: SummarySpec) -> None:
@@ -407,7 +429,7 @@ def observed_table(per_config: pd.DataFrame, specs: Iterable[SummarySpec] = ALL_
     for spec in specs:
         indices = spec.config_indices_in(absence_case)
         obs = observed_statistics(per_config, f"{spec.correlation_type}_z", indices,
-                                  min_rows=spec.min_rows, exclude=spec.excluded_patients)
+                                  min_rows=spec.min_rows, exclude=spec.excluded_patients, perfect=spec.perfect)
         obs = obs.rename(columns={spec.measure: "observed_z"})[["patient_id", "observed_z", "n_valid"]]
         _insert_spec_columns(obs, spec)
         obs["n_configs_in_set"] = len(indices)
@@ -416,10 +438,11 @@ def observed_table(per_config: pd.DataFrame, specs: Iterable[SummarySpec] = ALL_
 
 
 def _spec_frame(summary: pd.DataFrame) -> pd.DataFrame:
-    """The spec columns of a summary; tables written before min_rows/exclude existed get the defaults."""
+    """The spec columns of a summary; tables written before an option existed get its default."""
     cols = summary.reindex(columns=SPEC_COLUMNS)
     cols["min_rows"] = cols["min_rows"].fillna(MIN_ROWS_FOR_CORRELATION_V1).astype(int)
     cols["exclude"] = cols["exclude"].fillna("none")
+    cols["perfect"] = cols["perfect"].fillna("drop")
     return cols
 
 

@@ -211,10 +211,20 @@ def is_lookahead(cfg: Dict) -> bool:
     return _window_key(cfg["timestamp_window"], cfg["use_daily_max_windows"], cfg["use_calendar_days"]) in LOOKAHEAD_WINDOWS
 
 
-# all: the 132 (v1). effective: one representative per structural class,
-# look-ahead windows excluded (primary). effective_lookahead: the same with
-# the look-ahead windows kept.
-CONFIG_SETS = ("all", "effective", "effective_lookahead")
+# Windows that could be what someone meant by "the past 24 hours". Chosen from
+# the wording of the question, the same for everyone, on 2026-12-28 (after the
+# first AAMOS-00 results, before any validation data).
+PLAUSIBLE_WINDOWS = frozenset({("rolling", 12), ("rolling", 24), ("rolling", 36), ("fixed_chunk", 36), ("calendar", 1)})
+# Readings that fit an occasional answer (after a missed day, say) but not a
+# typical one: twice the period asked about, or the 24 hours before it.
+# Calendar day -2 is in neither set.
+WIDER_WINDOWS = frozenset({("rolling", 48), ("fixed_chunk", 48)})
+
+# all: the 132 (v1). plausible: one representative per structural class in
+# PLAUSIBLE_WINDOWS (primary). plausible_wide: WIDER_WINDOWS added.
+# effective: every window except the look-ahead ones (primary until
+# 2026-12-28). effective_lookahead: the same with the look-ahead windows kept.
+CONFIG_SETS = ("all", "effective", "effective_lookahead", "plausible", "plausible_wide")
 
 OBSERVED_CONFIG_KEY = ["timestamp_window", "use_daily_max_windows", "use_calendar_days",
                        "filter_out_zero_usage_entries", "categorization_method"]
@@ -229,6 +239,11 @@ def config_indices_for(config_set: str, correlation_type: str, absence_case: str
     if config_set == "effective":
         combos = generate_param_combinations()
         return [i for i in effective_config_indices(correlation_type, absence_case) if not is_lookahead(combos[i])]
+    if config_set in ("plausible", "plausible_wide"):
+        combos = generate_param_combinations()
+        windows = PLAUSIBLE_WINDOWS | (WIDER_WINDOWS if config_set == "plausible_wide" else frozenset())
+        return [i for i in effective_config_indices(correlation_type, absence_case)
+                if _window_key(combos[i]["timestamp_window"], combos[i]["use_daily_max_windows"], combos[i]["use_calendar_days"]) in windows]
     raise ValueError(f"config_set must be one of {CONFIG_SETS}, got {config_set!r}")
 
 

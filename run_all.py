@@ -1,7 +1,7 @@
 """
 Master runner script for all comparison analyses.
 
-Runs each analysis script for each group definition (concordant and median_concordant).
+Runs each analysis script for each group definition (concordant and mean_concordant).
 
 Usage:
     python run_all.py                       # Run all analyses for all groups (baseline world)
@@ -14,7 +14,7 @@ Usage:
 import argparse
 import subprocess
 import sys
-from config import GROUPS, add_world_argument, set_active_world
+from config import GROUP_NAMES, GROUPS, add_world_argument, set_active_world
 
 COMPARISON_SCRIPTS = [
     "demographic_comparison.py",
@@ -45,7 +45,7 @@ def run_script(script: str, group: str, world: str, summary: str | None) -> bool
 
 def main():
     parser = argparse.ArgumentParser(description="Run all comparison analyses.")
-    parser.add_argument("--group", choices=list(GROUPS.keys()),
+    parser.add_argument("--group", choices=GROUP_NAMES,
                         help="Run only this group (default: run all groups)")
     parser.add_argument("--skip-sentiment", action="store_true",
                         help="Skip sentiment and clustering analyses (require OpenAI API)")

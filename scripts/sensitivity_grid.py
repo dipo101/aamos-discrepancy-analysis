@@ -29,9 +29,9 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from aamos_concordance import write_sidecar  # noqa: E402
 from aamos_concordance.sensitivity import (  # noqa: E402
-    case_b_stability, grid, grid_baseline, load_world_summaries, null_scheme_comparison, spec_stability, threshold_curve, world_stability, worlds_to_rerun,
+    ONE_AT_A_TIME_SPECS, PREVIOUS_ONE_AT_A_TIME_SPECS, case_b_stability, grid, grid_baseline, load_world_summaries, null_scheme_comparison, spec_stability, threshold_curve, world_stability, worlds_to_rerun,
 )
-from aamos_concordance.summary import PRIMARY  # noqa: E402
+from aamos_concordance.summary import PREVIOUS_PRIMARY, PRIMARY  # noqa: E402
 from aamos_concordance.null_schemes import DEFAULT_NULL_SCHEME, PRIMARY_NULL_SCHEME  # noqa: E402
 from aamos_concordance.worlds import V2_DIR  # noqa: E402
 
@@ -45,21 +45,23 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     summaries = load_world_summaries(null_scheme=DEFAULT_NULL_SCHEME if args.shuffle else PRIMARY_NULL_SCHEME)
     baseline = grid_baseline(summaries)
-    extra = {"script": "sensitivity_grid.py", "worlds": sorted(summaries), "primary_spec": PRIMARY.key, "baseline": baseline}
+    spec = PREVIOUS_PRIMARY if args.shuffle else PRIMARY  # the shuffle grid is archived as it was reported
+    extra = {"script": "sensitivity_grid.py", "worlds": sorted(summaries), "primary_spec": spec.key, "baseline": baseline}
 
-    g = grid(summaries)
+    as_archived = (lambda t: t.drop(columns="perfect")) if args.shuffle else (lambda t: t)  # option newer than the archive
+    g = as_archived(grid(summaries))
     g.to_csv(out / "grid.csv", index=False)
     write_sidecar(out / "grid.csv", extra=extra)
 
-    ws = world_stability(summaries)
+    ws = world_stability(summaries, spec=spec)
     ws.to_csv(out / "world_stability.csv", index=False)
     write_sidecar(out / "world_stability.csv", extra=extra)
 
-    cb = case_b_stability(summaries)
+    cb = case_b_stability(summaries, spec=spec)
     cb.to_csv(out / "case_b_stability.csv", index=False)
     write_sidecar(out / "case_b_stability.csv", extra=extra)
 
-    ss = spec_stability(summaries)
+    ss = spec_stability(summaries, specs=PREVIOUS_ONE_AT_A_TIME_SPECS if args.shuffle else ONE_AT_A_TIME_SPECS)
     ss.to_csv(out / "spec_stability.csv", index=False)
     write_sidecar(out / "spec_stability.csv", extra=extra)
 
@@ -68,16 +70,16 @@ def main(argv=None) -> int:
         ns.to_csv(out / "null_schemes.csv", index=False)
         write_sidecar(out / "null_schemes.csv", extra=extra)
 
-    tc = threshold_curve(summaries[baseline])
+    tc = as_archived(threshold_curve(summaries[baseline]))
     tc.to_csv(out / "threshold_curve.csv", index=False)
     write_sidecar(out / "threshold_curve.csv", extra=extra)
 
-    rerun = worlds_to_rerun(summaries)
-    (out / "worlds_to_rerun.json").write_text(json.dumps({"baseline": baseline, "spec": PRIMARY.key,
+    rerun = worlds_to_rerun(summaries, spec=spec)
+    (out / "worlds_to_rerun.json").write_text(json.dumps({"baseline": baseline, "spec": spec.key,
                                                             "threshold": 0.5, **rerun}, indent=2) + "\n")
 
     print(f"{len(summaries)} worlds, {len(g)} grid cells\n")
-    print("World stability at the primary spec (effective/spearman/mean, t = 0.5):")
+    print(f"World stability at the primary spec ({spec}, t = 0.5):")
     print(ws[["world_id", "n_concordant", "concordant", "changed", "joiners", "leavers", "imputations"]].to_string(index=False))
     print("\nOne-at-a-time sensitivities vs the primary spec (baseline world):")
     base = ss[ss.world_id == baseline]

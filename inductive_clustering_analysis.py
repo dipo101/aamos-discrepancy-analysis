@@ -7,7 +7,7 @@ This script performs proper inductive clustering to:
 3. Validate or refine our thematic categories
 
 Usage:
-    python inductive_clustering_analysis.py [--group concordant|median_concordant]
+    python inductive_clustering_analysis.py [--group concordant|mean_concordant]
 
 Groups are defined in config.py and selected via the --group argument.
 """
@@ -29,7 +29,7 @@ from sklearn.metrics import silhouette_score, silhouette_samples
 from scipy.cluster.hierarchy import dendrogram, linkage
 import openai
 from aamos_concordance import find_raw_file
-from config import GROUPS, FEEDBACK_PATIENTS, get_group_config, get_output_dir, add_world_argument, set_active_world, record_run_provenance
+from config import GROUPS, GROUP_NAMES, FEEDBACK_PATIENTS, get_group_config, get_output_dir, add_world_argument, set_active_world, record_run_provenance
 
 # These module-level variables are set in main() based on --group arg
 OUTPUT_DIR = None
@@ -322,7 +322,7 @@ def hierarchical_clustering_dendrogram(embeddings, feedback_df):
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Inductive clustering analysis.")
-    parser.add_argument("--group", choices=list(GROUPS.keys()), default="concordant",
+    parser.add_argument("--group", choices=GROUP_NAMES, default="concordant",
                         help="Patient group definition to use (default: concordant)")
     add_world_argument(parser)
     args = parser.parse_args()

@@ -29919,6 +29919,11 @@
       294,
       702
     ],
+    "effective/spearman/median/perfect=keep": [
+      190,
+      294,
+      702
+    ],
     "effective_lookahead/pearson/mean": [
       294,
       473,
@@ -29934,6 +29939,54 @@
       702
     ],
     "effective_lookahead/spearman/median": [
+      190,
+      294,
+      473,
+      702
+    ],
+    "plausible/pearson/median/perfect=keep": [
+      190,
+      294,
+      473,
+      702
+    ],
+    "plausible/spearman/mean": [
+      190,
+      473,
+      702
+    ],
+    "plausible/spearman/median/exclude=fostair/perfect=keep": [
+      190,
+      294,
+      473,
+      702
+    ],
+    "plausible/spearman/median/perfect=keep": [
+      190,
+      294,
+      473,
+      702
+    ],
+    "plausible/spearman/median/min_rows=5/perfect=keep": [
+      190,
+      294,
+      473,
+      702
+    ],
+    "plausible/spearman/median/min_rows=20/perfect=keep": [
+      190,
+      294,
+      473,
+      702
+    ],
+    "plausible/spearman/median/min_rows=37/perfect=keep": [
+      190,
+      294,
+      343,
+      473,
+      702
+    ],
+    "plausible_wide/spearman/median/perfect=keep": [
       190,
       294,
       473,

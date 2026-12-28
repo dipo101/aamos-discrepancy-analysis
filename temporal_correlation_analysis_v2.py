@@ -4,7 +4,7 @@ Temporal Correlation Analysis
 Generates temporal correlation plots for concordant vs remaining patients.
 
 Usage:
-    python temporal_correlation_analysis_v2.py [--group concordant|median_concordant]
+    python temporal_correlation_analysis_v2.py [--group concordant|mean_concordant]
 
 Groups are defined in config.py and selected via the --group argument.
 
@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import List, Tuple
 import warnings
 warnings.filterwarnings('ignore')
-from config import GROUPS, ASSESSED_PATIENTS, get_group_config, get_remaining_patients, get_output_dir, add_world_argument, set_active_world, record_run_provenance
+from config import GROUPS, GROUP_NAMES, ASSESSED_PATIENTS, get_group_config, get_remaining_patients, get_output_dir, add_world_argument, set_active_world, record_run_provenance
 
 # =============================================================================
 # CONFIGURATION
@@ -364,7 +364,7 @@ def plot_individual_optimal_users(
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Temporal correlation analysis.")
-    parser.add_argument("--group", choices=list(GROUPS.keys()), default="concordant",
+    parser.add_argument("--group", choices=GROUP_NAMES, default="concordant",
                         help="Patient group definition to use (default: concordant)")
     add_world_argument(parser)
     args = parser.parse_args()

@@ -109,12 +109,23 @@ def run_batch(
     return records, per_config, datasets
 
 
+# Stand-in for the infinite Fisher Z of a perfect correlation (r = 0.999). Other Z are clipped to it, so a
+# perfect match is never ranked below an imperfect one. It only shows if at least half the configurations are perfect.
+PERFECT_Z = float(np.arctanh(0.999))
+
+
+def keep_perfect(z):
+    """Fisher Z with perfect correlations counted as the highest (or lowest) possible value. For medians only."""
+    return z.clip(-PERFECT_Z, PERFECT_Z)
+
+
 def null_from_per_config(
     per_config: pd.DataFrame,
     *,
     correlation_type: str = "spearman",
     config_indices: Optional[Sequence[int]] = None,
     min_rows: int = 3,
+    perfect: str = "drop",
 ) -> pd.DataFrame:
     """Re-summarise a per-config null table into per-permutation statistics.
 
@@ -125,6 +136,7 @@ def null_from_per_config(
     Summaries use the same finite-only rule as :func:`summarize_correlations`.
     ``min_rows`` above 3 also treats a configuration as invalid in a
     permutation whose correlation used fewer rows (needs ``n_rows``).
+    ``perfect="keep"`` counts perfect correlations (see :func:`keep_perfect`).
     """
     if correlation_type not in CORRELATION_TYPES:
         raise ValueError(f"correlation_type must be one of {CORRELATION_TYPES}, got {correlation_type!r}")
@@ -137,6 +149,8 @@ def null_from_per_config(
             raise ValueError("min_rows above 3 needs the per-config null's n_rows column")
         df = df.assign(**{col: df[col].where(df["n_rows"] >= min_rows)})
     df = df[["patient_id", "permutation_idx", col]]
+    if perfect == "keep":
+        df = df.assign(**{col: keep_perfect(df[col])})
     valid = df[np.isfinite(df[col])]
 
     g = valid.groupby(["patient_id", "permutation_idx"])[col]
