@@ -1,0 +1,48 @@
+# One page for Kevin: what changed since October, and what we need to agree
+
+*28 December 2026. Results are from PR #35. The method in full is in [preregistration.md](preregistration.md).*
+
+**The concordant users are now 190, 294, 473 and 702.** You last saw 190, 702 and 917.
+
+## How the result moved
+
+| Step | Why | Concordant |
+|---|---|---|
+| October version | | 190, 702, 917 |
+| 1. Fairer permutation test | Shuffling single answers assumes one day says nothing about the next, but use carries over from day to day. In simulation, clear carry-over gave 10–24 % false alarms instead of 5 %. We now shuffle blocks of answers: 7 at a time, or 4 for records under 56 answers. | 190, 702 |
+| 2. Score only the windows that fit the question | The old mean included windows that skip the past 24 hours, and dropped perfect matches as invalid. We now take the **median** Fisher Z over five windows, and a perfect match counts as the highest value. | **190, 294, 473, 702** |
+
+The five windows are the last 12, 24 and 36 hours, the 24 hours ending 12 hours before the answer, and yesterday.
+
+**917 did not become discordant.** With 9 answers, no result could be significant, so 917 cannot be assessed. The same goes for 328, 398 and 454. The comparison is now 4 concordant against 7 others.
+
+## Does the new score work?
+
+We made up studies of 100 people where we know who is accurate.
+
+| | Accurate people found | Wrongly called concordant |
+|---|---|---|
+| Inhaler study, old score | 37 of 50 | 0 of 50 |
+| Inhaler study, new score | 50 of 50 | 0 of 50 |
+| Sleep study, new score | 50 of 50 | 0 of 50 |
+
+It can still miss some: people who counted only the last 12 hours were found 42 % of the time.
+
+## How firm are the four?
+
+- **The same four** come out with wider windows, with Pearson, with at least 5 or 20 answers per score, without the Fostair users, and under every reading of duplicate rows.
+- **473 is the most stable to how the data are read.** It drops out only when missing device data is filled in with random draws, or if we go back to all eight of the old windows.
+- **702** drops out only if we both remove windows with no device record and merge puffs within 60 seconds. That leaves about 14 days.
+- **190** drops out when we remove windows with no device record, and when we keep only the dates the device was active, which leaves 19 answers.
+- **294 is borderline**: 0.54 against a cut-off of 0.5. Using the mean instead of the median drops it.
+
+**What we must say in the paper:** both changes were made after seeing the first AAMOS-00 results. That makes AAMOS-00 the development data, and the new studies the real test.
+
+## What we need from you
+
+1. Are you happy with the new score, and with these four as the main result?
+2. For the sleep study: ignore nights over 16 hours, and compare the values as recorded, to the half hour and to the hour?
+3. Is it right to report the share of concordant people in each new study without setting a pass mark?
+4. Should we add Parkinson's (the COPS dataset) as a third condition? It can be downloaded now, but it compares the same symptom rather than the same unit.
+
+Once you agree, we freeze the method and register it on OSF before opening any new data.
