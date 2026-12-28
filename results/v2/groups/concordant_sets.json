@@ -15717,6 +15717,86 @@
       702
     ]
   },
+  "span=union__case=A__null=block": {
+    "all/pearson/mean": [
+      294,
+      473,
+      702
+    ],
+    "all/pearson/median": [
+      190,
+      294,
+      473,
+      702
+    ],
+    "all/spearman/mean": [
+      294,
+      473,
+      702
+    ],
+    "all/spearman/median": [
+      190,
+      294,
+      473,
+      702
+    ],
+    "effective/pearson/mean": [
+      190,
+      473,
+      702
+    ],
+    "effective/pearson/median": [
+      190,
+      294,
+      473,
+      702
+    ],
+    "effective/spearman/mean/exclude=fostair": [
+      190,
+      702
+    ],
+    "effective/spearman/mean": [
+      190,
+      702
+    ],
+    "effective/spearman/mean/min_rows=5": [
+      190,
+      702
+    ],
+    "effective/spearman/mean/min_rows=20": [
+      190,
+      702
+    ],
+    "effective/spearman/mean/min_rows=37": [
+      190,
+      702
+    ],
+    "effective/spearman/median": [
+      190,
+      294,
+      702
+    ],
+    "effective_lookahead/pearson/mean": [
+      294,
+      473,
+      702
+    ],
+    "effective_lookahead/pearson/median": [
+      190,
+      294,
+      473,
+      702
+    ],
+    "effective_lookahead/spearman/mean": [
+      702
+    ],
+    "effective_lookahead/spearman/median": [
+      190,
+      294,
+      473,
+      702
+    ]
+  },
   "span=union__case=A__null=block14": {
     "all/pearson/mean": [
       294,

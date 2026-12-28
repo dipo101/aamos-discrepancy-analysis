@@ -17,26 +17,35 @@ Usage:  python scripts/sensitivity_grid.py
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
+
+import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
 from aamos_concordance import write_sidecar  # noqa: E402
 from aamos_concordance.sensitivity import (  # noqa: E402
-    case_b_stability, grid, load_world_summaries, null_scheme_comparison, spec_stability, threshold_curve, world_stability, worlds_to_rerun,
+    case_b_stability, grid, grid_baseline, load_world_summaries, null_scheme_comparison, spec_stability, threshold_curve, world_stability, worlds_to_rerun,
 )
 from aamos_concordance.summary import PRIMARY  # noqa: E402
-from aamos_concordance.worlds import BASELINE, V2_DIR  # noqa: E402
+from aamos_concordance.null_schemes import DEFAULT_NULL_SCHEME, PRIMARY_NULL_SCHEME  # noqa: E402
+from aamos_concordance.worlds import V2_DIR  # noqa: E402
 
 
 def main(argv=None) -> int:
-    out = V2_DIR / "sensitivity"
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--shuffle", action="store_true",
+                        help="the comparison grid under v1's plain shuffle, written to sensitivity/shuffle/")
+    args = parser.parse_args(argv)
+    out = V2_DIR / "sensitivity" / "shuffle" if args.shuffle else V2_DIR / "sensitivity"
     out.mkdir(parents=True, exist_ok=True)
-    summaries = load_world_summaries()
-    extra = {"script": "sensitivity_grid.py", "worlds": sorted(summaries), "primary_spec": PRIMARY.key, "baseline": BASELINE.world_id}
+    summaries = load_world_summaries(null_scheme=DEFAULT_NULL_SCHEME if args.shuffle else PRIMARY_NULL_SCHEME)
+    baseline = grid_baseline(summaries)
+    extra = {"script": "sensitivity_grid.py", "worlds": sorted(summaries), "primary_spec": PRIMARY.key, "baseline": baseline}
 
     g = grid(summaries)
     g.to_csv(out / "grid.csv", index=False)
@@ -54,24 +63,24 @@ def main(argv=None) -> int:
     ss.to_csv(out / "spec_stability.csv", index=False)
     write_sidecar(out / "spec_stability.csv", extra=extra)
 
-    ns = null_scheme_comparison()
+    ns = null_scheme_comparison() if not args.shuffle else pd.DataFrame()
     if not ns.empty:
         ns.to_csv(out / "null_schemes.csv", index=False)
         write_sidecar(out / "null_schemes.csv", extra=extra)
 
-    tc = threshold_curve(summaries[BASELINE.world_id])
+    tc = threshold_curve(summaries[baseline])
     tc.to_csv(out / "threshold_curve.csv", index=False)
     write_sidecar(out / "threshold_curve.csv", extra=extra)
 
     rerun = worlds_to_rerun(summaries)
-    (out / "worlds_to_rerun.json").write_text(json.dumps({"baseline": BASELINE.world_id, "spec": PRIMARY.key,
+    (out / "worlds_to_rerun.json").write_text(json.dumps({"baseline": baseline, "spec": PRIMARY.key,
                                                             "threshold": 0.5, **rerun}, indent=2) + "\n")
 
     print(f"{len(summaries)} worlds, {len(g)} grid cells\n")
     print("World stability at the primary spec (effective/spearman/mean, t = 0.5):")
     print(ws[["world_id", "n_concordant", "concordant", "changed", "joiners", "leavers", "imputations"]].to_string(index=False))
     print("\nOne-at-a-time sensitivities vs the primary spec (baseline world):")
-    base = ss[ss.world_id == BASELINE.world_id]
+    base = ss[ss.world_id == baseline]
     print(base[["spec", "n_assessed", "n_concordant", "concordant", "joiners", "leavers"]].to_string(index=False))
     print("\nCase B stability (patients concordant in at least one imputation):")
     print(cb[cb.n_concordant > 0][["span", "duplicates", "patient_id", "n_imputations", "n_significant", "n_above_threshold", "n_concordant", "mean_observed_z"]].round(3).to_string(index=False))

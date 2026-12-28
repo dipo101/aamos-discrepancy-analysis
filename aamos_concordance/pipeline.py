@@ -37,10 +37,11 @@ from .batch import null_from_per_config
 from .configs import OBSERVED_CONFIG_KEY, generate_param_combinations
 from .data import RawData
 from .duplicates import apply_duplicate_reading
-from .null_schemes import BLOCK_LENGTHS
+from .null_schemes import block_length_for
 from .provenance import git_state, write_sidecar
 from .spans import Span, apply_span
 from .summary import (
+    ALPHA,
     build_world_summary,
     derive_concordant_sets,
     null_sources_for,
@@ -144,11 +145,11 @@ def generate_world_null(
             continue
         t0 = time.time()
         n_exact = engine.n_distinct_permutations(q["daily_relief_inhaler"].to_numpy(float))
-        if w.null_scheme in BLOCK_LENGTHS:
-            pc, floor = engine.run_patient_blocks(pid, q, inh, 0, n_perm, seed, BLOCK_LENGTHS[w.null_scheme],
-                                                  param_combinations=combos, world=w)
+        length = block_length_for(w.null_scheme, len(q))
+        if length is not None:
+            pc, floor = engine.run_patient_blocks(pid, q, inh, 0, n_perm, seed, length, param_combinations=combos, world=w)
             modes[pid] = {"mode": "sampled", "n_permutations": n_perm, "seed": seed,
-                          "block_length": BLOCK_LENGTHS[w.null_scheme], "attainable_p": floor}
+                          "block_length": length, "attainable_p": floor}
         elif exact_max and n_exact <= exact_max:
             pc = engine.run_patient_exact(pid, q, inh, param_combinations=combos, limit=exact_max, world=w)
             modes[pid] = {"mode": "exact", "n_permutations": int(n_exact)}
@@ -216,6 +217,10 @@ def summarize_world(world, observed, per_config_null, modes, config, prov, *, sc
     summary = build_world_summary(
         observed, null_sources=null_sources_for(legacy_null=legacy, per_config_null=per_config_null, absence_case=w.absence_case),
         absence_case=w.absence_case, exact_patients=exact_patients)
+    if any("attainable_p" in m for m in modes.values()):
+        # block null: too few answers can put significance out of reach whatever the agreement
+        summary["attainable_p"] = summary["patient_id"].map({int(p): m.get("attainable_p") for p, m in modes.items()})
+        summary["assessable"] = summary["attainable_p"] * summary["n_patients_bonferroni"] < ALPHA
     summary_path = wdir / SUMMARY_CSV
     summary.to_csv(summary_path, index=False)
     write_sidecar(summary_path, config=config, data=prov, extra={"script": script})

@@ -31,7 +31,7 @@ import warnings
 from aamos_concordance.summary import PRIMARY, V1_SPEC, SummarySpec, select
 from aamos_concordance.summary import assessed_patients as _assessed_from_summary
 from aamos_concordance.worlds import (
-    BASELINE,
+    PRIMARY_WORLD,
     SUMMARY_CSV,
     WorldSpec,
     as_world,
@@ -65,7 +65,7 @@ _GROUP_META = {
     },
 }
 
-ACTIVE_WORLD: WorldSpec = BASELINE
+ACTIVE_WORLD: WorldSpec = PRIMARY_WORLD
 ACTIVE_SPEC: SummarySpec = PRIMARY  # config_set/correlation_type actually in use; measure varies per group
 GROUPS: dict = {}
 # Patients with a valid observed statistic and a null distribution in the active world (15 in v1)
@@ -145,7 +145,7 @@ def set_active_world(world: "WorldSpec | str | None" = None, summary: "SummarySp
     return w
 
 
-set_active_world(BASELINE)
+set_active_world(PRIMARY_WORLD)
 
 
 def get_group_config(group_name: str) -> dict:
@@ -170,8 +170,8 @@ def get_output_dir(group_name: str, analysis_type: str, world: "WorldSpec | str 
 def add_world_argument(parser) -> None:
     """Add the standard ``--world`` and ``--summary`` options to an argparse parser."""
     parser.add_argument(
-        "--world", default=str(BASELINE),
-        help="world id whose concordant sets and output folder to use (default: baseline span=union__case=A)",
+        "--world", default=str(PRIMARY_WORLD),
+        help=f"world id whose concordant sets and output folder to use (default: the main analysis, {PRIMARY_WORLD})",
     )
     parser.add_argument(
         "--summary", default=None,
