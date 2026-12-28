@@ -66,10 +66,15 @@ def test_group_config_defaults_to_the_main_analysis():
     assert config.ACTIVE_WORLD == PRIMARY_WORLD
     assert config.GROUPS["concordant"]["patients"] == [190, 702]
     assert config.GROUPS["median_concordant"]["patients"] == [190, 294, 702]
+    # too few answers to judge: in the sample, but in neither group
+    assert config.NOT_ASSESSABLE_PATIENTS == [328, 398, 454, 917]
+    assert config.get_remaining_patients("concordant") == [113, 294, 343, 447, 473, 514, 625, 701, 939]
+    assert len(config.ASSESSED_PATIENTS) == 15
     try:
         config.set_active_world(BASELINE)  # the plain-shuffle world is still selectable, with its own sets
         assert config.GROUPS["concordant"]["patients"] == BASELINE_CONCORDANT_MEAN
         assert config.GROUPS["median_concordant"]["patients"] == BASELINE_CONCORDANT_MEDIAN
+        assert config.NOT_ASSESSABLE_PATIENTS == [] and len(config.get_remaining_patients("concordant")) == 12
     finally:
         config.set_active_world(PRIMARY_WORLD)
 
