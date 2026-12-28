@@ -11,7 +11,7 @@ from aamos_concordance.engine import run_patient_blocks, run_patient_sampled, sa
 from aamos_concordance.null_schemes import BLOCK_LENGTHS, attainable_p, block_permutations
 from aamos_concordance.pipeline import generate_world_null, observed_per_config_table
 from aamos_concordance.sensitivity import load_world_summaries
-from aamos_concordance.worlds import BASELINE, WorldSpec, all_world_specs, list_worlds, null_scheme_world_specs
+from aamos_concordance.worlds import BASELINE, V2_DIR, WorldSpec, all_world_specs, list_worlds, null_scheme_world_specs
 from tests.synthetic import make_dataset
 
 
@@ -112,3 +112,22 @@ def test_grid_outputs_ignore_block_worlds():
     loaded = load_world_summaries()
     assert len(loaded) == 336 and not any("__null=" in k for k in loaded)
     assert set(loaded) <= set(list_worlds())
+
+
+def test_committed_block_null_headline():
+    n = pd.read_csv(V2_DIR / "sensitivity" / "null_schemes.csv")
+    sets = {k: (g[g.concordant_shuffle].patient_id.tolist(), g[g.concordant_block].patient_id.tolist())
+            for k, g in n.groupby(["null_scheme", "world_id"])}
+    for scheme in BLOCK_LENGTHS:                            # the length does not matter on the baseline span
+        assert sets[(scheme, "span=union__case=A")] == ([190, 702, 917], [190, 702])
+        assert sets[(scheme, "span=union__case=C")] == ([294, 473, 702], [294, 473, 702])
+    for span in ("Q", "D", "intersection"):
+        assert sets[("block7", f"span={span}__case=C")][1] == [294, 473, 702]
+    base = n[(n.world_id == "span=union__case=A") & (n.null_scheme == "block7")].set_index("patient_id")
+    assert sorted(base.index[~base.can_reach_significance]) == [328, 398, 454, 917]   # too few answers to judge
+    # 190 is lost under D and intersection because only 19 of its answers remain, not because agreement is weaker
+    d = n[(n.world_id == "span=D__case=A") & (n.patient_id == 190)].iloc[0]
+    assert not d.can_reach_significance and d.observed_z > 0.5
+    # no deciding A or C call rests on Monte Carlo error
+    deciding = n[(n.observed_z >= 0.5) & ~n.world_id.str.contains("case=B") & n.can_reach_significance]
+    assert (deciding.resampling_risk_block < 1e-3).all()
