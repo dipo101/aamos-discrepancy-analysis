@@ -2,10 +2,10 @@
   "baseline": "span=union__case=A__null=block",
   "config": null,
   "data": null,
-  "git_commit": "497c9c128d8009205560b696f0a17b0383f314e4",
+  "git_commit": "6534382719eb628a1495126e656d28b01a5bac62",
   "git_dirty": true,
   "git_source": "working-tree",
-  "primary_spec": "effective/spearman/mean",
+  "primary_spec": "plausible/spearman/median/perfect=keep",
   "script": "sensitivity_grid.py",
   "worlds": [
     "span=D__case=A__dup=anchor30__null=block",
@@ -345,5 +345,5 @@
     "span=union__case=C__dup=resolution__null=block",
     "span=union__case=C__null=block"
   ],
-  "written_at": "2026-12-28T17:55:13+00:00"
+  "written_at": "2026-12-28T21:28:34+00:00"
 }

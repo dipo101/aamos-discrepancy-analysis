@@ -1,6 +1,6 @@
 {
   "absence_case": "A",
-  "build_version": 2,
+  "build_version": 3,
   "built_by": "build_world.py",
   "definitions": {
     "closed_chunk_end": true,

@@ -1,393 +1,617 @@
 world_id,span,absence_case,duplicates,spec,n_assessed,n_concordant,concordant,changed,joiners,leavers
-span=D__case=A__dup=anchor30__null=block,D,A,anchor30,effective/spearman/mean,14,1,702,False,,
-span=D__case=A__dup=anchor30__null=block,D,A,anchor30,effective_lookahead/spearman/mean,14,1,702,False,,
-span=D__case=A__dup=anchor30__null=block,D,A,anchor30,effective/spearman/mean/min_rows=5,14,1,702,False,,
-span=D__case=A__dup=anchor30__null=block,D,A,anchor30,effective/spearman/mean/min_rows=20,10,2,398 702,True,398,
-span=D__case=A__dup=anchor30__null=block,D,A,anchor30,effective/spearman/mean/min_rows=37,7,1,702,False,,
-span=D__case=A__dup=anchor30__null=block,D,A,anchor30,effective/spearman/mean/exclude=fostair,11,1,702,False,,
-span=D__case=A__dup=anchor30__null=block,D,A,anchor30,all/spearman/mean,14,2,473 702,True,473,
-span=D__case=A__dup=anchor60__null=block,D,A,anchor60,effective/spearman/mean,14,1,702,False,,
-span=D__case=A__dup=anchor60__null=block,D,A,anchor60,effective_lookahead/spearman/mean,14,1,702,False,,
-span=D__case=A__dup=anchor60__null=block,D,A,anchor60,effective/spearman/mean/min_rows=5,14,1,702,False,,
-span=D__case=A__dup=anchor60__null=block,D,A,anchor60,effective/spearman/mean/min_rows=20,10,2,398 702,True,398,
-span=D__case=A__dup=anchor60__null=block,D,A,anchor60,effective/spearman/mean/min_rows=37,7,1,702,False,,
-span=D__case=A__dup=anchor60__null=block,D,A,anchor60,effective/spearman/mean/exclude=fostair,11,1,702,False,,
-span=D__case=A__dup=anchor60__null=block,D,A,anchor60,all/spearman/mean,14,2,473 702,True,473,
-span=D__case=A__dup=chain30__null=block,D,A,chain30,effective/spearman/mean,14,1,702,False,,
-span=D__case=A__dup=chain30__null=block,D,A,chain30,effective_lookahead/spearman/mean,14,1,702,False,,
-span=D__case=A__dup=chain30__null=block,D,A,chain30,effective/spearman/mean/min_rows=5,14,1,702,False,,
-span=D__case=A__dup=chain30__null=block,D,A,chain30,effective/spearman/mean/min_rows=20,10,2,398 702,True,398,
-span=D__case=A__dup=chain30__null=block,D,A,chain30,effective/spearman/mean/min_rows=37,7,1,702,False,,
-span=D__case=A__dup=chain30__null=block,D,A,chain30,effective/spearman/mean/exclude=fostair,11,1,702,False,,
-span=D__case=A__dup=chain30__null=block,D,A,chain30,all/spearman/mean,14,2,473 702,True,473,
-span=D__case=A__dup=chain60__null=block,D,A,chain60,effective/spearman/mean,14,1,702,False,,
-span=D__case=A__dup=chain60__null=block,D,A,chain60,effective_lookahead/spearman/mean,14,1,702,False,,
-span=D__case=A__dup=chain60__null=block,D,A,chain60,effective/spearman/mean/min_rows=5,14,1,702,False,,
-span=D__case=A__dup=chain60__null=block,D,A,chain60,effective/spearman/mean/min_rows=20,10,2,398 702,True,398,
-span=D__case=A__dup=chain60__null=block,D,A,chain60,effective/spearman/mean/min_rows=37,7,1,702,False,,
-span=D__case=A__dup=chain60__null=block,D,A,chain60,effective/spearman/mean/exclude=fostair,11,1,702,False,,
-span=D__case=A__dup=chain60__null=block,D,A,chain60,all/spearman/mean,14,2,473 702,True,473,
-span=D__case=A__dup=real__null=block,D,A,real,effective/spearman/mean,14,1,702,False,,
-span=D__case=A__dup=real__null=block,D,A,real,effective_lookahead/spearman/mean,14,2,473 702,True,473,
-span=D__case=A__dup=real__null=block,D,A,real,effective/spearman/mean/min_rows=5,14,1,702,False,,
-span=D__case=A__dup=real__null=block,D,A,real,effective/spearman/mean/min_rows=20,10,2,398 702,True,398,
-span=D__case=A__dup=real__null=block,D,A,real,effective/spearman/mean/min_rows=37,7,1,702,False,,
-span=D__case=A__dup=real__null=block,D,A,real,effective/spearman/mean/exclude=fostair,11,1,702,False,,
-span=D__case=A__dup=real__null=block,D,A,real,all/spearman/mean,14,3,294 473 702,True,294 473,
-span=D__case=A__dup=resolution__null=block,D,A,resolution,effective/spearman/mean,14,1,702,False,,
-span=D__case=A__dup=resolution__null=block,D,A,resolution,effective_lookahead/spearman/mean,14,2,473 702,True,473,
-span=D__case=A__dup=resolution__null=block,D,A,resolution,effective/spearman/mean/min_rows=5,14,1,702,False,,
-span=D__case=A__dup=resolution__null=block,D,A,resolution,effective/spearman/mean/min_rows=20,10,2,398 702,True,398,
-span=D__case=A__dup=resolution__null=block,D,A,resolution,effective/spearman/mean/min_rows=37,7,1,702,False,,
-span=D__case=A__dup=resolution__null=block,D,A,resolution,effective/spearman/mean/exclude=fostair,11,1,702,False,,
-span=D__case=A__dup=resolution__null=block,D,A,resolution,all/spearman/mean,14,3,294 473 702,True,294 473,
-span=D__case=A__null=block,D,A,artefact,effective/spearman/mean,14,1,702,False,,
-span=D__case=A__null=block,D,A,artefact,effective_lookahead/spearman/mean,14,1,702,False,,
-span=D__case=A__null=block,D,A,artefact,effective/spearman/mean/min_rows=5,14,1,702,False,,
-span=D__case=A__null=block,D,A,artefact,effective/spearman/mean/min_rows=20,10,2,398 702,True,398,
-span=D__case=A__null=block,D,A,artefact,effective/spearman/mean/min_rows=37,7,1,702,False,,
-span=D__case=A__null=block,D,A,artefact,effective/spearman/mean/exclude=fostair,11,1,702,False,,
-span=D__case=A__null=block,D,A,artefact,all/spearman/mean,14,3,294 473 702,True,294 473,
-span=D__case=C__dup=anchor30__null=block,D,C,anchor30,effective/spearman/mean,11,2,473 702,False,,
-span=D__case=C__dup=anchor30__null=block,D,C,anchor30,effective_lookahead/spearman/mean,11,2,473 702,False,,
-span=D__case=C__dup=anchor30__null=block,D,C,anchor30,effective/spearman/mean/min_rows=5,11,2,473 702,False,,
-span=D__case=C__dup=anchor30__null=block,D,C,anchor30,effective/spearman/mean/min_rows=20,8,2,473 702,False,,
-span=D__case=C__dup=anchor30__null=block,D,C,anchor30,effective/spearman/mean/min_rows=37,5,0,,True,,473 702
-span=D__case=C__dup=anchor30__null=block,D,C,anchor30,effective/spearman/mean/exclude=fostair,9,2,473 702,False,,
-span=D__case=C__dup=anchor30__null=block,D,C,anchor30,all/spearman/mean,11,3,294 473 702,True,294,
-span=D__case=C__dup=anchor60__null=block,D,C,anchor60,effective/spearman/mean,11,2,473 702,False,,
-span=D__case=C__dup=anchor60__null=block,D,C,anchor60,effective_lookahead/spearman/mean,11,1,473,True,,702
-span=D__case=C__dup=anchor60__null=block,D,C,anchor60,effective/spearman/mean/min_rows=5,11,2,473 702,False,,
-span=D__case=C__dup=anchor60__null=block,D,C,anchor60,effective/spearman/mean/min_rows=20,8,2,473 702,False,,
-span=D__case=C__dup=anchor60__null=block,D,C,anchor60,effective/spearman/mean/min_rows=37,5,1,473,True,,702
-span=D__case=C__dup=anchor60__null=block,D,C,anchor60,effective/spearman/mean/exclude=fostair,9,2,473 702,False,,
-span=D__case=C__dup=anchor60__null=block,D,C,anchor60,all/spearman/mean,11,3,294 473 702,True,294,
-span=D__case=C__dup=chain30__null=block,D,C,chain30,effective/spearman/mean,11,2,473 702,False,,
-span=D__case=C__dup=chain30__null=block,D,C,chain30,effective_lookahead/spearman/mean,11,2,473 702,False,,
-span=D__case=C__dup=chain30__null=block,D,C,chain30,effective/spearman/mean/min_rows=5,11,2,473 702,False,,
-span=D__case=C__dup=chain30__null=block,D,C,chain30,effective/spearman/mean/min_rows=20,8,2,473 702,False,,
-span=D__case=C__dup=chain30__null=block,D,C,chain30,effective/spearman/mean/min_rows=37,5,1,473,True,,702
-span=D__case=C__dup=chain30__null=block,D,C,chain30,effective/spearman/mean/exclude=fostair,9,2,473 702,False,,
-span=D__case=C__dup=chain30__null=block,D,C,chain30,all/spearman/mean,11,3,294 473 702,True,294,
-span=D__case=C__dup=chain60__null=block,D,C,chain60,effective/spearman/mean,11,2,473 702,False,,
-span=D__case=C__dup=chain60__null=block,D,C,chain60,effective_lookahead/spearman/mean,11,1,473,True,,702
-span=D__case=C__dup=chain60__null=block,D,C,chain60,effective/spearman/mean/min_rows=5,11,2,473 702,False,,
-span=D__case=C__dup=chain60__null=block,D,C,chain60,effective/spearman/mean/min_rows=20,8,2,473 702,False,,
-span=D__case=C__dup=chain60__null=block,D,C,chain60,effective/spearman/mean/min_rows=37,5,1,473,True,,702
-span=D__case=C__dup=chain60__null=block,D,C,chain60,effective/spearman/mean/exclude=fostair,9,2,473 702,False,,
-span=D__case=C__dup=chain60__null=block,D,C,chain60,all/spearman/mean,11,2,473 702,False,,
-span=D__case=C__dup=real__null=block,D,C,real,effective/spearman/mean,12,3,294 473 702,False,,
-span=D__case=C__dup=real__null=block,D,C,real,effective_lookahead/spearman/mean,12,3,294 473 702,False,,
-span=D__case=C__dup=real__null=block,D,C,real,effective/spearman/mean/min_rows=5,12,3,294 473 702,False,,
-span=D__case=C__dup=real__null=block,D,C,real,effective/spearman/mean/min_rows=20,8,3,294 473 702,False,,
-span=D__case=C__dup=real__null=block,D,C,real,effective/spearman/mean/min_rows=37,5,2,294 473,True,,702
-span=D__case=C__dup=real__null=block,D,C,real,effective/spearman/mean/exclude=fostair,10,3,294 473 702,False,,
-span=D__case=C__dup=real__null=block,D,C,real,all/spearman/mean,12,3,294 473 702,False,,
-span=D__case=C__dup=resolution__null=block,D,C,resolution,effective/spearman/mean,12,3,294 473 702,False,,
-span=D__case=C__dup=resolution__null=block,D,C,resolution,effective_lookahead/spearman/mean,12,3,294 473 702,False,,
-span=D__case=C__dup=resolution__null=block,D,C,resolution,effective/spearman/mean/min_rows=5,12,3,294 473 702,False,,
-span=D__case=C__dup=resolution__null=block,D,C,resolution,effective/spearman/mean/min_rows=20,8,3,294 473 702,False,,
-span=D__case=C__dup=resolution__null=block,D,C,resolution,effective/spearman/mean/min_rows=37,5,2,294 473,True,,702
-span=D__case=C__dup=resolution__null=block,D,C,resolution,effective/spearman/mean/exclude=fostair,10,3,294 473 702,False,,
-span=D__case=C__dup=resolution__null=block,D,C,resolution,all/spearman/mean,12,3,294 473 702,False,,
+span=D__case=A__dup=anchor30__null=block,D,A,anchor30,plausible/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=anchor30__null=block,D,A,anchor30,plausible_wide/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=anchor30__null=block,D,A,anchor30,plausible/spearman/mean,14,2,473 702,True,,294
+span=D__case=A__dup=anchor30__null=block,D,A,anchor30,effective/spearman/median/perfect=keep,14,1,702,True,,294 473
+span=D__case=A__dup=anchor30__null=block,D,A,anchor30,plausible/pearson/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=anchor30__null=block,D,A,anchor30,plausible/spearman/median/min_rows=5/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=anchor30__null=block,D,A,anchor30,plausible/spearman/median/min_rows=20/perfect=keep,10,4,294 398 473 702,True,398,
+span=D__case=A__dup=anchor30__null=block,D,A,anchor30,plausible/spearman/median/min_rows=37/perfect=keep,7,3,294 473 702,False,,
+span=D__case=A__dup=anchor30__null=block,D,A,anchor30,plausible/spearman/median/exclude=fostair/perfect=keep,11,3,294 473 702,False,,
+span=D__case=A__dup=anchor30__null=block,D,A,anchor30,effective/spearman/mean,14,1,702,True,,294 473
+span=D__case=A__dup=anchor30__null=block,D,A,anchor30,all/spearman/mean,14,2,473 702,True,,294
+span=D__case=A__dup=anchor60__null=block,D,A,anchor60,plausible/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=anchor60__null=block,D,A,anchor60,plausible_wide/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=anchor60__null=block,D,A,anchor60,plausible/spearman/mean,14,2,473 702,True,,294
+span=D__case=A__dup=anchor60__null=block,D,A,anchor60,effective/spearman/median/perfect=keep,14,2,473 702,True,,294
+span=D__case=A__dup=anchor60__null=block,D,A,anchor60,plausible/pearson/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=anchor60__null=block,D,A,anchor60,plausible/spearman/median/min_rows=5/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=anchor60__null=block,D,A,anchor60,plausible/spearman/median/min_rows=20/perfect=keep,10,4,294 398 473 702,True,398,
+span=D__case=A__dup=anchor60__null=block,D,A,anchor60,plausible/spearman/median/min_rows=37/perfect=keep,7,3,294 473 702,False,,
+span=D__case=A__dup=anchor60__null=block,D,A,anchor60,plausible/spearman/median/exclude=fostair/perfect=keep,11,3,294 473 702,False,,
+span=D__case=A__dup=anchor60__null=block,D,A,anchor60,effective/spearman/mean,14,1,702,True,,294 473
+span=D__case=A__dup=anchor60__null=block,D,A,anchor60,all/spearman/mean,14,2,473 702,True,,294
+span=D__case=A__dup=chain30__null=block,D,A,chain30,plausible/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=chain30__null=block,D,A,chain30,plausible_wide/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=chain30__null=block,D,A,chain30,plausible/spearman/mean,14,2,473 702,True,,294
+span=D__case=A__dup=chain30__null=block,D,A,chain30,effective/spearman/median/perfect=keep,14,1,702,True,,294 473
+span=D__case=A__dup=chain30__null=block,D,A,chain30,plausible/pearson/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=chain30__null=block,D,A,chain30,plausible/spearman/median/min_rows=5/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=chain30__null=block,D,A,chain30,plausible/spearman/median/min_rows=20/perfect=keep,10,4,294 398 473 702,True,398,
+span=D__case=A__dup=chain30__null=block,D,A,chain30,plausible/spearman/median/min_rows=37/perfect=keep,7,3,294 473 702,False,,
+span=D__case=A__dup=chain30__null=block,D,A,chain30,plausible/spearman/median/exclude=fostair/perfect=keep,11,3,294 473 702,False,,
+span=D__case=A__dup=chain30__null=block,D,A,chain30,effective/spearman/mean,14,1,702,True,,294 473
+span=D__case=A__dup=chain30__null=block,D,A,chain30,all/spearman/mean,14,2,473 702,True,,294
+span=D__case=A__dup=chain60__null=block,D,A,chain60,plausible/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=chain60__null=block,D,A,chain60,plausible_wide/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=chain60__null=block,D,A,chain60,plausible/spearman/mean,14,2,473 702,True,,294
+span=D__case=A__dup=chain60__null=block,D,A,chain60,effective/spearman/median/perfect=keep,14,2,473 702,True,,294
+span=D__case=A__dup=chain60__null=block,D,A,chain60,plausible/pearson/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=chain60__null=block,D,A,chain60,plausible/spearman/median/min_rows=5/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=chain60__null=block,D,A,chain60,plausible/spearman/median/min_rows=20/perfect=keep,10,4,294 398 473 702,True,398,
+span=D__case=A__dup=chain60__null=block,D,A,chain60,plausible/spearman/median/min_rows=37/perfect=keep,7,3,294 473 702,False,,
+span=D__case=A__dup=chain60__null=block,D,A,chain60,plausible/spearman/median/exclude=fostair/perfect=keep,11,3,294 473 702,False,,
+span=D__case=A__dup=chain60__null=block,D,A,chain60,effective/spearman/mean,14,1,702,True,,294 473
+span=D__case=A__dup=chain60__null=block,D,A,chain60,all/spearman/mean,14,2,473 702,True,,294
+span=D__case=A__dup=real__null=block,D,A,real,plausible/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=real__null=block,D,A,real,plausible_wide/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=real__null=block,D,A,real,plausible/spearman/mean,14,2,473 702,True,,294
+span=D__case=A__dup=real__null=block,D,A,real,effective/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=real__null=block,D,A,real,plausible/pearson/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=real__null=block,D,A,real,plausible/spearman/median/min_rows=5/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=real__null=block,D,A,real,plausible/spearman/median/min_rows=20/perfect=keep,10,4,294 398 473 702,True,398,
+span=D__case=A__dup=real__null=block,D,A,real,plausible/spearman/median/min_rows=37/perfect=keep,7,3,294 473 702,False,,
+span=D__case=A__dup=real__null=block,D,A,real,plausible/spearman/median/exclude=fostair/perfect=keep,11,3,294 473 702,False,,
+span=D__case=A__dup=real__null=block,D,A,real,effective/spearman/mean,14,1,702,True,,294 473
+span=D__case=A__dup=real__null=block,D,A,real,all/spearman/mean,14,3,294 473 702,False,,
+span=D__case=A__dup=resolution__null=block,D,A,resolution,plausible/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=resolution__null=block,D,A,resolution,plausible_wide/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=resolution__null=block,D,A,resolution,plausible/spearman/mean,14,2,473 702,True,,294
+span=D__case=A__dup=resolution__null=block,D,A,resolution,effective/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=resolution__null=block,D,A,resolution,plausible/pearson/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=resolution__null=block,D,A,resolution,plausible/spearman/median/min_rows=5/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__dup=resolution__null=block,D,A,resolution,plausible/spearman/median/min_rows=20/perfect=keep,10,4,294 398 473 702,True,398,
+span=D__case=A__dup=resolution__null=block,D,A,resolution,plausible/spearman/median/min_rows=37/perfect=keep,7,3,294 473 702,False,,
+span=D__case=A__dup=resolution__null=block,D,A,resolution,plausible/spearman/median/exclude=fostair/perfect=keep,11,3,294 473 702,False,,
+span=D__case=A__dup=resolution__null=block,D,A,resolution,effective/spearman/mean,14,1,702,True,,294 473
+span=D__case=A__dup=resolution__null=block,D,A,resolution,all/spearman/mean,14,3,294 473 702,False,,
+span=D__case=A__null=block,D,A,artefact,plausible/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__null=block,D,A,artefact,plausible_wide/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__null=block,D,A,artefact,plausible/spearman/mean,14,2,473 702,True,,294
+span=D__case=A__null=block,D,A,artefact,effective/spearman/median/perfect=keep,14,2,294 702,True,,473
+span=D__case=A__null=block,D,A,artefact,plausible/pearson/median/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__null=block,D,A,artefact,plausible/spearman/median/min_rows=5/perfect=keep,14,3,294 473 702,False,,
+span=D__case=A__null=block,D,A,artefact,plausible/spearman/median/min_rows=20/perfect=keep,10,4,294 398 473 702,True,398,
+span=D__case=A__null=block,D,A,artefact,plausible/spearman/median/min_rows=37/perfect=keep,7,3,294 473 702,False,,
+span=D__case=A__null=block,D,A,artefact,plausible/spearman/median/exclude=fostair/perfect=keep,11,3,294 473 702,False,,
+span=D__case=A__null=block,D,A,artefact,effective/spearman/mean,14,1,702,True,,294 473
+span=D__case=A__null=block,D,A,artefact,all/spearman/mean,14,3,294 473 702,False,,
+span=D__case=C__dup=anchor30__null=block,D,C,anchor30,plausible/spearman/median/perfect=keep,11,3,294 473 702,False,,
+span=D__case=C__dup=anchor30__null=block,D,C,anchor30,plausible_wide/spearman/median/perfect=keep,11,3,294 473 702,False,,
+span=D__case=C__dup=anchor30__null=block,D,C,anchor30,plausible/spearman/mean,11,2,473 702,True,,294
+span=D__case=C__dup=anchor30__null=block,D,C,anchor30,effective/spearman/median/perfect=keep,11,2,473 702,True,,294
+span=D__case=C__dup=anchor30__null=block,D,C,anchor30,plausible/pearson/median/perfect=keep,11,3,294 473 702,False,,
+span=D__case=C__dup=anchor30__null=block,D,C,anchor30,plausible/spearman/median/min_rows=5/perfect=keep,11,3,294 473 702,False,,
+span=D__case=C__dup=anchor30__null=block,D,C,anchor30,plausible/spearman/median/min_rows=20/perfect=keep,7,2,294 473,True,,702
+span=D__case=C__dup=anchor30__null=block,D,C,anchor30,plausible/spearman/median/min_rows=37/perfect=keep,5,2,294 473,True,,702
+span=D__case=C__dup=anchor30__null=block,D,C,anchor30,plausible/spearman/median/exclude=fostair/perfect=keep,9,3,294 473 702,False,,
+span=D__case=C__dup=anchor30__null=block,D,C,anchor30,effective/spearman/mean,11,2,473 702,True,,294
+span=D__case=C__dup=anchor30__null=block,D,C,anchor30,all/spearman/mean,11,3,294 473 702,False,,
+span=D__case=C__dup=anchor60__null=block,D,C,anchor60,plausible/spearman/median/perfect=keep,11,1,473,False,,
+span=D__case=C__dup=anchor60__null=block,D,C,anchor60,plausible_wide/spearman/median/perfect=keep,11,2,473 702,True,702,
+span=D__case=C__dup=anchor60__null=block,D,C,anchor60,plausible/spearman/mean,11,2,473 702,True,702,
+span=D__case=C__dup=anchor60__null=block,D,C,anchor60,effective/spearman/median/perfect=keep,11,1,473,False,,
+span=D__case=C__dup=anchor60__null=block,D,C,anchor60,plausible/pearson/median/perfect=keep,11,2,294 473,True,294,
+span=D__case=C__dup=anchor60__null=block,D,C,anchor60,plausible/spearman/median/min_rows=5/perfect=keep,11,1,473,False,,
+span=D__case=C__dup=anchor60__null=block,D,C,anchor60,plausible/spearman/median/min_rows=20/perfect=keep,7,1,473,False,,
+span=D__case=C__dup=anchor60__null=block,D,C,anchor60,plausible/spearman/median/min_rows=37/perfect=keep,5,1,473,False,,
+span=D__case=C__dup=anchor60__null=block,D,C,anchor60,plausible/spearman/median/exclude=fostair/perfect=keep,9,1,473,False,,
+span=D__case=C__dup=anchor60__null=block,D,C,anchor60,effective/spearman/mean,11,2,473 702,True,702,
+span=D__case=C__dup=anchor60__null=block,D,C,anchor60,all/spearman/mean,11,3,294 473 702,True,294 702,
+span=D__case=C__dup=chain30__null=block,D,C,chain30,plausible/spearman/median/perfect=keep,11,3,294 473 702,False,,
+span=D__case=C__dup=chain30__null=block,D,C,chain30,plausible_wide/spearman/median/perfect=keep,11,3,294 473 702,False,,
+span=D__case=C__dup=chain30__null=block,D,C,chain30,plausible/spearman/mean,11,2,473 702,True,,294
+span=D__case=C__dup=chain30__null=block,D,C,chain30,effective/spearman/median/perfect=keep,11,2,473 702,True,,294
+span=D__case=C__dup=chain30__null=block,D,C,chain30,plausible/pearson/median/perfect=keep,11,3,294 473 702,False,,
+span=D__case=C__dup=chain30__null=block,D,C,chain30,plausible/spearman/median/min_rows=5/perfect=keep,11,3,294 473 702,False,,
+span=D__case=C__dup=chain30__null=block,D,C,chain30,plausible/spearman/median/min_rows=20/perfect=keep,7,2,294 473,True,,702
+span=D__case=C__dup=chain30__null=block,D,C,chain30,plausible/spearman/median/min_rows=37/perfect=keep,5,2,294 473,True,,702
+span=D__case=C__dup=chain30__null=block,D,C,chain30,plausible/spearman/median/exclude=fostair/perfect=keep,9,3,294 473 702,False,,
+span=D__case=C__dup=chain30__null=block,D,C,chain30,effective/spearman/mean,11,2,473 702,True,,294
+span=D__case=C__dup=chain30__null=block,D,C,chain30,all/spearman/mean,11,3,294 473 702,False,,
+span=D__case=C__dup=chain60__null=block,D,C,chain60,plausible/spearman/median/perfect=keep,11,1,473,False,,
+span=D__case=C__dup=chain60__null=block,D,C,chain60,plausible_wide/spearman/median/perfect=keep,11,2,473 702,True,702,
+span=D__case=C__dup=chain60__null=block,D,C,chain60,plausible/spearman/mean,11,2,473 702,True,702,
+span=D__case=C__dup=chain60__null=block,D,C,chain60,effective/spearman/median/perfect=keep,11,1,473,False,,
+span=D__case=C__dup=chain60__null=block,D,C,chain60,plausible/pearson/median/perfect=keep,11,2,294 473,True,294,
+span=D__case=C__dup=chain60__null=block,D,C,chain60,plausible/spearman/median/min_rows=5/perfect=keep,11,1,473,False,,
+span=D__case=C__dup=chain60__null=block,D,C,chain60,plausible/spearman/median/min_rows=20/perfect=keep,7,1,473,False,,
+span=D__case=C__dup=chain60__null=block,D,C,chain60,plausible/spearman/median/min_rows=37/perfect=keep,5,1,473,False,,
+span=D__case=C__dup=chain60__null=block,D,C,chain60,plausible/spearman/median/exclude=fostair/perfect=keep,9,1,473,False,,
+span=D__case=C__dup=chain60__null=block,D,C,chain60,effective/spearman/mean,11,2,473 702,True,702,
+span=D__case=C__dup=chain60__null=block,D,C,chain60,all/spearman/mean,11,2,473 702,True,702,
+span=D__case=C__dup=real__null=block,D,C,real,plausible/spearman/median/perfect=keep,11,4,294 447 473 702,False,,
+span=D__case=C__dup=real__null=block,D,C,real,plausible_wide/spearman/median/perfect=keep,12,4,294 447 473 702,False,,
+span=D__case=C__dup=real__null=block,D,C,real,plausible/spearman/mean,11,4,294 447 473 702,False,,
+span=D__case=C__dup=real__null=block,D,C,real,effective/spearman/median/perfect=keep,12,2,473 702,True,,294 447
+span=D__case=C__dup=real__null=block,D,C,real,plausible/pearson/median/perfect=keep,11,4,294 447 473 702,False,,
+span=D__case=C__dup=real__null=block,D,C,real,plausible/spearman/median/min_rows=5/perfect=keep,11,4,294 447 473 702,False,,
+span=D__case=C__dup=real__null=block,D,C,real,plausible/spearman/median/min_rows=20/perfect=keep,7,3,294 447 473,True,,702
+span=D__case=C__dup=real__null=block,D,C,real,plausible/spearman/median/min_rows=37/perfect=keep,5,3,294 447 473,True,,702
+span=D__case=C__dup=real__null=block,D,C,real,plausible/spearman/median/exclude=fostair/perfect=keep,9,4,294 447 473 702,False,,
+span=D__case=C__dup=real__null=block,D,C,real,effective/spearman/mean,12,3,294 473 702,True,,447
+span=D__case=C__dup=real__null=block,D,C,real,all/spearman/mean,12,3,294 473 702,True,,447
+span=D__case=C__dup=resolution__null=block,D,C,resolution,plausible/spearman/median/perfect=keep,11,4,294 447 473 702,False,,
+span=D__case=C__dup=resolution__null=block,D,C,resolution,plausible_wide/spearman/median/perfect=keep,12,4,294 447 473 702,False,,
+span=D__case=C__dup=resolution__null=block,D,C,resolution,plausible/spearman/mean,11,4,294 447 473 702,False,,
+span=D__case=C__dup=resolution__null=block,D,C,resolution,effective/spearman/median/perfect=keep,12,2,473 702,True,,294 447
+span=D__case=C__dup=resolution__null=block,D,C,resolution,plausible/pearson/median/perfect=keep,11,4,294 447 473 702,False,,
+span=D__case=C__dup=resolution__null=block,D,C,resolution,plausible/spearman/median/min_rows=5/perfect=keep,11,4,294 447 473 702,False,,
+span=D__case=C__dup=resolution__null=block,D,C,resolution,plausible/spearman/median/min_rows=20/perfect=keep,7,3,294 447 473,True,,702
+span=D__case=C__dup=resolution__null=block,D,C,resolution,plausible/spearman/median/min_rows=37/perfect=keep,5,3,294 447 473,True,,702
+span=D__case=C__dup=resolution__null=block,D,C,resolution,plausible/spearman/median/exclude=fostair/perfect=keep,9,4,294 447 473 702,False,,
+span=D__case=C__dup=resolution__null=block,D,C,resolution,effective/spearman/mean,12,3,294 473 702,True,,447
+span=D__case=C__dup=resolution__null=block,D,C,resolution,all/spearman/mean,12,3,294 473 702,True,,447
+span=D__case=C__null=block,D,C,artefact,plausible/spearman/median/perfect=keep,11,3,294 473 702,False,,
+span=D__case=C__null=block,D,C,artefact,plausible_wide/spearman/median/perfect=keep,12,3,294 473 702,False,,
+span=D__case=C__null=block,D,C,artefact,plausible/spearman/mean,11,3,294 473 702,False,,
+span=D__case=C__null=block,D,C,artefact,effective/spearman/median/perfect=keep,12,2,473 702,True,,294
+span=D__case=C__null=block,D,C,artefact,plausible/pearson/median/perfect=keep,11,3,294 473 702,False,,
+span=D__case=C__null=block,D,C,artefact,plausible/spearman/median/min_rows=5/perfect=keep,11,3,294 473 702,False,,
+span=D__case=C__null=block,D,C,artefact,plausible/spearman/median/min_rows=20/perfect=keep,7,2,294 473,True,,702
+span=D__case=C__null=block,D,C,artefact,plausible/spearman/median/min_rows=37/perfect=keep,5,2,294 473,True,,702
+span=D__case=C__null=block,D,C,artefact,plausible/spearman/median/exclude=fostair/perfect=keep,9,3,294 473 702,False,,
 span=D__case=C__null=block,D,C,artefact,effective/spearman/mean,12,3,294 473 702,False,,
-span=D__case=C__null=block,D,C,artefact,effective_lookahead/spearman/mean,12,3,294 473 702,False,,
-span=D__case=C__null=block,D,C,artefact,effective/spearman/mean/min_rows=5,12,3,294 473 702,False,,
-span=D__case=C__null=block,D,C,artefact,effective/spearman/mean/min_rows=20,8,3,294 473 702,False,,
-span=D__case=C__null=block,D,C,artefact,effective/spearman/mean/min_rows=37,5,2,294 473,True,,702
-span=D__case=C__null=block,D,C,artefact,effective/spearman/mean/exclude=fostair,10,3,294 473 702,False,,
 span=D__case=C__null=block,D,C,artefact,all/spearman/mean,12,3,294 473 702,False,,
-span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,effective/spearman/mean,15,2,190 702,False,,
-span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,effective_lookahead/spearman/mean,15,1,702,True,,190
-span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,effective/spearman/mean/min_rows=5,15,2,190 702,False,,
-span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,effective/spearman/mean/min_rows=20,12,2,190 702,False,,
-span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,effective/spearman/mean/min_rows=37,11,2,190 702,False,,
-span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,effective/spearman/mean/exclude=fostair,12,2,190 702,False,,
-span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,all/spearman/mean,15,2,473 702,True,473,190
-span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,effective/spearman/mean,15,2,190 702,False,,
-span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,effective_lookahead/spearman/mean,15,1,702,True,,190
-span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,effective/spearman/mean/min_rows=5,15,2,190 702,False,,
-span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,effective/spearman/mean/min_rows=20,12,2,190 702,False,,
-span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,effective/spearman/mean/min_rows=37,11,2,190 702,False,,
-span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,effective/spearman/mean/exclude=fostair,12,2,190 702,False,,
-span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,all/spearman/mean,15,2,473 702,True,473,190
-span=Q__case=A__dup=chain30__null=block,Q,A,chain30,effective/spearman/mean,15,2,190 702,False,,
-span=Q__case=A__dup=chain30__null=block,Q,A,chain30,effective_lookahead/spearman/mean,15,1,702,True,,190
-span=Q__case=A__dup=chain30__null=block,Q,A,chain30,effective/spearman/mean/min_rows=5,15,2,190 702,False,,
-span=Q__case=A__dup=chain30__null=block,Q,A,chain30,effective/spearman/mean/min_rows=20,12,2,190 702,False,,
-span=Q__case=A__dup=chain30__null=block,Q,A,chain30,effective/spearman/mean/min_rows=37,11,2,190 702,False,,
-span=Q__case=A__dup=chain30__null=block,Q,A,chain30,effective/spearman/mean/exclude=fostair,12,2,190 702,False,,
-span=Q__case=A__dup=chain30__null=block,Q,A,chain30,all/spearman/mean,15,2,473 702,True,473,190
-span=Q__case=A__dup=chain60__null=block,Q,A,chain60,effective/spearman/mean,15,2,190 702,False,,
-span=Q__case=A__dup=chain60__null=block,Q,A,chain60,effective_lookahead/spearman/mean,15,1,702,True,,190
-span=Q__case=A__dup=chain60__null=block,Q,A,chain60,effective/spearman/mean/min_rows=5,15,2,190 702,False,,
-span=Q__case=A__dup=chain60__null=block,Q,A,chain60,effective/spearman/mean/min_rows=20,12,2,190 702,False,,
-span=Q__case=A__dup=chain60__null=block,Q,A,chain60,effective/spearman/mean/min_rows=37,11,2,190 702,False,,
-span=Q__case=A__dup=chain60__null=block,Q,A,chain60,effective/spearman/mean/exclude=fostair,12,2,190 702,False,,
-span=Q__case=A__dup=chain60__null=block,Q,A,chain60,all/spearman/mean,15,2,473 702,True,473,190
-span=Q__case=A__dup=real__null=block,Q,A,real,effective/spearman/mean,15,2,190 702,False,,
-span=Q__case=A__dup=real__null=block,Q,A,real,effective_lookahead/spearman/mean,15,2,473 702,True,473,190
-span=Q__case=A__dup=real__null=block,Q,A,real,effective/spearman/mean/min_rows=5,15,2,190 702,False,,
-span=Q__case=A__dup=real__null=block,Q,A,real,effective/spearman/mean/min_rows=20,12,2,190 702,False,,
-span=Q__case=A__dup=real__null=block,Q,A,real,effective/spearman/mean/min_rows=37,11,2,190 702,False,,
-span=Q__case=A__dup=real__null=block,Q,A,real,effective/spearman/mean/exclude=fostair,12,2,190 702,False,,
-span=Q__case=A__dup=real__null=block,Q,A,real,all/spearman/mean,15,3,294 473 702,True,294 473,190
-span=Q__case=A__dup=resolution__null=block,Q,A,resolution,effective/spearman/mean,15,2,190 702,False,,
-span=Q__case=A__dup=resolution__null=block,Q,A,resolution,effective_lookahead/spearman/mean,15,2,473 702,True,473,190
-span=Q__case=A__dup=resolution__null=block,Q,A,resolution,effective/spearman/mean/min_rows=5,15,2,190 702,False,,
-span=Q__case=A__dup=resolution__null=block,Q,A,resolution,effective/spearman/mean/min_rows=20,12,2,190 702,False,,
-span=Q__case=A__dup=resolution__null=block,Q,A,resolution,effective/spearman/mean/min_rows=37,11,2,190 702,False,,
-span=Q__case=A__dup=resolution__null=block,Q,A,resolution,effective/spearman/mean/exclude=fostair,12,2,190 702,False,,
-span=Q__case=A__dup=resolution__null=block,Q,A,resolution,all/spearman/mean,15,3,294 473 702,True,294 473,190
-span=Q__case=A__null=block,Q,A,artefact,effective/spearman/mean,15,2,190 702,False,,
-span=Q__case=A__null=block,Q,A,artefact,effective_lookahead/spearman/mean,15,1,702,True,,190
-span=Q__case=A__null=block,Q,A,artefact,effective/spearman/mean/min_rows=5,15,2,190 702,False,,
-span=Q__case=A__null=block,Q,A,artefact,effective/spearman/mean/min_rows=20,12,2,190 702,False,,
-span=Q__case=A__null=block,Q,A,artefact,effective/spearman/mean/min_rows=37,11,2,190 702,False,,
-span=Q__case=A__null=block,Q,A,artefact,effective/spearman/mean/exclude=fostair,12,2,190 702,False,,
-span=Q__case=A__null=block,Q,A,artefact,all/spearman/mean,15,3,294 473 702,True,294 473,190
-span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,effective/spearman/mean,12,2,473 702,False,,
-span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,effective_lookahead/spearman/mean,12,2,473 702,False,,
-span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,effective/spearman/mean/min_rows=5,11,2,473 702,False,,
-span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,effective/spearman/mean/min_rows=20,8,2,473 702,False,,
-span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,effective/spearman/mean/min_rows=37,5,0,,True,,473 702
-span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,effective/spearman/mean/exclude=fostair,10,2,473 702,False,,
-span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,all/spearman/mean,12,3,294 473 702,True,294,
-span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,effective/spearman/mean,12,2,473 702,False,,
-span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,effective_lookahead/spearman/mean,12,2,473 702,False,,
-span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,effective/spearman/mean/min_rows=5,11,2,473 702,False,,
-span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,effective/spearman/mean/min_rows=20,8,2,473 702,False,,
-span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,effective/spearman/mean/min_rows=37,5,1,473,True,,702
-span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,effective/spearman/mean/exclude=fostair,10,2,473 702,False,,
-span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,all/spearman/mean,12,3,294 473 702,True,294,
-span=Q__case=C__dup=chain30__null=block,Q,C,chain30,effective/spearman/mean,12,2,473 702,False,,
-span=Q__case=C__dup=chain30__null=block,Q,C,chain30,effective_lookahead/spearman/mean,12,2,473 702,False,,
-span=Q__case=C__dup=chain30__null=block,Q,C,chain30,effective/spearman/mean/min_rows=5,11,2,473 702,False,,
-span=Q__case=C__dup=chain30__null=block,Q,C,chain30,effective/spearman/mean/min_rows=20,8,2,473 702,False,,
-span=Q__case=C__dup=chain30__null=block,Q,C,chain30,effective/spearman/mean/min_rows=37,5,1,473,True,,702
-span=Q__case=C__dup=chain30__null=block,Q,C,chain30,effective/spearman/mean/exclude=fostair,10,2,473 702,False,,
-span=Q__case=C__dup=chain30__null=block,Q,C,chain30,all/spearman/mean,12,3,294 473 702,True,294,
-span=Q__case=C__dup=chain60__null=block,Q,C,chain60,effective/spearman/mean,11,2,473 702,False,,
-span=Q__case=C__dup=chain60__null=block,Q,C,chain60,effective_lookahead/spearman/mean,11,2,473 702,False,,
-span=Q__case=C__dup=chain60__null=block,Q,C,chain60,effective/spearman/mean/min_rows=5,10,2,473 702,False,,
-span=Q__case=C__dup=chain60__null=block,Q,C,chain60,effective/spearman/mean/min_rows=20,8,2,473 702,False,,
-span=Q__case=C__dup=chain60__null=block,Q,C,chain60,effective/spearman/mean/min_rows=37,5,1,473,True,,702
-span=Q__case=C__dup=chain60__null=block,Q,C,chain60,effective/spearman/mean/exclude=fostair,9,2,473 702,False,,
-span=Q__case=C__dup=chain60__null=block,Q,C,chain60,all/spearman/mean,11,2,473 702,False,,
-span=Q__case=C__dup=real__null=block,Q,C,real,effective/spearman/mean,13,3,294 473 702,False,,
-span=Q__case=C__dup=real__null=block,Q,C,real,effective_lookahead/spearman/mean,13,3,294 473 702,False,,
-span=Q__case=C__dup=real__null=block,Q,C,real,effective/spearman/mean/min_rows=5,12,3,294 473 702,False,,
-span=Q__case=C__dup=real__null=block,Q,C,real,effective/spearman/mean/min_rows=20,8,3,294 473 702,False,,
-span=Q__case=C__dup=real__null=block,Q,C,real,effective/spearman/mean/min_rows=37,5,2,294 473,True,,702
-span=Q__case=C__dup=real__null=block,Q,C,real,effective/spearman/mean/exclude=fostair,11,3,294 473 702,False,,
-span=Q__case=C__dup=real__null=block,Q,C,real,all/spearman/mean,13,3,294 473 702,False,,
-span=Q__case=C__dup=resolution__null=block,Q,C,resolution,effective/spearman/mean,13,3,294 473 702,False,,
-span=Q__case=C__dup=resolution__null=block,Q,C,resolution,effective_lookahead/spearman/mean,13,3,294 473 702,False,,
-span=Q__case=C__dup=resolution__null=block,Q,C,resolution,effective/spearman/mean/min_rows=5,12,3,294 473 702,False,,
-span=Q__case=C__dup=resolution__null=block,Q,C,resolution,effective/spearman/mean/min_rows=20,8,3,294 473 702,False,,
-span=Q__case=C__dup=resolution__null=block,Q,C,resolution,effective/spearman/mean/min_rows=37,5,2,294 473,True,,702
-span=Q__case=C__dup=resolution__null=block,Q,C,resolution,effective/spearman/mean/exclude=fostair,11,3,294 473 702,False,,
-span=Q__case=C__dup=resolution__null=block,Q,C,resolution,all/spearman/mean,13,3,294 473 702,False,,
+span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,plausible/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,plausible_wide/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,plausible/spearman/mean,15,3,190 473 702,True,,294
+span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,effective/spearman/median/perfect=keep,15,2,190 702,True,,294 473
+span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,plausible/pearson/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,plausible/spearman/median/min_rows=5/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,plausible/spearman/median/min_rows=20/perfect=keep,12,4,190 294 473 702,False,,
+span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,plausible/spearman/median/min_rows=37/perfect=keep,11,5,190 294 343 473 702,True,343,
+span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,plausible/spearman/median/exclude=fostair/perfect=keep,12,4,190 294 473 702,False,,
+span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,effective/spearman/mean,15,2,190 702,True,,294 473
+span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,all/spearman/mean,15,2,473 702,True,,190 294
+span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,plausible/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,plausible_wide/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,plausible/spearman/mean,15,3,190 473 702,True,,294
+span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,effective/spearman/median/perfect=keep,15,3,190 473 702,True,,294
+span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,plausible/pearson/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,plausible/spearman/median/min_rows=5/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,plausible/spearman/median/min_rows=20/perfect=keep,12,4,190 294 473 702,False,,
+span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,plausible/spearman/median/min_rows=37/perfect=keep,11,5,190 294 343 473 702,True,343,
+span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,plausible/spearman/median/exclude=fostair/perfect=keep,12,4,190 294 473 702,False,,
+span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,effective/spearman/mean,15,2,190 702,True,,294 473
+span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,all/spearman/mean,15,2,473 702,True,,190 294
+span=Q__case=A__dup=chain30__null=block,Q,A,chain30,plausible/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=chain30__null=block,Q,A,chain30,plausible_wide/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=chain30__null=block,Q,A,chain30,plausible/spearman/mean,15,3,190 473 702,True,,294
+span=Q__case=A__dup=chain30__null=block,Q,A,chain30,effective/spearman/median/perfect=keep,15,2,190 702,True,,294 473
+span=Q__case=A__dup=chain30__null=block,Q,A,chain30,plausible/pearson/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=chain30__null=block,Q,A,chain30,plausible/spearman/median/min_rows=5/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=chain30__null=block,Q,A,chain30,plausible/spearman/median/min_rows=20/perfect=keep,12,4,190 294 473 702,False,,
+span=Q__case=A__dup=chain30__null=block,Q,A,chain30,plausible/spearman/median/min_rows=37/perfect=keep,11,5,190 294 343 473 702,True,343,
+span=Q__case=A__dup=chain30__null=block,Q,A,chain30,plausible/spearman/median/exclude=fostair/perfect=keep,12,4,190 294 473 702,False,,
+span=Q__case=A__dup=chain30__null=block,Q,A,chain30,effective/spearman/mean,15,2,190 702,True,,294 473
+span=Q__case=A__dup=chain30__null=block,Q,A,chain30,all/spearman/mean,15,2,473 702,True,,190 294
+span=Q__case=A__dup=chain60__null=block,Q,A,chain60,plausible/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=chain60__null=block,Q,A,chain60,plausible_wide/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=chain60__null=block,Q,A,chain60,plausible/spearman/mean,15,3,190 473 702,True,,294
+span=Q__case=A__dup=chain60__null=block,Q,A,chain60,effective/spearman/median/perfect=keep,15,3,190 473 702,True,,294
+span=Q__case=A__dup=chain60__null=block,Q,A,chain60,plausible/pearson/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=chain60__null=block,Q,A,chain60,plausible/spearman/median/min_rows=5/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=chain60__null=block,Q,A,chain60,plausible/spearman/median/min_rows=20/perfect=keep,12,4,190 294 473 702,False,,
+span=Q__case=A__dup=chain60__null=block,Q,A,chain60,plausible/spearman/median/min_rows=37/perfect=keep,11,5,190 294 343 473 702,True,343,
+span=Q__case=A__dup=chain60__null=block,Q,A,chain60,plausible/spearman/median/exclude=fostair/perfect=keep,12,4,190 294 473 702,False,,
+span=Q__case=A__dup=chain60__null=block,Q,A,chain60,effective/spearman/mean,15,2,190 702,True,,294 473
+span=Q__case=A__dup=chain60__null=block,Q,A,chain60,all/spearman/mean,15,2,473 702,True,,190 294
+span=Q__case=A__dup=real__null=block,Q,A,real,plausible/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=real__null=block,Q,A,real,plausible_wide/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=real__null=block,Q,A,real,plausible/spearman/mean,15,3,190 473 702,True,,294
+span=Q__case=A__dup=real__null=block,Q,A,real,effective/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=real__null=block,Q,A,real,plausible/pearson/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=real__null=block,Q,A,real,plausible/spearman/median/min_rows=5/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=real__null=block,Q,A,real,plausible/spearman/median/min_rows=20/perfect=keep,12,4,190 294 473 702,False,,
+span=Q__case=A__dup=real__null=block,Q,A,real,plausible/spearman/median/min_rows=37/perfect=keep,11,5,190 294 343 473 702,True,343,
+span=Q__case=A__dup=real__null=block,Q,A,real,plausible/spearman/median/exclude=fostair/perfect=keep,12,4,190 294 473 702,False,,
+span=Q__case=A__dup=real__null=block,Q,A,real,effective/spearman/mean,15,2,190 702,True,,294 473
+span=Q__case=A__dup=real__null=block,Q,A,real,all/spearman/mean,15,3,294 473 702,True,,190
+span=Q__case=A__dup=resolution__null=block,Q,A,resolution,plausible/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=resolution__null=block,Q,A,resolution,plausible_wide/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=resolution__null=block,Q,A,resolution,plausible/spearman/mean,15,3,190 473 702,True,,294
+span=Q__case=A__dup=resolution__null=block,Q,A,resolution,effective/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=resolution__null=block,Q,A,resolution,plausible/pearson/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=resolution__null=block,Q,A,resolution,plausible/spearman/median/min_rows=5/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__dup=resolution__null=block,Q,A,resolution,plausible/spearman/median/min_rows=20/perfect=keep,12,4,190 294 473 702,False,,
+span=Q__case=A__dup=resolution__null=block,Q,A,resolution,plausible/spearman/median/min_rows=37/perfect=keep,11,5,190 294 343 473 702,True,343,
+span=Q__case=A__dup=resolution__null=block,Q,A,resolution,plausible/spearman/median/exclude=fostair/perfect=keep,12,4,190 294 473 702,False,,
+span=Q__case=A__dup=resolution__null=block,Q,A,resolution,effective/spearman/mean,15,2,190 702,True,,294 473
+span=Q__case=A__dup=resolution__null=block,Q,A,resolution,all/spearman/mean,15,3,294 473 702,True,,190
+span=Q__case=A__null=block,Q,A,artefact,plausible/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__null=block,Q,A,artefact,plausible_wide/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__null=block,Q,A,artefact,plausible/spearman/mean,15,3,190 473 702,True,,294
+span=Q__case=A__null=block,Q,A,artefact,effective/spearman/median/perfect=keep,15,3,190 294 702,True,,473
+span=Q__case=A__null=block,Q,A,artefact,plausible/pearson/median/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__null=block,Q,A,artefact,plausible/spearman/median/min_rows=5/perfect=keep,15,4,190 294 473 702,False,,
+span=Q__case=A__null=block,Q,A,artefact,plausible/spearman/median/min_rows=20/perfect=keep,12,4,190 294 473 702,False,,
+span=Q__case=A__null=block,Q,A,artefact,plausible/spearman/median/min_rows=37/perfect=keep,11,5,190 294 343 473 702,True,343,
+span=Q__case=A__null=block,Q,A,artefact,plausible/spearman/median/exclude=fostair/perfect=keep,12,4,190 294 473 702,False,,
+span=Q__case=A__null=block,Q,A,artefact,effective/spearman/mean,15,2,190 702,True,,294 473
+span=Q__case=A__null=block,Q,A,artefact,all/spearman/mean,15,3,294 473 702,True,,190
+span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,plausible/spearman/median/perfect=keep,12,3,294 473 702,False,,
+span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,plausible_wide/spearman/median/perfect=keep,12,3,294 473 702,False,,
+span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,plausible/spearman/mean,12,2,473 702,True,,294
+span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,effective/spearman/median/perfect=keep,12,2,473 702,True,,294
+span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,plausible/pearson/median/perfect=keep,12,3,294 473 702,False,,
+span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,plausible/spearman/median/min_rows=5/perfect=keep,11,3,294 473 702,False,,
+span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,plausible/spearman/median/min_rows=20/perfect=keep,7,2,294 473,True,,702
+span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,plausible/spearman/median/min_rows=37/perfect=keep,5,2,294 473,True,,702
+span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,plausible/spearman/median/exclude=fostair/perfect=keep,10,3,294 473 702,False,,
+span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,effective/spearman/mean,12,2,473 702,True,,294
+span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,all/spearman/mean,12,3,294 473 702,False,,
+span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,plausible/spearman/median/perfect=keep,11,1,473,False,,
+span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,plausible_wide/spearman/median/perfect=keep,12,1,473,False,,
+span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,plausible/spearman/mean,11,2,473 702,True,702,
+span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,effective/spearman/median/perfect=keep,12,1,473,False,,
+span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,plausible/pearson/median/perfect=keep,11,2,294 473,True,294,
+span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,plausible/spearman/median/min_rows=5/perfect=keep,10,1,473,False,,
+span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,plausible/spearman/median/min_rows=20/perfect=keep,7,1,473,False,,
+span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,plausible/spearman/median/min_rows=37/perfect=keep,5,1,473,False,,
+span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,plausible/spearman/median/exclude=fostair/perfect=keep,9,1,473,False,,
+span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,effective/spearman/mean,12,2,473 702,True,702,
+span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,all/spearman/mean,12,3,294 473 702,True,294 702,
+span=Q__case=C__dup=chain30__null=block,Q,C,chain30,plausible/spearman/median/perfect=keep,12,3,294 473 702,False,,
+span=Q__case=C__dup=chain30__null=block,Q,C,chain30,plausible_wide/spearman/median/perfect=keep,12,3,294 473 702,False,,
+span=Q__case=C__dup=chain30__null=block,Q,C,chain30,plausible/spearman/mean,12,2,473 702,True,,294
+span=Q__case=C__dup=chain30__null=block,Q,C,chain30,effective/spearman/median/perfect=keep,12,2,473 702,True,,294
+span=Q__case=C__dup=chain30__null=block,Q,C,chain30,plausible/pearson/median/perfect=keep,12,3,294 473 702,False,,
+span=Q__case=C__dup=chain30__null=block,Q,C,chain30,plausible/spearman/median/min_rows=5/perfect=keep,11,3,294 473 702,False,,
+span=Q__case=C__dup=chain30__null=block,Q,C,chain30,plausible/spearman/median/min_rows=20/perfect=keep,7,2,294 473,True,,702
+span=Q__case=C__dup=chain30__null=block,Q,C,chain30,plausible/spearman/median/min_rows=37/perfect=keep,5,2,294 473,True,,702
+span=Q__case=C__dup=chain30__null=block,Q,C,chain30,plausible/spearman/median/exclude=fostair/perfect=keep,10,3,294 473 702,False,,
+span=Q__case=C__dup=chain30__null=block,Q,C,chain30,effective/spearman/mean,12,2,473 702,True,,294
+span=Q__case=C__dup=chain30__null=block,Q,C,chain30,all/spearman/mean,12,3,294 473 702,False,,
+span=Q__case=C__dup=chain60__null=block,Q,C,chain60,plausible/spearman/median/perfect=keep,11,1,473,False,,
+span=Q__case=C__dup=chain60__null=block,Q,C,chain60,plausible_wide/spearman/median/perfect=keep,11,1,473,False,,
+span=Q__case=C__dup=chain60__null=block,Q,C,chain60,plausible/spearman/mean,11,2,473 702,True,702,
+span=Q__case=C__dup=chain60__null=block,Q,C,chain60,effective/spearman/median/perfect=keep,11,1,473,False,,
+span=Q__case=C__dup=chain60__null=block,Q,C,chain60,plausible/pearson/median/perfect=keep,11,2,294 473,True,294,
+span=Q__case=C__dup=chain60__null=block,Q,C,chain60,plausible/spearman/median/min_rows=5/perfect=keep,10,1,473,False,,
+span=Q__case=C__dup=chain60__null=block,Q,C,chain60,plausible/spearman/median/min_rows=20/perfect=keep,7,1,473,False,,
+span=Q__case=C__dup=chain60__null=block,Q,C,chain60,plausible/spearman/median/min_rows=37/perfect=keep,5,1,473,False,,
+span=Q__case=C__dup=chain60__null=block,Q,C,chain60,plausible/spearman/median/exclude=fostair/perfect=keep,9,1,473,False,,
+span=Q__case=C__dup=chain60__null=block,Q,C,chain60,effective/spearman/mean,11,2,473 702,True,702,
+span=Q__case=C__dup=chain60__null=block,Q,C,chain60,all/spearman/mean,11,2,473 702,True,702,
+span=Q__case=C__dup=real__null=block,Q,C,real,plausible/spearman/median/perfect=keep,12,4,294 447 473 702,False,,
+span=Q__case=C__dup=real__null=block,Q,C,real,plausible_wide/spearman/median/perfect=keep,13,3,294 473 702,True,,447
+span=Q__case=C__dup=real__null=block,Q,C,real,plausible/spearman/mean,12,4,294 447 473 702,False,,
+span=Q__case=C__dup=real__null=block,Q,C,real,effective/spearman/median/perfect=keep,13,2,473 702,True,,294 447
+span=Q__case=C__dup=real__null=block,Q,C,real,plausible/pearson/median/perfect=keep,12,4,294 447 473 702,False,,
+span=Q__case=C__dup=real__null=block,Q,C,real,plausible/spearman/median/min_rows=5/perfect=keep,11,4,294 447 473 702,False,,
+span=Q__case=C__dup=real__null=block,Q,C,real,plausible/spearman/median/min_rows=20/perfect=keep,7,3,294 447 473,True,,702
+span=Q__case=C__dup=real__null=block,Q,C,real,plausible/spearman/median/min_rows=37/perfect=keep,5,3,294 447 473,True,,702
+span=Q__case=C__dup=real__null=block,Q,C,real,plausible/spearman/median/exclude=fostair/perfect=keep,10,4,294 447 473 702,False,,
+span=Q__case=C__dup=real__null=block,Q,C,real,effective/spearman/mean,13,3,294 473 702,True,,447
+span=Q__case=C__dup=real__null=block,Q,C,real,all/spearman/mean,13,3,294 473 702,True,,447
+span=Q__case=C__dup=resolution__null=block,Q,C,resolution,plausible/spearman/median/perfect=keep,12,4,294 447 473 702,False,,
+span=Q__case=C__dup=resolution__null=block,Q,C,resolution,plausible_wide/spearman/median/perfect=keep,13,3,294 473 702,True,,447
+span=Q__case=C__dup=resolution__null=block,Q,C,resolution,plausible/spearman/mean,12,4,294 447 473 702,False,,
+span=Q__case=C__dup=resolution__null=block,Q,C,resolution,effective/spearman/median/perfect=keep,13,2,473 702,True,,294 447
+span=Q__case=C__dup=resolution__null=block,Q,C,resolution,plausible/pearson/median/perfect=keep,12,4,294 447 473 702,False,,
+span=Q__case=C__dup=resolution__null=block,Q,C,resolution,plausible/spearman/median/min_rows=5/perfect=keep,11,4,294 447 473 702,False,,
+span=Q__case=C__dup=resolution__null=block,Q,C,resolution,plausible/spearman/median/min_rows=20/perfect=keep,7,3,294 447 473,True,,702
+span=Q__case=C__dup=resolution__null=block,Q,C,resolution,plausible/spearman/median/min_rows=37/perfect=keep,5,2,294 473,True,,447 702
+span=Q__case=C__dup=resolution__null=block,Q,C,resolution,plausible/spearman/median/exclude=fostair/perfect=keep,10,4,294 447 473 702,False,,
+span=Q__case=C__dup=resolution__null=block,Q,C,resolution,effective/spearman/mean,13,3,294 473 702,True,,447
+span=Q__case=C__dup=resolution__null=block,Q,C,resolution,all/spearman/mean,13,3,294 473 702,True,,447
+span=Q__case=C__null=block,Q,C,artefact,plausible/spearman/median/perfect=keep,12,3,294 473 702,False,,
+span=Q__case=C__null=block,Q,C,artefact,plausible_wide/spearman/median/perfect=keep,13,3,294 473 702,False,,
+span=Q__case=C__null=block,Q,C,artefact,plausible/spearman/mean,12,3,294 473 702,False,,
+span=Q__case=C__null=block,Q,C,artefact,effective/spearman/median/perfect=keep,13,2,473 702,True,,294
+span=Q__case=C__null=block,Q,C,artefact,plausible/pearson/median/perfect=keep,12,3,294 473 702,False,,
+span=Q__case=C__null=block,Q,C,artefact,plausible/spearman/median/min_rows=5/perfect=keep,11,3,294 473 702,False,,
+span=Q__case=C__null=block,Q,C,artefact,plausible/spearman/median/min_rows=20/perfect=keep,7,2,294 473,True,,702
+span=Q__case=C__null=block,Q,C,artefact,plausible/spearman/median/min_rows=37/perfect=keep,5,2,294 473,True,,702
+span=Q__case=C__null=block,Q,C,artefact,plausible/spearman/median/exclude=fostair/perfect=keep,10,3,294 473 702,False,,
 span=Q__case=C__null=block,Q,C,artefact,effective/spearman/mean,13,3,294 473 702,False,,
-span=Q__case=C__null=block,Q,C,artefact,effective_lookahead/spearman/mean,13,3,294 473 702,False,,
-span=Q__case=C__null=block,Q,C,artefact,effective/spearman/mean/min_rows=5,12,3,294 473 702,False,,
-span=Q__case=C__null=block,Q,C,artefact,effective/spearman/mean/min_rows=20,8,3,294 473 702,False,,
-span=Q__case=C__null=block,Q,C,artefact,effective/spearman/mean/min_rows=37,5,2,294 473,True,,702
-span=Q__case=C__null=block,Q,C,artefact,effective/spearman/mean/exclude=fostair,11,3,294 473 702,False,,
 span=Q__case=C__null=block,Q,C,artefact,all/spearman/mean,13,3,294 473 702,False,,
-span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,effective/spearman/mean,14,1,702,False,,
-span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,effective_lookahead/spearman/mean,14,1,702,False,,
-span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,effective/spearman/mean/min_rows=5,14,1,702,False,,
-span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,effective/spearman/mean/min_rows=20,10,2,398 702,True,398,
-span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,effective/spearman/mean/min_rows=37,7,1,702,False,,
-span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,effective/spearman/mean/exclude=fostair,11,1,702,False,,
-span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,all/spearman/mean,14,2,473 702,True,473,
-span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,effective/spearman/mean,14,1,702,False,,
-span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,effective_lookahead/spearman/mean,14,1,702,False,,
-span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,effective/spearman/mean/min_rows=5,14,1,702,False,,
-span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,effective/spearman/mean/min_rows=20,10,2,398 702,True,398,
-span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,effective/spearman/mean/min_rows=37,7,1,702,False,,
-span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,effective/spearman/mean/exclude=fostair,11,1,702,False,,
-span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,all/spearman/mean,14,2,473 702,True,473,
-span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,effective/spearman/mean,14,1,702,False,,
-span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,effective_lookahead/spearman/mean,14,1,702,False,,
-span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,effective/spearman/mean/min_rows=5,14,1,702,False,,
-span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,effective/spearman/mean/min_rows=20,10,2,398 702,True,398,
-span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,effective/spearman/mean/min_rows=37,7,1,702,False,,
-span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,effective/spearman/mean/exclude=fostair,11,1,702,False,,
-span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,all/spearman/mean,14,2,473 702,True,473,
-span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,effective/spearman/mean,14,1,702,False,,
-span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,effective_lookahead/spearman/mean,14,1,702,False,,
-span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,effective/spearman/mean/min_rows=5,14,1,702,False,,
-span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,effective/spearman/mean/min_rows=20,10,2,398 702,True,398,
-span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,effective/spearman/mean/min_rows=37,7,1,702,False,,
-span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,effective/spearman/mean/exclude=fostair,11,1,702,False,,
-span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,all/spearman/mean,14,2,473 702,True,473,
-span=intersection__case=A__dup=real__null=block,intersection,A,real,effective/spearman/mean,14,1,702,False,,
-span=intersection__case=A__dup=real__null=block,intersection,A,real,effective_lookahead/spearman/mean,14,2,473 702,True,473,
-span=intersection__case=A__dup=real__null=block,intersection,A,real,effective/spearman/mean/min_rows=5,14,1,702,False,,
-span=intersection__case=A__dup=real__null=block,intersection,A,real,effective/spearman/mean/min_rows=20,10,2,398 702,True,398,
-span=intersection__case=A__dup=real__null=block,intersection,A,real,effective/spearman/mean/min_rows=37,7,1,702,False,,
-span=intersection__case=A__dup=real__null=block,intersection,A,real,effective/spearman/mean/exclude=fostair,11,1,702,False,,
-span=intersection__case=A__dup=real__null=block,intersection,A,real,all/spearman/mean,14,3,294 473 702,True,294 473,
-span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,effective/spearman/mean,14,1,702,False,,
-span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,effective_lookahead/spearman/mean,14,2,473 702,True,473,
-span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,effective/spearman/mean/min_rows=5,14,1,702,False,,
-span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,effective/spearman/mean/min_rows=20,10,2,398 702,True,398,
-span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,effective/spearman/mean/min_rows=37,7,1,702,False,,
-span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,effective/spearman/mean/exclude=fostair,11,1,702,False,,
-span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,all/spearman/mean,14,3,294 473 702,True,294 473,
-span=intersection__case=A__null=block,intersection,A,artefact,effective/spearman/mean,14,1,702,False,,
-span=intersection__case=A__null=block,intersection,A,artefact,effective_lookahead/spearman/mean,14,1,702,False,,
-span=intersection__case=A__null=block,intersection,A,artefact,effective/spearman/mean/min_rows=5,14,1,702,False,,
-span=intersection__case=A__null=block,intersection,A,artefact,effective/spearman/mean/min_rows=20,10,2,398 702,True,398,
-span=intersection__case=A__null=block,intersection,A,artefact,effective/spearman/mean/min_rows=37,7,1,702,False,,
-span=intersection__case=A__null=block,intersection,A,artefact,effective/spearman/mean/exclude=fostair,11,1,702,False,,
-span=intersection__case=A__null=block,intersection,A,artefact,all/spearman/mean,14,3,294 473 702,True,294 473,
-span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,effective/spearman/mean,11,2,473 702,False,,
-span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,effective_lookahead/spearman/mean,11,2,473 702,False,,
-span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,effective/spearman/mean/min_rows=5,11,2,473 702,False,,
-span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,effective/spearman/mean/min_rows=20,8,2,473 702,False,,
-span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,effective/spearman/mean/min_rows=37,5,0,,True,,473 702
-span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,effective/spearman/mean/exclude=fostair,9,2,473 702,False,,
-span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,all/spearman/mean,11,3,294 473 702,True,294,
-span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,effective/spearman/mean,11,2,473 702,False,,
-span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,effective_lookahead/spearman/mean,11,1,473,True,,702
-span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,effective/spearman/mean/min_rows=5,11,2,473 702,False,,
-span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,effective/spearman/mean/min_rows=20,8,2,473 702,False,,
-span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,effective/spearman/mean/min_rows=37,5,1,473,True,,702
-span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,effective/spearman/mean/exclude=fostair,9,2,473 702,False,,
-span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,all/spearman/mean,11,3,294 473 702,True,294,
-span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,effective/spearman/mean,11,2,473 702,False,,
-span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,effective_lookahead/spearman/mean,11,2,473 702,False,,
-span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,effective/spearman/mean/min_rows=5,11,2,473 702,False,,
-span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,effective/spearman/mean/min_rows=20,8,2,473 702,False,,
-span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,effective/spearman/mean/min_rows=37,5,1,473,True,,702
-span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,effective/spearman/mean/exclude=fostair,9,2,473 702,False,,
-span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,all/spearman/mean,11,3,294 473 702,True,294,
-span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,effective/spearman/mean,10,2,473 702,False,,
-span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,effective_lookahead/spearman/mean,10,1,473,True,,702
-span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,effective/spearman/mean/min_rows=5,10,2,473 702,False,,
-span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,effective/spearman/mean/min_rows=20,8,2,473 702,False,,
-span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,effective/spearman/mean/min_rows=37,5,1,473,True,,702
-span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,effective/spearman/mean/exclude=fostair,8,2,473 702,False,,
-span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,all/spearman/mean,10,2,473 702,False,,
-span=intersection__case=C__dup=real__null=block,intersection,C,real,effective/spearman/mean,12,3,294 473 702,False,,
-span=intersection__case=C__dup=real__null=block,intersection,C,real,effective_lookahead/spearman/mean,12,3,294 473 702,False,,
-span=intersection__case=C__dup=real__null=block,intersection,C,real,effective/spearman/mean/min_rows=5,12,3,294 473 702,False,,
-span=intersection__case=C__dup=real__null=block,intersection,C,real,effective/spearman/mean/min_rows=20,8,3,294 473 702,False,,
-span=intersection__case=C__dup=real__null=block,intersection,C,real,effective/spearman/mean/min_rows=37,5,2,294 473,True,,702
-span=intersection__case=C__dup=real__null=block,intersection,C,real,effective/spearman/mean/exclude=fostair,10,3,294 473 702,False,,
-span=intersection__case=C__dup=real__null=block,intersection,C,real,all/spearman/mean,12,3,294 473 702,False,,
-span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,effective/spearman/mean,12,3,294 473 702,False,,
-span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,effective_lookahead/spearman/mean,12,3,294 473 702,False,,
-span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,effective/spearman/mean/min_rows=5,12,3,294 473 702,False,,
-span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,effective/spearman/mean/min_rows=20,8,3,294 473 702,False,,
-span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,effective/spearman/mean/min_rows=37,5,2,294 473,True,,702
-span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,effective/spearman/mean/exclude=fostair,10,3,294 473 702,False,,
-span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,all/spearman/mean,12,3,294 473 702,False,,
+span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,plausible/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,plausible_wide/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,plausible/spearman/mean,14,2,473 702,True,,294
+span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,effective/spearman/median/perfect=keep,14,1,702,True,,294 473
+span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,plausible/pearson/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,plausible/spearman/median/min_rows=5/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,plausible/spearman/median/min_rows=20/perfect=keep,10,4,294 398 473 702,True,398,
+span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,plausible/spearman/median/min_rows=37/perfect=keep,7,3,294 473 702,False,,
+span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,plausible/spearman/median/exclude=fostair/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,effective/spearman/mean,14,1,702,True,,294 473
+span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,all/spearman/mean,14,2,473 702,True,,294
+span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,plausible/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,plausible_wide/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,plausible/spearman/mean,14,2,473 702,True,,294
+span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,effective/spearman/median/perfect=keep,14,2,473 702,True,,294
+span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,plausible/pearson/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,plausible/spearman/median/min_rows=5/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,plausible/spearman/median/min_rows=20/perfect=keep,10,4,294 398 473 702,True,398,
+span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,plausible/spearman/median/min_rows=37/perfect=keep,7,3,294 473 702,False,,
+span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,plausible/spearman/median/exclude=fostair/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,effective/spearman/mean,14,1,702,True,,294 473
+span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,all/spearman/mean,14,2,473 702,True,,294
+span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,plausible/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,plausible_wide/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,plausible/spearman/mean,14,2,473 702,True,,294
+span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,effective/spearman/median/perfect=keep,14,1,702,True,,294 473
+span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,plausible/pearson/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,plausible/spearman/median/min_rows=5/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,plausible/spearman/median/min_rows=20/perfect=keep,10,4,294 398 473 702,True,398,
+span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,plausible/spearman/median/min_rows=37/perfect=keep,7,3,294 473 702,False,,
+span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,plausible/spearman/median/exclude=fostair/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,effective/spearman/mean,14,1,702,True,,294 473
+span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,all/spearman/mean,14,2,473 702,True,,294
+span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,plausible/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,plausible_wide/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,plausible/spearman/mean,14,2,473 702,True,,294
+span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,effective/spearman/median/perfect=keep,14,2,473 702,True,,294
+span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,plausible/pearson/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,plausible/spearman/median/min_rows=5/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,plausible/spearman/median/min_rows=20/perfect=keep,10,4,294 398 473 702,True,398,
+span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,plausible/spearman/median/min_rows=37/perfect=keep,7,3,294 473 702,False,,
+span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,plausible/spearman/median/exclude=fostair/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,effective/spearman/mean,14,1,702,True,,294 473
+span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,all/spearman/mean,14,2,473 702,True,,294
+span=intersection__case=A__dup=real__null=block,intersection,A,real,plausible/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=real__null=block,intersection,A,real,plausible_wide/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=real__null=block,intersection,A,real,plausible/spearman/mean,14,2,473 702,True,,294
+span=intersection__case=A__dup=real__null=block,intersection,A,real,effective/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=real__null=block,intersection,A,real,plausible/pearson/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=real__null=block,intersection,A,real,plausible/spearman/median/min_rows=5/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=real__null=block,intersection,A,real,plausible/spearman/median/min_rows=20/perfect=keep,10,4,294 398 473 702,True,398,
+span=intersection__case=A__dup=real__null=block,intersection,A,real,plausible/spearman/median/min_rows=37/perfect=keep,7,3,294 473 702,False,,
+span=intersection__case=A__dup=real__null=block,intersection,A,real,plausible/spearman/median/exclude=fostair/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=A__dup=real__null=block,intersection,A,real,effective/spearman/mean,14,1,702,True,,294 473
+span=intersection__case=A__dup=real__null=block,intersection,A,real,all/spearman/mean,14,3,294 473 702,False,,
+span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,plausible/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,plausible_wide/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,plausible/spearman/mean,14,2,473 702,True,,294
+span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,effective/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,plausible/pearson/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,plausible/spearman/median/min_rows=5/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,plausible/spearman/median/min_rows=20/perfect=keep,10,4,294 398 473 702,True,398,
+span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,plausible/spearman/median/min_rows=37/perfect=keep,7,3,294 473 702,False,,
+span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,plausible/spearman/median/exclude=fostair/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,effective/spearman/mean,14,1,702,True,,294 473
+span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,all/spearman/mean,14,3,294 473 702,False,,
+span=intersection__case=A__null=block,intersection,A,artefact,plausible/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__null=block,intersection,A,artefact,plausible_wide/spearman/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__null=block,intersection,A,artefact,plausible/spearman/mean,14,2,473 702,True,,294
+span=intersection__case=A__null=block,intersection,A,artefact,effective/spearman/median/perfect=keep,14,2,294 702,True,,473
+span=intersection__case=A__null=block,intersection,A,artefact,plausible/pearson/median/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__null=block,intersection,A,artefact,plausible/spearman/median/min_rows=5/perfect=keep,14,3,294 473 702,False,,
+span=intersection__case=A__null=block,intersection,A,artefact,plausible/spearman/median/min_rows=20/perfect=keep,10,4,294 398 473 702,True,398,
+span=intersection__case=A__null=block,intersection,A,artefact,plausible/spearman/median/min_rows=37/perfect=keep,7,3,294 473 702,False,,
+span=intersection__case=A__null=block,intersection,A,artefact,plausible/spearman/median/exclude=fostair/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=A__null=block,intersection,A,artefact,effective/spearman/mean,14,1,702,True,,294 473
+span=intersection__case=A__null=block,intersection,A,artefact,all/spearman/mean,14,3,294 473 702,False,,
+span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,plausible/spearman/median/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,plausible_wide/spearman/median/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,plausible/spearman/mean,11,2,473 702,True,,294
+span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,effective/spearman/median/perfect=keep,11,2,473 702,True,,294
+span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,plausible/pearson/median/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,plausible/spearman/median/min_rows=5/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,plausible/spearman/median/min_rows=20/perfect=keep,7,2,294 473,True,,702
+span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,plausible/spearman/median/min_rows=37/perfect=keep,5,2,294 473,True,,702
+span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,plausible/spearman/median/exclude=fostair/perfect=keep,9,3,294 473 702,False,,
+span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,effective/spearman/mean,11,2,473 702,True,,294
+span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,all/spearman/mean,11,3,294 473 702,False,,
+span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,plausible/spearman/median/perfect=keep,10,1,473,False,,
+span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,plausible_wide/spearman/median/perfect=keep,11,2,473 702,True,702,
+span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,plausible/spearman/mean,10,2,473 702,True,702,
+span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,effective/spearman/median/perfect=keep,11,1,473,False,,
+span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,plausible/pearson/median/perfect=keep,10,3,294 473 702,True,294 702,
+span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,plausible/spearman/median/min_rows=5/perfect=keep,10,1,473,False,,
+span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,plausible/spearman/median/min_rows=20/perfect=keep,7,1,473,False,,
+span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,plausible/spearman/median/min_rows=37/perfect=keep,5,1,473,False,,
+span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,plausible/spearman/median/exclude=fostair/perfect=keep,8,1,473,False,,
+span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,effective/spearman/mean,11,2,473 702,True,702,
+span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,all/spearman/mean,11,3,294 473 702,True,294 702,
+span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,plausible/spearman/median/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,plausible_wide/spearman/median/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,plausible/spearman/mean,11,2,473 702,True,,294
+span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,effective/spearman/median/perfect=keep,11,2,473 702,True,,294
+span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,plausible/pearson/median/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,plausible/spearman/median/min_rows=5/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,plausible/spearman/median/min_rows=20/perfect=keep,7,2,294 473,True,,702
+span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,plausible/spearman/median/min_rows=37/perfect=keep,5,2,294 473,True,,702
+span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,plausible/spearman/median/exclude=fostair/perfect=keep,9,3,294 473 702,False,,
+span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,effective/spearman/mean,11,2,473 702,True,,294
+span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,all/spearman/mean,11,3,294 473 702,False,,
+span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,plausible/spearman/median/perfect=keep,10,1,473,False,,
+span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,plausible_wide/spearman/median/perfect=keep,10,2,473 702,True,702,
+span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,plausible/spearman/mean,10,2,473 702,True,702,
+span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,effective/spearman/median/perfect=keep,10,1,473,False,,
+span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,plausible/pearson/median/perfect=keep,10,3,294 473 702,True,294 702,
+span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,plausible/spearman/median/min_rows=5/perfect=keep,10,1,473,False,,
+span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,plausible/spearman/median/min_rows=20/perfect=keep,7,1,473,False,,
+span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,plausible/spearman/median/min_rows=37/perfect=keep,5,1,473,False,,
+span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,plausible/spearman/median/exclude=fostair/perfect=keep,8,1,473,False,,
+span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,effective/spearman/mean,10,2,473 702,True,702,
+span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,all/spearman/mean,10,2,473 702,True,702,
+span=intersection__case=C__dup=real__null=block,intersection,C,real,plausible/spearman/median/perfect=keep,11,4,294 447 473 702,False,,
+span=intersection__case=C__dup=real__null=block,intersection,C,real,plausible_wide/spearman/median/perfect=keep,12,4,294 447 473 702,False,,
+span=intersection__case=C__dup=real__null=block,intersection,C,real,plausible/spearman/mean,11,4,294 447 473 702,False,,
+span=intersection__case=C__dup=real__null=block,intersection,C,real,effective/spearman/median/perfect=keep,12,2,473 702,True,,294 447
+span=intersection__case=C__dup=real__null=block,intersection,C,real,plausible/pearson/median/perfect=keep,11,4,294 447 473 702,False,,
+span=intersection__case=C__dup=real__null=block,intersection,C,real,plausible/spearman/median/min_rows=5/perfect=keep,11,4,294 447 473 702,False,,
+span=intersection__case=C__dup=real__null=block,intersection,C,real,plausible/spearman/median/min_rows=20/perfect=keep,7,3,294 447 473,True,,702
+span=intersection__case=C__dup=real__null=block,intersection,C,real,plausible/spearman/median/min_rows=37/perfect=keep,5,3,294 447 473,True,,702
+span=intersection__case=C__dup=real__null=block,intersection,C,real,plausible/spearman/median/exclude=fostair/perfect=keep,9,4,294 447 473 702,False,,
+span=intersection__case=C__dup=real__null=block,intersection,C,real,effective/spearman/mean,12,3,294 473 702,True,,447
+span=intersection__case=C__dup=real__null=block,intersection,C,real,all/spearman/mean,12,3,294 473 702,True,,447
+span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,plausible/spearman/median/perfect=keep,11,4,294 447 473 702,False,,
+span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,plausible_wide/spearman/median/perfect=keep,12,4,294 447 473 702,False,,
+span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,plausible/spearman/mean,11,4,294 447 473 702,False,,
+span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,effective/spearman/median/perfect=keep,12,2,473 702,True,,294 447
+span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,plausible/pearson/median/perfect=keep,11,4,294 447 473 702,False,,
+span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,plausible/spearman/median/min_rows=5/perfect=keep,11,4,294 447 473 702,False,,
+span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,plausible/spearman/median/min_rows=20/perfect=keep,7,3,294 447 473,True,,702
+span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,plausible/spearman/median/min_rows=37/perfect=keep,5,3,294 447 473,True,,702
+span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,plausible/spearman/median/exclude=fostair/perfect=keep,9,4,294 447 473 702,False,,
+span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,effective/spearman/mean,12,3,294 473 702,True,,447
+span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,all/spearman/mean,12,3,294 473 702,True,,447
+span=intersection__case=C__null=block,intersection,C,artefact,plausible/spearman/median/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=C__null=block,intersection,C,artefact,plausible_wide/spearman/median/perfect=keep,12,3,294 473 702,False,,
+span=intersection__case=C__null=block,intersection,C,artefact,plausible/spearman/mean,11,3,294 473 702,False,,
+span=intersection__case=C__null=block,intersection,C,artefact,effective/spearman/median/perfect=keep,12,2,473 702,True,,294
+span=intersection__case=C__null=block,intersection,C,artefact,plausible/pearson/median/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=C__null=block,intersection,C,artefact,plausible/spearman/median/min_rows=5/perfect=keep,11,3,294 473 702,False,,
+span=intersection__case=C__null=block,intersection,C,artefact,plausible/spearman/median/min_rows=20/perfect=keep,7,2,294 473,True,,702
+span=intersection__case=C__null=block,intersection,C,artefact,plausible/spearman/median/min_rows=37/perfect=keep,5,2,294 473,True,,702
+span=intersection__case=C__null=block,intersection,C,artefact,plausible/spearman/median/exclude=fostair/perfect=keep,9,3,294 473 702,False,,
 span=intersection__case=C__null=block,intersection,C,artefact,effective/spearman/mean,12,3,294 473 702,False,,
-span=intersection__case=C__null=block,intersection,C,artefact,effective_lookahead/spearman/mean,12,3,294 473 702,False,,
-span=intersection__case=C__null=block,intersection,C,artefact,effective/spearman/mean/min_rows=5,12,3,294 473 702,False,,
-span=intersection__case=C__null=block,intersection,C,artefact,effective/spearman/mean/min_rows=20,8,3,294 473 702,False,,
-span=intersection__case=C__null=block,intersection,C,artefact,effective/spearman/mean/min_rows=37,5,2,294 473,True,,702
-span=intersection__case=C__null=block,intersection,C,artefact,effective/spearman/mean/exclude=fostair,10,3,294 473 702,False,,
 span=intersection__case=C__null=block,intersection,C,artefact,all/spearman/mean,12,3,294 473 702,False,,
-span=union__case=A__dup=anchor30__null=block,union,A,anchor30,effective/spearman/mean,15,2,190 702,False,,
-span=union__case=A__dup=anchor30__null=block,union,A,anchor30,effective_lookahead/spearman/mean,15,1,702,True,,190
-span=union__case=A__dup=anchor30__null=block,union,A,anchor30,effective/spearman/mean/min_rows=5,15,2,190 702,False,,
-span=union__case=A__dup=anchor30__null=block,union,A,anchor30,effective/spearman/mean/min_rows=20,12,2,190 702,False,,
-span=union__case=A__dup=anchor30__null=block,union,A,anchor30,effective/spearman/mean/min_rows=37,11,2,190 702,False,,
-span=union__case=A__dup=anchor30__null=block,union,A,anchor30,effective/spearman/mean/exclude=fostair,12,2,190 702,False,,
-span=union__case=A__dup=anchor30__null=block,union,A,anchor30,all/spearman/mean,15,2,473 702,True,473,190
-span=union__case=A__dup=anchor60__null=block,union,A,anchor60,effective/spearman/mean,15,2,190 702,False,,
-span=union__case=A__dup=anchor60__null=block,union,A,anchor60,effective_lookahead/spearman/mean,15,1,702,True,,190
-span=union__case=A__dup=anchor60__null=block,union,A,anchor60,effective/spearman/mean/min_rows=5,15,2,190 702,False,,
-span=union__case=A__dup=anchor60__null=block,union,A,anchor60,effective/spearman/mean/min_rows=20,12,2,190 702,False,,
-span=union__case=A__dup=anchor60__null=block,union,A,anchor60,effective/spearman/mean/min_rows=37,11,2,190 702,False,,
-span=union__case=A__dup=anchor60__null=block,union,A,anchor60,effective/spearman/mean/exclude=fostair,12,2,190 702,False,,
-span=union__case=A__dup=anchor60__null=block,union,A,anchor60,all/spearman/mean,15,2,473 702,True,473,190
-span=union__case=A__dup=chain30__null=block,union,A,chain30,effective/spearman/mean,15,2,190 702,False,,
-span=union__case=A__dup=chain30__null=block,union,A,chain30,effective_lookahead/spearman/mean,15,1,702,True,,190
-span=union__case=A__dup=chain30__null=block,union,A,chain30,effective/spearman/mean/min_rows=5,15,2,190 702,False,,
-span=union__case=A__dup=chain30__null=block,union,A,chain30,effective/spearman/mean/min_rows=20,12,2,190 702,False,,
-span=union__case=A__dup=chain30__null=block,union,A,chain30,effective/spearman/mean/min_rows=37,11,2,190 702,False,,
-span=union__case=A__dup=chain30__null=block,union,A,chain30,effective/spearman/mean/exclude=fostair,12,2,190 702,False,,
-span=union__case=A__dup=chain30__null=block,union,A,chain30,all/spearman/mean,15,2,473 702,True,473,190
-span=union__case=A__dup=chain60__null=block,union,A,chain60,effective/spearman/mean,15,2,190 702,False,,
-span=union__case=A__dup=chain60__null=block,union,A,chain60,effective_lookahead/spearman/mean,15,1,702,True,,190
-span=union__case=A__dup=chain60__null=block,union,A,chain60,effective/spearman/mean/min_rows=5,15,2,190 702,False,,
-span=union__case=A__dup=chain60__null=block,union,A,chain60,effective/spearman/mean/min_rows=20,12,2,190 702,False,,
-span=union__case=A__dup=chain60__null=block,union,A,chain60,effective/spearman/mean/min_rows=37,11,2,190 702,False,,
-span=union__case=A__dup=chain60__null=block,union,A,chain60,effective/spearman/mean/exclude=fostair,12,2,190 702,False,,
-span=union__case=A__dup=chain60__null=block,union,A,chain60,all/spearman/mean,15,2,473 702,True,473,190
-span=union__case=A__dup=real__null=block,union,A,real,effective/spearman/mean,15,2,190 702,False,,
-span=union__case=A__dup=real__null=block,union,A,real,effective_lookahead/spearman/mean,15,2,473 702,True,473,190
-span=union__case=A__dup=real__null=block,union,A,real,effective/spearman/mean/min_rows=5,15,2,190 702,False,,
-span=union__case=A__dup=real__null=block,union,A,real,effective/spearman/mean/min_rows=20,12,2,190 702,False,,
-span=union__case=A__dup=real__null=block,union,A,real,effective/spearman/mean/min_rows=37,11,2,190 702,False,,
-span=union__case=A__dup=real__null=block,union,A,real,effective/spearman/mean/exclude=fostair,12,2,190 702,False,,
-span=union__case=A__dup=real__null=block,union,A,real,all/spearman/mean,15,3,294 473 702,True,294 473,190
-span=union__case=A__dup=resolution__null=block,union,A,resolution,effective/spearman/mean,15,2,190 702,False,,
-span=union__case=A__dup=resolution__null=block,union,A,resolution,effective_lookahead/spearman/mean,15,2,473 702,True,473,190
-span=union__case=A__dup=resolution__null=block,union,A,resolution,effective/spearman/mean/min_rows=5,15,2,190 702,False,,
-span=union__case=A__dup=resolution__null=block,union,A,resolution,effective/spearman/mean/min_rows=20,12,2,190 702,False,,
-span=union__case=A__dup=resolution__null=block,union,A,resolution,effective/spearman/mean/min_rows=37,11,2,190 702,False,,
-span=union__case=A__dup=resolution__null=block,union,A,resolution,effective/spearman/mean/exclude=fostair,12,2,190 702,False,,
-span=union__case=A__dup=resolution__null=block,union,A,resolution,all/spearman/mean,15,3,294 473 702,True,294 473,190
-span=union__case=A__null=block,union,A,artefact,effective/spearman/mean,15,2,190 702,False,,
-span=union__case=A__null=block,union,A,artefact,effective_lookahead/spearman/mean,15,1,702,True,,190
-span=union__case=A__null=block,union,A,artefact,effective/spearman/mean/min_rows=5,15,2,190 702,False,,
-span=union__case=A__null=block,union,A,artefact,effective/spearman/mean/min_rows=20,12,2,190 702,False,,
-span=union__case=A__null=block,union,A,artefact,effective/spearman/mean/min_rows=37,11,2,190 702,False,,
-span=union__case=A__null=block,union,A,artefact,effective/spearman/mean/exclude=fostair,12,2,190 702,False,,
-span=union__case=A__null=block,union,A,artefact,all/spearman/mean,15,3,294 473 702,True,294 473,190
-span=union__case=C__dup=anchor30__null=block,union,C,anchor30,effective/spearman/mean,12,2,473 702,False,,
-span=union__case=C__dup=anchor30__null=block,union,C,anchor30,effective_lookahead/spearman/mean,12,2,473 702,False,,
-span=union__case=C__dup=anchor30__null=block,union,C,anchor30,effective/spearman/mean/min_rows=5,11,2,473 702,False,,
-span=union__case=C__dup=anchor30__null=block,union,C,anchor30,effective/spearman/mean/min_rows=20,8,2,473 702,False,,
-span=union__case=C__dup=anchor30__null=block,union,C,anchor30,effective/spearman/mean/min_rows=37,5,0,,True,,473 702
-span=union__case=C__dup=anchor30__null=block,union,C,anchor30,effective/spearman/mean/exclude=fostair,10,2,473 702,False,,
-span=union__case=C__dup=anchor30__null=block,union,C,anchor30,all/spearman/mean,12,3,294 473 702,True,294,
-span=union__case=C__dup=anchor60__null=block,union,C,anchor60,effective/spearman/mean,12,2,473 702,False,,
-span=union__case=C__dup=anchor60__null=block,union,C,anchor60,effective_lookahead/spearman/mean,12,2,473 702,False,,
-span=union__case=C__dup=anchor60__null=block,union,C,anchor60,effective/spearman/mean/min_rows=5,11,2,473 702,False,,
-span=union__case=C__dup=anchor60__null=block,union,C,anchor60,effective/spearman/mean/min_rows=20,8,2,473 702,False,,
-span=union__case=C__dup=anchor60__null=block,union,C,anchor60,effective/spearman/mean/min_rows=37,5,1,473,True,,702
-span=union__case=C__dup=anchor60__null=block,union,C,anchor60,effective/spearman/mean/exclude=fostair,10,2,473 702,False,,
-span=union__case=C__dup=anchor60__null=block,union,C,anchor60,all/spearman/mean,12,3,294 473 702,True,294,
-span=union__case=C__dup=chain30__null=block,union,C,chain30,effective/spearman/mean,12,2,473 702,False,,
-span=union__case=C__dup=chain30__null=block,union,C,chain30,effective_lookahead/spearman/mean,12,2,473 702,False,,
-span=union__case=C__dup=chain30__null=block,union,C,chain30,effective/spearman/mean/min_rows=5,11,2,473 702,False,,
-span=union__case=C__dup=chain30__null=block,union,C,chain30,effective/spearman/mean/min_rows=20,8,2,473 702,False,,
-span=union__case=C__dup=chain30__null=block,union,C,chain30,effective/spearman/mean/min_rows=37,5,1,473,True,,702
-span=union__case=C__dup=chain30__null=block,union,C,chain30,effective/spearman/mean/exclude=fostair,10,2,473 702,False,,
-span=union__case=C__dup=chain30__null=block,union,C,chain30,all/spearman/mean,12,3,294 473 702,True,294,
-span=union__case=C__dup=chain60__null=block,union,C,chain60,effective/spearman/mean,12,2,473 702,False,,
-span=union__case=C__dup=chain60__null=block,union,C,chain60,effective_lookahead/spearman/mean,12,2,473 702,False,,
-span=union__case=C__dup=chain60__null=block,union,C,chain60,effective/spearman/mean/min_rows=5,11,2,473 702,False,,
-span=union__case=C__dup=chain60__null=block,union,C,chain60,effective/spearman/mean/min_rows=20,8,2,473 702,False,,
-span=union__case=C__dup=chain60__null=block,union,C,chain60,effective/spearman/mean/min_rows=37,5,1,473,True,,702
-span=union__case=C__dup=chain60__null=block,union,C,chain60,effective/spearman/mean/exclude=fostair,10,2,473 702,False,,
-span=union__case=C__dup=chain60__null=block,union,C,chain60,all/spearman/mean,12,2,473 702,False,,
-span=union__case=C__dup=real__null=block,union,C,real,effective/spearman/mean,13,3,294 473 702,False,,
-span=union__case=C__dup=real__null=block,union,C,real,effective_lookahead/spearman/mean,13,3,294 473 702,False,,
-span=union__case=C__dup=real__null=block,union,C,real,effective/spearman/mean/min_rows=5,12,3,294 473 702,False,,
-span=union__case=C__dup=real__null=block,union,C,real,effective/spearman/mean/min_rows=20,8,3,294 473 702,False,,
-span=union__case=C__dup=real__null=block,union,C,real,effective/spearman/mean/min_rows=37,5,2,294 473,True,,702
-span=union__case=C__dup=real__null=block,union,C,real,effective/spearman/mean/exclude=fostair,11,3,294 473 702,False,,
-span=union__case=C__dup=real__null=block,union,C,real,all/spearman/mean,13,3,294 473 702,False,,
-span=union__case=C__dup=resolution__null=block,union,C,resolution,effective/spearman/mean,13,3,294 473 702,False,,
-span=union__case=C__dup=resolution__null=block,union,C,resolution,effective_lookahead/spearman/mean,13,3,294 473 702,False,,
-span=union__case=C__dup=resolution__null=block,union,C,resolution,effective/spearman/mean/min_rows=5,12,3,294 473 702,False,,
-span=union__case=C__dup=resolution__null=block,union,C,resolution,effective/spearman/mean/min_rows=20,8,3,294 473 702,False,,
-span=union__case=C__dup=resolution__null=block,union,C,resolution,effective/spearman/mean/min_rows=37,5,2,294 473,True,,702
-span=union__case=C__dup=resolution__null=block,union,C,resolution,effective/spearman/mean/exclude=fostair,11,3,294 473 702,False,,
-span=union__case=C__dup=resolution__null=block,union,C,resolution,all/spearman/mean,13,3,294 473 702,False,,
+span=union__case=A__dup=anchor30__null=block,union,A,anchor30,plausible/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=anchor30__null=block,union,A,anchor30,plausible_wide/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=anchor30__null=block,union,A,anchor30,plausible/spearman/mean,15,3,190 473 702,True,,294
+span=union__case=A__dup=anchor30__null=block,union,A,anchor30,effective/spearman/median/perfect=keep,15,2,190 702,True,,294 473
+span=union__case=A__dup=anchor30__null=block,union,A,anchor30,plausible/pearson/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=anchor30__null=block,union,A,anchor30,plausible/spearman/median/min_rows=5/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=anchor30__null=block,union,A,anchor30,plausible/spearman/median/min_rows=20/perfect=keep,12,4,190 294 473 702,False,,
+span=union__case=A__dup=anchor30__null=block,union,A,anchor30,plausible/spearman/median/min_rows=37/perfect=keep,11,5,190 294 343 473 702,True,343,
+span=union__case=A__dup=anchor30__null=block,union,A,anchor30,plausible/spearman/median/exclude=fostair/perfect=keep,12,4,190 294 473 702,False,,
+span=union__case=A__dup=anchor30__null=block,union,A,anchor30,effective/spearman/mean,15,2,190 702,True,,294 473
+span=union__case=A__dup=anchor30__null=block,union,A,anchor30,all/spearman/mean,15,2,473 702,True,,190 294
+span=union__case=A__dup=anchor60__null=block,union,A,anchor60,plausible/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=anchor60__null=block,union,A,anchor60,plausible_wide/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=anchor60__null=block,union,A,anchor60,plausible/spearman/mean,15,3,190 473 702,True,,294
+span=union__case=A__dup=anchor60__null=block,union,A,anchor60,effective/spearman/median/perfect=keep,15,3,190 473 702,True,,294
+span=union__case=A__dup=anchor60__null=block,union,A,anchor60,plausible/pearson/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=anchor60__null=block,union,A,anchor60,plausible/spearman/median/min_rows=5/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=anchor60__null=block,union,A,anchor60,plausible/spearman/median/min_rows=20/perfect=keep,12,4,190 294 473 702,False,,
+span=union__case=A__dup=anchor60__null=block,union,A,anchor60,plausible/spearman/median/min_rows=37/perfect=keep,11,5,190 294 343 473 702,True,343,
+span=union__case=A__dup=anchor60__null=block,union,A,anchor60,plausible/spearman/median/exclude=fostair/perfect=keep,12,4,190 294 473 702,False,,
+span=union__case=A__dup=anchor60__null=block,union,A,anchor60,effective/spearman/mean,15,2,190 702,True,,294 473
+span=union__case=A__dup=anchor60__null=block,union,A,anchor60,all/spearman/mean,15,2,473 702,True,,190 294
+span=union__case=A__dup=chain30__null=block,union,A,chain30,plausible/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=chain30__null=block,union,A,chain30,plausible_wide/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=chain30__null=block,union,A,chain30,plausible/spearman/mean,15,3,190 473 702,True,,294
+span=union__case=A__dup=chain30__null=block,union,A,chain30,effective/spearman/median/perfect=keep,15,2,190 702,True,,294 473
+span=union__case=A__dup=chain30__null=block,union,A,chain30,plausible/pearson/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=chain30__null=block,union,A,chain30,plausible/spearman/median/min_rows=5/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=chain30__null=block,union,A,chain30,plausible/spearman/median/min_rows=20/perfect=keep,12,4,190 294 473 702,False,,
+span=union__case=A__dup=chain30__null=block,union,A,chain30,plausible/spearman/median/min_rows=37/perfect=keep,11,5,190 294 343 473 702,True,343,
+span=union__case=A__dup=chain30__null=block,union,A,chain30,plausible/spearman/median/exclude=fostair/perfect=keep,12,4,190 294 473 702,False,,
+span=union__case=A__dup=chain30__null=block,union,A,chain30,effective/spearman/mean,15,2,190 702,True,,294 473
+span=union__case=A__dup=chain30__null=block,union,A,chain30,all/spearman/mean,15,2,473 702,True,,190 294
+span=union__case=A__dup=chain60__null=block,union,A,chain60,plausible/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=chain60__null=block,union,A,chain60,plausible_wide/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=chain60__null=block,union,A,chain60,plausible/spearman/mean,15,3,190 473 702,True,,294
+span=union__case=A__dup=chain60__null=block,union,A,chain60,effective/spearman/median/perfect=keep,15,3,190 473 702,True,,294
+span=union__case=A__dup=chain60__null=block,union,A,chain60,plausible/pearson/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=chain60__null=block,union,A,chain60,plausible/spearman/median/min_rows=5/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=chain60__null=block,union,A,chain60,plausible/spearman/median/min_rows=20/perfect=keep,12,4,190 294 473 702,False,,
+span=union__case=A__dup=chain60__null=block,union,A,chain60,plausible/spearman/median/min_rows=37/perfect=keep,11,5,190 294 343 473 702,True,343,
+span=union__case=A__dup=chain60__null=block,union,A,chain60,plausible/spearman/median/exclude=fostair/perfect=keep,12,4,190 294 473 702,False,,
+span=union__case=A__dup=chain60__null=block,union,A,chain60,effective/spearman/mean,15,2,190 702,True,,294 473
+span=union__case=A__dup=chain60__null=block,union,A,chain60,all/spearman/mean,15,2,473 702,True,,190 294
+span=union__case=A__dup=real__null=block,union,A,real,plausible/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=real__null=block,union,A,real,plausible_wide/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=real__null=block,union,A,real,plausible/spearman/mean,15,3,190 473 702,True,,294
+span=union__case=A__dup=real__null=block,union,A,real,effective/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=real__null=block,union,A,real,plausible/pearson/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=real__null=block,union,A,real,plausible/spearman/median/min_rows=5/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=real__null=block,union,A,real,plausible/spearman/median/min_rows=20/perfect=keep,12,4,190 294 473 702,False,,
+span=union__case=A__dup=real__null=block,union,A,real,plausible/spearman/median/min_rows=37/perfect=keep,11,5,190 294 343 473 702,True,343,
+span=union__case=A__dup=real__null=block,union,A,real,plausible/spearman/median/exclude=fostair/perfect=keep,12,4,190 294 473 702,False,,
+span=union__case=A__dup=real__null=block,union,A,real,effective/spearman/mean,15,2,190 702,True,,294 473
+span=union__case=A__dup=real__null=block,union,A,real,all/spearman/mean,15,3,294 473 702,True,,190
+span=union__case=A__dup=resolution__null=block,union,A,resolution,plausible/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=resolution__null=block,union,A,resolution,plausible_wide/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=resolution__null=block,union,A,resolution,plausible/spearman/mean,15,3,190 473 702,True,,294
+span=union__case=A__dup=resolution__null=block,union,A,resolution,effective/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=resolution__null=block,union,A,resolution,plausible/pearson/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=resolution__null=block,union,A,resolution,plausible/spearman/median/min_rows=5/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__dup=resolution__null=block,union,A,resolution,plausible/spearman/median/min_rows=20/perfect=keep,12,4,190 294 473 702,False,,
+span=union__case=A__dup=resolution__null=block,union,A,resolution,plausible/spearman/median/min_rows=37/perfect=keep,11,5,190 294 343 473 702,True,343,
+span=union__case=A__dup=resolution__null=block,union,A,resolution,plausible/spearman/median/exclude=fostair/perfect=keep,12,4,190 294 473 702,False,,
+span=union__case=A__dup=resolution__null=block,union,A,resolution,effective/spearman/mean,15,2,190 702,True,,294 473
+span=union__case=A__dup=resolution__null=block,union,A,resolution,all/spearman/mean,15,3,294 473 702,True,,190
+span=union__case=A__null=block,union,A,artefact,plausible/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__null=block,union,A,artefact,plausible_wide/spearman/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__null=block,union,A,artefact,plausible/spearman/mean,15,3,190 473 702,True,,294
+span=union__case=A__null=block,union,A,artefact,effective/spearman/median/perfect=keep,15,3,190 294 702,True,,473
+span=union__case=A__null=block,union,A,artefact,plausible/pearson/median/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__null=block,union,A,artefact,plausible/spearman/median/min_rows=5/perfect=keep,15,4,190 294 473 702,False,,
+span=union__case=A__null=block,union,A,artefact,plausible/spearman/median/min_rows=20/perfect=keep,12,4,190 294 473 702,False,,
+span=union__case=A__null=block,union,A,artefact,plausible/spearman/median/min_rows=37/perfect=keep,11,5,190 294 343 473 702,True,343,
+span=union__case=A__null=block,union,A,artefact,plausible/spearman/median/exclude=fostair/perfect=keep,12,4,190 294 473 702,False,,
+span=union__case=A__null=block,union,A,artefact,effective/spearman/mean,15,2,190 702,True,,294 473
+span=union__case=A__null=block,union,A,artefact,all/spearman/mean,15,3,294 473 702,True,,190
+span=union__case=C__dup=anchor30__null=block,union,C,anchor30,plausible/spearman/median/perfect=keep,12,3,294 473 702,False,,
+span=union__case=C__dup=anchor30__null=block,union,C,anchor30,plausible_wide/spearman/median/perfect=keep,12,3,294 473 702,False,,
+span=union__case=C__dup=anchor30__null=block,union,C,anchor30,plausible/spearman/mean,12,2,473 702,True,,294
+span=union__case=C__dup=anchor30__null=block,union,C,anchor30,effective/spearman/median/perfect=keep,12,2,473 702,True,,294
+span=union__case=C__dup=anchor30__null=block,union,C,anchor30,plausible/pearson/median/perfect=keep,12,3,294 473 702,False,,
+span=union__case=C__dup=anchor30__null=block,union,C,anchor30,plausible/spearman/median/min_rows=5/perfect=keep,11,3,294 473 702,False,,
+span=union__case=C__dup=anchor30__null=block,union,C,anchor30,plausible/spearman/median/min_rows=20/perfect=keep,7,2,294 473,True,,702
+span=union__case=C__dup=anchor30__null=block,union,C,anchor30,plausible/spearman/median/min_rows=37/perfect=keep,5,2,294 473,True,,702
+span=union__case=C__dup=anchor30__null=block,union,C,anchor30,plausible/spearman/median/exclude=fostair/perfect=keep,10,3,294 473 702,False,,
+span=union__case=C__dup=anchor30__null=block,union,C,anchor30,effective/spearman/mean,12,2,473 702,True,,294
+span=union__case=C__dup=anchor30__null=block,union,C,anchor30,all/spearman/mean,12,3,294 473 702,False,,
+span=union__case=C__dup=anchor60__null=block,union,C,anchor60,plausible/spearman/median/perfect=keep,12,1,473,False,,
+span=union__case=C__dup=anchor60__null=block,union,C,anchor60,plausible_wide/spearman/median/perfect=keep,12,1,473,False,,
+span=union__case=C__dup=anchor60__null=block,union,C,anchor60,plausible/spearman/mean,12,1,473,False,,
+span=union__case=C__dup=anchor60__null=block,union,C,anchor60,effective/spearman/median/perfect=keep,12,1,473,False,,
+span=union__case=C__dup=anchor60__null=block,union,C,anchor60,plausible/pearson/median/perfect=keep,12,2,294 473,True,294,
+span=union__case=C__dup=anchor60__null=block,union,C,anchor60,plausible/spearman/median/min_rows=5/perfect=keep,11,1,473,False,,
+span=union__case=C__dup=anchor60__null=block,union,C,anchor60,plausible/spearman/median/min_rows=20/perfect=keep,7,1,473,False,,
+span=union__case=C__dup=anchor60__null=block,union,C,anchor60,plausible/spearman/median/min_rows=37/perfect=keep,5,1,473,False,,
+span=union__case=C__dup=anchor60__null=block,union,C,anchor60,plausible/spearman/median/exclude=fostair/perfect=keep,10,1,473,False,,
+span=union__case=C__dup=anchor60__null=block,union,C,anchor60,effective/spearman/mean,12,2,473 702,True,702,
+span=union__case=C__dup=anchor60__null=block,union,C,anchor60,all/spearman/mean,12,3,294 473 702,True,294 702,
+span=union__case=C__dup=chain30__null=block,union,C,chain30,plausible/spearman/median/perfect=keep,12,3,294 473 702,False,,
+span=union__case=C__dup=chain30__null=block,union,C,chain30,plausible_wide/spearman/median/perfect=keep,12,3,294 473 702,False,,
+span=union__case=C__dup=chain30__null=block,union,C,chain30,plausible/spearman/mean,12,2,473 702,True,,294
+span=union__case=C__dup=chain30__null=block,union,C,chain30,effective/spearman/median/perfect=keep,12,2,473 702,True,,294
+span=union__case=C__dup=chain30__null=block,union,C,chain30,plausible/pearson/median/perfect=keep,12,3,294 473 702,False,,
+span=union__case=C__dup=chain30__null=block,union,C,chain30,plausible/spearman/median/min_rows=5/perfect=keep,11,3,294 473 702,False,,
+span=union__case=C__dup=chain30__null=block,union,C,chain30,plausible/spearman/median/min_rows=20/perfect=keep,7,2,294 473,True,,702
+span=union__case=C__dup=chain30__null=block,union,C,chain30,plausible/spearman/median/min_rows=37/perfect=keep,5,2,294 473,True,,702
+span=union__case=C__dup=chain30__null=block,union,C,chain30,plausible/spearman/median/exclude=fostair/perfect=keep,10,3,294 473 702,False,,
+span=union__case=C__dup=chain30__null=block,union,C,chain30,effective/spearman/mean,12,2,473 702,True,,294
+span=union__case=C__dup=chain30__null=block,union,C,chain30,all/spearman/mean,12,3,294 473 702,False,,
+span=union__case=C__dup=chain60__null=block,union,C,chain60,plausible/spearman/median/perfect=keep,12,1,473,False,,
+span=union__case=C__dup=chain60__null=block,union,C,chain60,plausible_wide/spearman/median/perfect=keep,12,1,473,False,,
+span=union__case=C__dup=chain60__null=block,union,C,chain60,plausible/spearman/mean,12,1,473,False,,
+span=union__case=C__dup=chain60__null=block,union,C,chain60,effective/spearman/median/perfect=keep,12,1,473,False,,
+span=union__case=C__dup=chain60__null=block,union,C,chain60,plausible/pearson/median/perfect=keep,12,2,294 473,True,294,
+span=union__case=C__dup=chain60__null=block,union,C,chain60,plausible/spearman/median/min_rows=5/perfect=keep,11,1,473,False,,
+span=union__case=C__dup=chain60__null=block,union,C,chain60,plausible/spearman/median/min_rows=20/perfect=keep,7,1,473,False,,
+span=union__case=C__dup=chain60__null=block,union,C,chain60,plausible/spearman/median/min_rows=37/perfect=keep,5,1,473,False,,
+span=union__case=C__dup=chain60__null=block,union,C,chain60,plausible/spearman/median/exclude=fostair/perfect=keep,10,1,473,False,,
+span=union__case=C__dup=chain60__null=block,union,C,chain60,effective/spearman/mean,12,2,473 702,True,702,
+span=union__case=C__dup=chain60__null=block,union,C,chain60,all/spearman/mean,12,2,473 702,True,702,
+span=union__case=C__dup=real__null=block,union,C,real,plausible/spearman/median/perfect=keep,12,4,294 447 473 702,False,,
+span=union__case=C__dup=real__null=block,union,C,real,plausible_wide/spearman/median/perfect=keep,13,3,294 473 702,True,,447
+span=union__case=C__dup=real__null=block,union,C,real,plausible/spearman/mean,12,4,294 447 473 702,False,,
+span=union__case=C__dup=real__null=block,union,C,real,effective/spearman/median/perfect=keep,13,2,473 702,True,,294 447
+span=union__case=C__dup=real__null=block,union,C,real,plausible/pearson/median/perfect=keep,12,4,294 447 473 702,False,,
+span=union__case=C__dup=real__null=block,union,C,real,plausible/spearman/median/min_rows=5/perfect=keep,11,4,294 447 473 702,False,,
+span=union__case=C__dup=real__null=block,union,C,real,plausible/spearman/median/min_rows=20/perfect=keep,7,3,294 447 473,True,,702
+span=union__case=C__dup=real__null=block,union,C,real,plausible/spearman/median/min_rows=37/perfect=keep,5,3,294 447 473,True,,702
+span=union__case=C__dup=real__null=block,union,C,real,plausible/spearman/median/exclude=fostair/perfect=keep,10,4,294 447 473 702,False,,
+span=union__case=C__dup=real__null=block,union,C,real,effective/spearman/mean,13,3,294 473 702,True,,447
+span=union__case=C__dup=real__null=block,union,C,real,all/spearman/mean,13,3,294 473 702,True,,447
+span=union__case=C__dup=resolution__null=block,union,C,resolution,plausible/spearman/median/perfect=keep,12,4,294 447 473 702,False,,
+span=union__case=C__dup=resolution__null=block,union,C,resolution,plausible_wide/spearman/median/perfect=keep,13,3,294 473 702,True,,447
+span=union__case=C__dup=resolution__null=block,union,C,resolution,plausible/spearman/mean,12,4,294 447 473 702,False,,
+span=union__case=C__dup=resolution__null=block,union,C,resolution,effective/spearman/median/perfect=keep,13,2,473 702,True,,294 447
+span=union__case=C__dup=resolution__null=block,union,C,resolution,plausible/pearson/median/perfect=keep,12,4,294 447 473 702,False,,
+span=union__case=C__dup=resolution__null=block,union,C,resolution,plausible/spearman/median/min_rows=5/perfect=keep,11,4,294 447 473 702,False,,
+span=union__case=C__dup=resolution__null=block,union,C,resolution,plausible/spearman/median/min_rows=20/perfect=keep,7,3,294 447 473,True,,702
+span=union__case=C__dup=resolution__null=block,union,C,resolution,plausible/spearman/median/min_rows=37/perfect=keep,5,3,294 447 473,True,,702
+span=union__case=C__dup=resolution__null=block,union,C,resolution,plausible/spearman/median/exclude=fostair/perfect=keep,10,4,294 447 473 702,False,,
+span=union__case=C__dup=resolution__null=block,union,C,resolution,effective/spearman/mean,13,3,294 473 702,True,,447
+span=union__case=C__dup=resolution__null=block,union,C,resolution,all/spearman/mean,13,3,294 473 702,True,,447
+span=union__case=C__null=block,union,C,artefact,plausible/spearman/median/perfect=keep,12,3,294 473 702,False,,
+span=union__case=C__null=block,union,C,artefact,plausible_wide/spearman/median/perfect=keep,13,3,294 473 702,False,,
+span=union__case=C__null=block,union,C,artefact,plausible/spearman/mean,12,3,294 473 702,False,,
+span=union__case=C__null=block,union,C,artefact,effective/spearman/median/perfect=keep,13,2,473 702,True,,294
+span=union__case=C__null=block,union,C,artefact,plausible/pearson/median/perfect=keep,12,3,294 473 702,False,,
+span=union__case=C__null=block,union,C,artefact,plausible/spearman/median/min_rows=5/perfect=keep,11,3,294 473 702,False,,
+span=union__case=C__null=block,union,C,artefact,plausible/spearman/median/min_rows=20/perfect=keep,7,2,294 473,True,,702
+span=union__case=C__null=block,union,C,artefact,plausible/spearman/median/min_rows=37/perfect=keep,5,2,294 473,True,,702
+span=union__case=C__null=block,union,C,artefact,plausible/spearman/median/exclude=fostair/perfect=keep,10,3,294 473 702,False,,
 span=union__case=C__null=block,union,C,artefact,effective/spearman/mean,13,3,294 473 702,False,,
-span=union__case=C__null=block,union,C,artefact,effective_lookahead/spearman/mean,13,3,294 473 702,False,,
-span=union__case=C__null=block,union,C,artefact,effective/spearman/mean/min_rows=5,12,3,294 473 702,False,,
-span=union__case=C__null=block,union,C,artefact,effective/spearman/mean/min_rows=20,8,3,294 473 702,False,,
-span=union__case=C__null=block,union,C,artefact,effective/spearman/mean/min_rows=37,5,2,294 473,True,,702
-span=union__case=C__null=block,union,C,artefact,effective/spearman/mean/exclude=fostair,11,3,294 473 702,False,,
 span=union__case=C__null=block,union,C,artefact,all/spearman/mean,13,3,294 473 702,False,,

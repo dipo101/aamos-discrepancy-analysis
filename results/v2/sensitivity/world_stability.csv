@@ -1,85 +1,85 @@
 world_id,span,absence_case,duplicates,n_concordant,concordant,n_assessed,changed,joiners,leavers,imputations
-span=union__case=A__null=block,union,A,artefact,2,190 702,15,False,,,
-span=union__case=B__null=block,union,B,artefact,0,,15,True,,190 702,702:5/10
-span=union__case=C__null=block,union,C,artefact,3,294 473 702,13,True,294 473,190,
-span=Q__case=A__null=block,Q,A,artefact,2,190 702,15,False,,,
-span=Q__case=B__null=block,Q,B,artefact,0,,15,True,,190 702,702:1/10
-span=Q__case=C__null=block,Q,C,artefact,3,294 473 702,13,True,294 473,190,
-span=D__case=A__null=block,D,A,artefact,1,702,14,True,,190,
-span=D__case=B__null=block,D,B,artefact,0,,14,True,,190 702,702:6/10
-span=D__case=C__null=block,D,C,artefact,3,294 473 702,12,True,294 473,190,
-span=intersection__case=A__null=block,intersection,A,artefact,1,702,14,True,,190,
-span=intersection__case=B__null=block,intersection,B,artefact,0,,14,True,,190 702,702:2/10
-span=intersection__case=C__null=block,intersection,C,artefact,3,294 473 702,12,True,294 473,190,
-span=union__case=A__dup=real__null=block,union,A,real,2,190 702,15,False,,,
-span=union__case=B__dup=real__null=block,union,B,real,0,,15,True,,190 702,473:1/10
-span=union__case=C__dup=real__null=block,union,C,real,3,294 473 702,13,True,294 473,190,
-span=Q__case=A__dup=real__null=block,Q,A,real,2,190 702,15,False,,,
-span=Q__case=B__dup=real__null=block,Q,B,real,0,,15,True,,190 702,473:1/10
-span=Q__case=C__dup=real__null=block,Q,C,real,3,294 473 702,13,True,294 473,190,
-span=D__case=A__dup=real__null=block,D,A,real,1,702,14,True,,190,
-span=D__case=B__dup=real__null=block,D,B,real,0,,14,True,,190 702,702:3/10; 473:1/10
-span=D__case=C__dup=real__null=block,D,C,real,3,294 473 702,12,True,294 473,190,
-span=intersection__case=A__dup=real__null=block,intersection,A,real,1,702,14,True,,190,
-span=intersection__case=B__dup=real__null=block,intersection,B,real,0,,14,True,,190 702,473:1/10
-span=intersection__case=C__dup=real__null=block,intersection,C,real,3,294 473 702,12,True,294 473,190,
-span=union__case=A__dup=resolution__null=block,union,A,resolution,2,190 702,15,False,,,
-span=union__case=B__dup=resolution__null=block,union,B,resolution,0,,15,True,,190 702,473:1/10
-span=union__case=C__dup=resolution__null=block,union,C,resolution,3,294 473 702,13,True,294 473,190,
-span=Q__case=A__dup=resolution__null=block,Q,A,resolution,2,190 702,15,False,,,
-span=Q__case=B__dup=resolution__null=block,Q,B,resolution,0,,15,True,,190 702,473:1/10
-span=Q__case=C__dup=resolution__null=block,Q,C,resolution,3,294 473 702,13,True,294 473,190,
-span=D__case=A__dup=resolution__null=block,D,A,resolution,1,702,14,True,,190,
-span=D__case=B__dup=resolution__null=block,D,B,resolution,0,,14,True,,190 702,702:3/10; 473:1/10
-span=D__case=C__dup=resolution__null=block,D,C,resolution,3,294 473 702,12,True,294 473,190,
-span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,1,702,14,True,,190,
-span=intersection__case=B__dup=resolution__null=block,intersection,B,resolution,0,,14,True,,190 702,473:1/10
-span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,3,294 473 702,12,True,294 473,190,
-span=union__case=A__dup=anchor30__null=block,union,A,anchor30,2,190 702,15,False,,,
-span=union__case=B__dup=anchor30__null=block,union,B,anchor30,0,,15,True,,190 702,702:9/10
-span=union__case=C__dup=anchor30__null=block,union,C,anchor30,2,473 702,12,True,473,190,
-span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,2,190 702,15,False,,,
-span=Q__case=B__dup=anchor30__null=block,Q,B,anchor30,0,,15,True,,190 702,702:4/10
-span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,2,473 702,12,True,473,190,
-span=D__case=A__dup=anchor30__null=block,D,A,anchor30,1,702,14,True,,190,
-span=D__case=B__dup=anchor30__null=block,D,B,anchor30,0,,14,True,,190 702,702:8/10
-span=D__case=C__dup=anchor30__null=block,D,C,anchor30,2,473 702,11,True,473,190,
-span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,1,702,14,True,,190,
-span=intersection__case=B__dup=anchor30__null=block,intersection,B,anchor30,0,,14,True,,190 702,702:6/10
-span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,2,473 702,11,True,473,190,
-span=union__case=A__dup=chain30__null=block,union,A,chain30,2,190 702,15,False,,,
-span=union__case=B__dup=chain30__null=block,union,B,chain30,0,,15,True,,190 702,702:9/10
-span=union__case=C__dup=chain30__null=block,union,C,chain30,2,473 702,12,True,473,190,
-span=Q__case=A__dup=chain30__null=block,Q,A,chain30,2,190 702,15,False,,,
-span=Q__case=B__dup=chain30__null=block,Q,B,chain30,0,,15,True,,190 702,702:5/10
-span=Q__case=C__dup=chain30__null=block,Q,C,chain30,2,473 702,12,True,473,190,
-span=D__case=A__dup=chain30__null=block,D,A,chain30,1,702,14,True,,190,
-span=D__case=B__dup=chain30__null=block,D,B,chain30,0,,14,True,,190 702,702:7/10
-span=D__case=C__dup=chain30__null=block,D,C,chain30,2,473 702,11,True,473,190,
-span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,1,702,14,True,,190,
-span=intersection__case=B__dup=chain30__null=block,intersection,B,chain30,0,,14,True,,190 702,702:6/10
-span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,2,473 702,11,True,473,190,
-span=union__case=A__dup=anchor60__null=block,union,A,anchor60,2,190 702,15,False,,,
-span=union__case=B__dup=anchor60__null=block,union,B,anchor60,1,702,15,True,,190,702:10/10; 473:1/10
-span=union__case=C__dup=anchor60__null=block,union,C,anchor60,2,473 702,12,True,473,190,
-span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,2,190 702,15,False,,,
-span=Q__case=B__dup=anchor60__null=block,Q,B,anchor60,0,,15,True,,190 702,702:9/10; 473:1/10
-span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,2,473 702,12,True,473,190,
-span=D__case=A__dup=anchor60__null=block,D,A,anchor60,1,702,14,True,,190,
-span=D__case=B__dup=anchor60__null=block,D,B,anchor60,1,702,14,True,,190,702:10/10; 473:1/10
-span=D__case=C__dup=anchor60__null=block,D,C,anchor60,2,473 702,11,True,473,190,
-span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,1,702,14,True,,190,
-span=intersection__case=B__dup=anchor60__null=block,intersection,B,anchor60,1,702,14,True,,190,702:10/10; 473:1/10
-span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,2,473 702,11,True,473,190,
-span=union__case=A__dup=chain60__null=block,union,A,chain60,2,190 702,15,False,,,
-span=union__case=B__dup=chain60__null=block,union,B,chain60,1,702,15,True,,190,702:10/10
-span=union__case=C__dup=chain60__null=block,union,C,chain60,2,473 702,12,True,473,190,
-span=Q__case=A__dup=chain60__null=block,Q,A,chain60,2,190 702,15,False,,,
-span=Q__case=B__dup=chain60__null=block,Q,B,chain60,0,,15,True,,190 702,702:9/10; 473:1/10
-span=Q__case=C__dup=chain60__null=block,Q,C,chain60,2,473 702,11,True,473,190,
-span=D__case=A__dup=chain60__null=block,D,A,chain60,1,702,14,True,,190,
-span=D__case=B__dup=chain60__null=block,D,B,chain60,1,702,14,True,,190,702:10/10
-span=D__case=C__dup=chain60__null=block,D,C,chain60,2,473 702,11,True,473,190,
-span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,1,702,14,True,,190,
-span=intersection__case=B__dup=chain60__null=block,intersection,B,chain60,1,702,14,True,,190,702:10/10; 473:1/10
-span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,2,473 702,10,True,473,190,
+span=union__case=A__null=block,union,A,artefact,4,190 294 473 702,15,False,,,
+span=union__case=B__null=block,union,B,artefact,1,702,15,True,,190 294 473,702:10/10; 294:3/10; 473:2/10
+span=union__case=C__null=block,union,C,artefact,3,294 473 702,12,True,,190,
+span=Q__case=A__null=block,Q,A,artefact,4,190 294 473 702,15,False,,,
+span=Q__case=B__null=block,Q,B,artefact,1,702,15,True,,190 294 473,702:10/10; 473:3/10; 294:2/10
+span=Q__case=C__null=block,Q,C,artefact,3,294 473 702,12,True,,190,
+span=D__case=A__null=block,D,A,artefact,3,294 473 702,14,True,,190,
+span=D__case=B__null=block,D,B,artefact,1,702,14,True,,190 294 473,702:10/10; 294:3/10; 473:2/10; 190:1/10
+span=D__case=C__null=block,D,C,artefact,3,294 473 702,11,True,,190,
+span=intersection__case=A__null=block,intersection,A,artefact,3,294 473 702,14,True,,190,
+span=intersection__case=B__null=block,intersection,B,artefact,0,,14,True,,190 294 473 702,702:9/10; 473:3/10; 294:2/10; 190:1/10
+span=intersection__case=C__null=block,intersection,C,artefact,3,294 473 702,11,True,,190,
+span=union__case=A__dup=real__null=block,union,A,real,4,190 294 473 702,15,False,,,
+span=union__case=B__dup=real__null=block,union,B,real,0,,15,True,,190 294 473 702,702:8/10; 473:7/10; 294:3/10
+span=union__case=C__dup=real__null=block,union,C,real,4,294 447 473 702,12,True,447,190,
+span=Q__case=A__dup=real__null=block,Q,A,real,4,190 294 473 702,15,False,,,
+span=Q__case=B__dup=real__null=block,Q,B,real,0,,15,True,,190 294 473 702,473:7/10; 702:5/10; 294:2/10
+span=Q__case=C__dup=real__null=block,Q,C,real,4,294 447 473 702,12,True,447,190,
+span=D__case=A__dup=real__null=block,D,A,real,3,294 473 702,14,True,,190,
+span=D__case=B__dup=real__null=block,D,B,real,0,,14,True,,190 294 473 702,473:7/10; 702:7/10; 294:3/10; 190:1/10
+span=D__case=C__dup=real__null=block,D,C,real,4,294 447 473 702,11,True,447,190,
+span=intersection__case=A__dup=real__null=block,intersection,A,real,3,294 473 702,14,True,,190,
+span=intersection__case=B__dup=real__null=block,intersection,B,real,0,,14,True,,190 294 473 702,473:7/10; 702:6/10; 294:2/10; 190:1/10
+span=intersection__case=C__dup=real__null=block,intersection,C,real,4,294 447 473 702,11,True,447,190,
+span=union__case=A__dup=resolution__null=block,union,A,resolution,4,190 294 473 702,15,False,,,
+span=union__case=B__dup=resolution__null=block,union,B,resolution,0,,15,True,,190 294 473 702,473:8/10; 702:8/10; 294:3/10
+span=union__case=C__dup=resolution__null=block,union,C,resolution,4,294 447 473 702,12,True,447,190,
+span=Q__case=A__dup=resolution__null=block,Q,A,resolution,4,190 294 473 702,15,False,,,
+span=Q__case=B__dup=resolution__null=block,Q,B,resolution,0,,15,True,,190 294 473 702,473:7/10; 702:5/10; 294:2/10
+span=Q__case=C__dup=resolution__null=block,Q,C,resolution,4,294 447 473 702,12,True,447,190,
+span=D__case=A__dup=resolution__null=block,D,A,resolution,3,294 473 702,14,True,,190,
+span=D__case=B__dup=resolution__null=block,D,B,resolution,0,,14,True,,190 294 473 702,473:8/10; 702:7/10; 294:3/10; 190:1/10
+span=D__case=C__dup=resolution__null=block,D,C,resolution,4,294 447 473 702,11,True,447,190,
+span=intersection__case=A__dup=resolution__null=block,intersection,A,resolution,3,294 473 702,14,True,,190,
+span=intersection__case=B__dup=resolution__null=block,intersection,B,resolution,0,,14,True,,190 294 473 702,473:7/10; 702:6/10; 294:2/10; 190:1/10
+span=intersection__case=C__dup=resolution__null=block,intersection,C,resolution,4,294 447 473 702,11,True,447,190,
+span=union__case=A__dup=anchor30__null=block,union,A,anchor30,4,190 294 473 702,15,False,,,
+span=union__case=B__dup=anchor30__null=block,union,B,anchor30,1,702,15,True,,190 294 473,702:10/10; 473:3/10
+span=union__case=C__dup=anchor30__null=block,union,C,anchor30,3,294 473 702,12,True,,190,
+span=Q__case=A__dup=anchor30__null=block,Q,A,anchor30,4,190 294 473 702,15,False,,,
+span=Q__case=B__dup=anchor30__null=block,Q,B,anchor30,1,702,15,True,,190 294 473,702:10/10; 473:3/10
+span=Q__case=C__dup=anchor30__null=block,Q,C,anchor30,3,294 473 702,12,True,,190,
+span=D__case=A__dup=anchor30__null=block,D,A,anchor30,3,294 473 702,14,True,,190,
+span=D__case=B__dup=anchor30__null=block,D,B,anchor30,1,702,14,True,,190 294 473,702:10/10; 473:3/10; 190:1/10
+span=D__case=C__dup=anchor30__null=block,D,C,anchor30,3,294 473 702,11,True,,190,
+span=intersection__case=A__dup=anchor30__null=block,intersection,A,anchor30,3,294 473 702,14,True,,190,
+span=intersection__case=B__dup=anchor30__null=block,intersection,B,anchor30,1,702,14,True,,190 294 473,702:10/10; 473:3/10; 190:1/10
+span=intersection__case=C__dup=anchor30__null=block,intersection,C,anchor30,3,294 473 702,11,True,,190,
+span=union__case=A__dup=chain30__null=block,union,A,chain30,4,190 294 473 702,15,False,,,
+span=union__case=B__dup=chain30__null=block,union,B,chain30,1,702,15,True,,190 294 473,702:10/10; 473:3/10
+span=union__case=C__dup=chain30__null=block,union,C,chain30,3,294 473 702,12,True,,190,
+span=Q__case=A__dup=chain30__null=block,Q,A,chain30,4,190 294 473 702,15,False,,,
+span=Q__case=B__dup=chain30__null=block,Q,B,chain30,1,702,15,True,,190 294 473,702:10/10; 473:3/10
+span=Q__case=C__dup=chain30__null=block,Q,C,chain30,3,294 473 702,12,True,,190,
+span=D__case=A__dup=chain30__null=block,D,A,chain30,3,294 473 702,14,True,,190,
+span=D__case=B__dup=chain30__null=block,D,B,chain30,1,702,14,True,,190 294 473,702:10/10; 473:3/10; 190:1/10
+span=D__case=C__dup=chain30__null=block,D,C,chain30,3,294 473 702,11,True,,190,
+span=intersection__case=A__dup=chain30__null=block,intersection,A,chain30,3,294 473 702,14,True,,190,
+span=intersection__case=B__dup=chain30__null=block,intersection,B,chain30,1,702,14,True,,190 294 473,702:10/10; 473:3/10; 190:1/10
+span=intersection__case=C__dup=chain30__null=block,intersection,C,chain30,3,294 473 702,11,True,,190,
+span=union__case=A__dup=anchor60__null=block,union,A,anchor60,4,190 294 473 702,15,False,,,
+span=union__case=B__dup=anchor60__null=block,union,B,anchor60,1,702,15,True,,190 294 473,702:10/10; 473:2/10
+span=union__case=C__dup=anchor60__null=block,union,C,anchor60,1,473,12,True,,190 294 702,
+span=Q__case=A__dup=anchor60__null=block,Q,A,anchor60,4,190 294 473 702,15,False,,,
+span=Q__case=B__dup=anchor60__null=block,Q,B,anchor60,1,702,15,True,,190 294 473,702:10/10; 473:5/10
+span=Q__case=C__dup=anchor60__null=block,Q,C,anchor60,1,473,11,True,,190 294 702,
+span=D__case=A__dup=anchor60__null=block,D,A,anchor60,3,294 473 702,14,True,,190,
+span=D__case=B__dup=anchor60__null=block,D,B,anchor60,1,702,14,True,,190 294 473,702:10/10; 473:2/10; 190:1/10
+span=D__case=C__dup=anchor60__null=block,D,C,anchor60,1,473,11,True,,190 294 702,
+span=intersection__case=A__dup=anchor60__null=block,intersection,A,anchor60,3,294 473 702,14,True,,190,
+span=intersection__case=B__dup=anchor60__null=block,intersection,B,anchor60,1,702,14,True,,190 294 473,702:10/10; 473:5/10; 190:1/10
+span=intersection__case=C__dup=anchor60__null=block,intersection,C,anchor60,1,473,10,True,,190 294 702,
+span=union__case=A__dup=chain60__null=block,union,A,chain60,4,190 294 473 702,15,False,,,
+span=union__case=B__dup=chain60__null=block,union,B,chain60,1,702,15,True,,190 294 473,702:10/10; 473:3/10
+span=union__case=C__dup=chain60__null=block,union,C,chain60,1,473,12,True,,190 294 702,
+span=Q__case=A__dup=chain60__null=block,Q,A,chain60,4,190 294 473 702,15,False,,,
+span=Q__case=B__dup=chain60__null=block,Q,B,chain60,1,702,15,True,,190 294 473,702:10/10; 473:2/10
+span=Q__case=C__dup=chain60__null=block,Q,C,chain60,1,473,11,True,,190 294 702,
+span=D__case=A__dup=chain60__null=block,D,A,chain60,3,294 473 702,14,True,,190,
+span=D__case=B__dup=chain60__null=block,D,B,chain60,1,702,14,True,,190 294 473,702:10/10; 473:3/10; 190:1/10
+span=D__case=C__dup=chain60__null=block,D,C,chain60,1,473,11,True,,190 294 702,
+span=intersection__case=A__dup=chain60__null=block,intersection,A,chain60,3,294 473 702,14,True,,190,
+span=intersection__case=B__dup=chain60__null=block,intersection,B,chain60,1,702,14,True,,190 294 473,702:10/10; 473:2/10; 190:1/10
+span=intersection__case=C__dup=chain60__null=block,intersection,C,chain60,1,473,10,True,,190 294 702,

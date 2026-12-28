@@ -11,7 +11,7 @@ from aamos_concordance.engine import run_patient_blocks, run_patient_sampled, sa
 from aamos_concordance.null_schemes import BLOCK_LENGTHS, attainable_p, block_length_for, block_permutations
 from aamos_concordance.pipeline import generate_world_null, observed_per_config_table
 from aamos_concordance.sensitivity import load_world_summaries
-from aamos_concordance.summary import PRIMARY, concordant_set, select
+from aamos_concordance.summary import PREVIOUS_PRIMARY, PRIMARY, concordant_set, select
 from aamos_concordance.worlds import (
     BASELINE, PRIMARY_WORLD, V2_DIR, WorldSpec, all_world_specs, list_worlds, null_scheme_world_specs, read_world_config, world_dir,
 )
@@ -133,10 +133,11 @@ def test_main_world_uses_the_rule_and_marks_who_can_be_assessed():
     d = world_dir(PRIMARY_WORLD)
     modes = read_world_config(PRIMARY_WORLD)["null_modes"]
     assert all(m["block_length"] == block_length_for("block", m["n_rows"]) for m in modes.values())
-    s = select(pd.read_csv(d / "summary.csv"), PRIMARY).set_index("patient_id")
-    shuffled = select(pd.read_csv(world_dir(BASELINE) / "summary.csv"), PRIMARY).set_index("patient_id")
+    summary = pd.read_csv(d / "summary.csv")
+    s = select(summary, PREVIOUS_PRIMARY).set_index("patient_id")   # the spec both worlds were summarised with
+    shuffled = select(pd.read_csv(world_dir(BASELINE) / "summary.csv"), PREVIOUS_PRIMARY).set_index("patient_id")
     assert sorted(s.index[~s.assessable]) == [328, 398, 454, 917]
-    assert concordant_set(s.reset_index(), PRIMARY) == [190, 702]
+    assert concordant_set(summary, PREVIOUS_PRIMARY) == [190, 702] and concordant_set(summary, PRIMARY) == [190, 294, 473, 702]
     assert np.allclose(s["observed_z"], shuffled.loc[s.index, "observed_z"], atol=1e-12)  # only the test changed
 
 
@@ -202,19 +203,30 @@ def test_committed_main_grid_headline():
     assert len(ws) == 84
     a, b, c = (ws[ws.absence_case == k] for k in "ABC")
     # A: the duplicate reading never matters; 190 has only 19 answers left under D and intersection
-    assert set(a[a.span.isin(["union", "Q"])].concordant) == {"190 702"} and set(a[a.span.isin(["D", "intersection"])].concordant) == {"702"}
-    windows = c.duplicates.isin(["anchor30", "chain30", "anchor60", "chain60"])
-    assert set(c[~windows].concordant) == {"294 473 702"} and set(c[windows].concordant) == {"473 702"}
-    assert all("702" in s.split() for s in [*a.concordant, *c.concordant])   # 702 is concordant in every A and C world
+    assert set(a[a.span.isin(["union", "Q"])].concordant) == {"190 294 473 702"}
+    assert set(a[a.span.isin(["D", "intersection"])].concordant) == {"294 473 702"}
+    # C: the span never matters. Kept repeats bring in 447; merging puffs within 60 s loses 294 and 702
+    by_reading = {k: set(g.concordant) for k, g in c.groupby("duplicates")}
+    assert by_reading.pop("artefact") == by_reading.pop("anchor30") == by_reading.pop("chain30") == {"294 473 702"}
+    assert by_reading.pop("real") == by_reading.pop("resolution") == {"294 447 473 702"}
+    assert by_reading.pop("anchor60") == by_reading.pop("chain60") == {"473"} and not by_reading
+    assert all("473" in x.split() for x in [*a.concordant, *c.concordant])   # 473 is concordant in every A and C world
     assert set(b.concordant) == {"", "702"}
     ss = pd.read_csv(V2_DIR / "sensitivity" / "spec_stability.csv", keep_default_na=False)
     main = ss[ss.world_id == PRIMARY_WORLD.world_id].set_index("spec")["concordant"].to_dict()
-    assert main.pop("effective_lookahead/spearman/mean") == "702" and main.pop("all/spearman/mean") == "294 473 702"
-    assert len(main) == 5 and set(main.values()) == {"190 702"}
+    four = "190 294 473 702"
+    assert main == {
+        "plausible/spearman/median/perfect=keep": four, "plausible_wide/spearman/median/perfect=keep": four,
+        "plausible/spearman/mean": "190 473 702", "effective/spearman/median/perfect=keep": "190 294 702",
+        "plausible/pearson/median/perfect=keep": four, "plausible/spearman/median/min_rows=5/perfect=keep": four,
+        "plausible/spearman/median/min_rows=20/perfect=keep": four,
+        "plausible/spearman/median/min_rows=37/perfect=keep": "190 294 343 473 702",
+        "plausible/spearman/median/exclude=fostair/perfect=keep": four,
+        "effective/spearman/mean": "190 702", "all/spearman/mean": "294 473 702"}
 
 
 def test_main_grid_calls_do_not_rest_on_monte_carlo_error(main_grid):
-    """Known exceptions, pinned: 702 under C with a 60 s window reading, and 190 in one case B imputation."""
+    """Known exceptions, pinned: 190 in one case B imputation, and 447 under C on span Q with minute-level repeats kept."""
     unsettled = set()
     for wid, s in main_grid.items():
         stopped = s[s.sequential_stopped.astype(bool)]
@@ -222,4 +234,4 @@ def test_main_grid_calls_do_not_rest_on_monte_carlo_error(main_grid):
         p = select(s, PRIMARY)
         p = p[(p.observed_z >= 0.5) & p.assessable.astype(bool) & (p.resampling_risk > 1e-3)]
         unsettled |= {(WorldSpec.parse(wid).absence_case, WorldSpec.parse(wid).imputation, int(x)) for x in p.patient_id}
-    assert unsettled == {("C", None, 702), ("B", 6, 190)}
+    assert unsettled == {("B", 6, 190), ("C", None, 447)}
