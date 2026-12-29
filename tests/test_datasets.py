@@ -234,6 +234,6 @@ def test_templates_refuse_to_run_until_filled_in(tmp_path):
         with pytest.raises(DatasetError, match="need filling in"):
             load_dataset(s, tmp_path)
     assert read_settings("ipredict").kind == "events" and read_settings("insomnia").kind == "paired"
-    assert {p.stem for p in SETTINGS_DIR.glob("*.toml")} == {"aamos00", "ipredict", "insomnia"}
+    assert {p.stem for p in SETTINGS_DIR.glob("*.toml")} == {"aamos00", "ipredict", "insomnia", "pmdata"}
     with pytest.raises(DatasetError, match="available"):
         read_settings("nope")
