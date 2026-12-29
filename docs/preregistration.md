@@ -10,6 +10,11 @@
 | AAMOS-00 (asthma, 15 people with enough data) | Development. Every choice below was made with its results known. | Yes |
 | iPREDICT (asthma, 108 people started, 24 weeks) | Validation | No. Requested December 2026. We have read the publication, which reports that device and self-reported rescue use overlapped strongly. |
 | Insomnia wearable-feedback trial (ACTRN12619001636145, 113 randomised, about 29 diary nights each) | Validation | No. Requested 28 December 2026. We have read the publication. |
+| PMData (16 healthy adults, about 5 months, open: osf.io/vx4bk) | Worked example only. It counts towards no conclusion about a condition. | Yes, run 29 December 2026: 12 of the 15 people who could be assessed were concordant. |
+
+The PMData settings and night rules were committed before its two records were compared, and used the provisional sleep
+settings in section 4. Nothing in the method was changed afterwards. Any later change to those settings will be made with
+the PMData result known, and will be listed here.
 
 ## 2. Question and requirement
 
@@ -26,6 +31,7 @@ Otherwise a low score cannot be read: it could mean poor reporting, or that the 
 | AAMOS-00 | puffs, past 24 h | puffs | Yes |
 | iPREDICT | rescue inhaler use, past 24 h | puffs | Expected. To confirm from the question wording and answer options |
 | Insomnia | hours slept that night | hours slept that night | Yes, but the wearable estimates sleep from movement and heart rate, so part of a gap may be its error |
+| PMData | hours slept, answered daily | hours slept that night | Yes, with the same limit. People could also see their Fitbit before answering, which may raise agreement |
 | COPS (Parkinson's) | how bad tremor felt, each hour | wrist movement, turned into tremor by a formula | **No. Excluded** |
 
 We ran COPS (doi:10.17605/OSF.IO/5XVWN) before excluding it: 1 of the 40 people who could be assessed was concordant.
