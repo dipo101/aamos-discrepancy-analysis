@@ -38,11 +38,18 @@ It can still miss some: people who counted only the last 12 hours were found 42 
 
 **What we must say in the paper:** both changes were made after seeing the first AAMOS-00 results. That makes AAMOS-00 the development data, and the new studies the real test.
 
+## When the method applies
+
+**The person and the device must measure the same quantity, over the same period, in the same unit.** Asthma does: puffs
+against puffs. We also tried an open Parkinson's dataset (COPS), which sets how bad tremor felt against wrist movement.
+We left it out because a low score there could mean poor reporting, a poor tremor formula, or two different things.
+
+The conditions are therefore asthma and insomnia. The insomnia and iPREDICT data are requested, not yet received.
+
 ## What we need from you
 
 1. Are you happy with the new score, and with these four as the main result?
 2. For the sleep study: ignore nights over 16 hours, and compare the values as recorded, to the half hour and to the hour?
 3. Is it right to report the share of concordant people in each new study without setting a pass mark?
-4. Should we add Parkinson's (the COPS dataset) as a third condition? It can be downloaded now, but it compares the same symptom rather than the same unit.
 
 Once you agree, we freeze the method and register it on OSF before opening any new data.
