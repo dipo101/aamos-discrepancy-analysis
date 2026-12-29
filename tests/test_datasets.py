@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -64,8 +66,7 @@ def write_sleep_study(folder, n_people=12, nights=35, seed=0):
     pd.DataFrame(q, columns=["id", "night", "tst_diary", "arm"]).to_csv(folder / "diary.csv", index=False)
     pd.DataFrame(dev, columns=["id", "night", "tst_min"]).to_csv(folder / "fitbit.csv", index=False)
     return DatasetSettings(
-        name="made-up sleep", kind="paired", description="", unit="hours", primary_group="control", valid_range=(0, 16),
-        round_to=(0, 0.5, 1),
+        name="made-up sleep", kind="paired", description="", unit="hours", primary_group="control", round_to=(0.5, 1),
         report=Columns("diary.csv", "id", day="night", value="tst_diary", group="arm"),
         device=Columns("fitbit.csv", "id", day="night", value="tst_min", scale=1 / 60))
 
@@ -121,7 +122,7 @@ def test_sleep_study_in_mixed_units_with_two_arms(tmp_path):
     r = run_dataset(ds, n_perm=1000)
     accurate = r.person.astype(int) % 2 == 1
     assert (r.status[accurate] == CONCORDANT).all() and not (r.status[~accurate] == CONCORDANT).any()
-    assert (r.n_patients_bonferroni == 6).all() and (r.n_configs == 3).all()  # arms are corrected separately
+    assert (r.n_patients_bonferroni == 6).all() and (r.n_configs == 2).all()  # arms are corrected separately
     assert (r.n_used <= r.n_answers).all() and (r.block_length == 4).all()    # only nights with both records
     d = describe(r).set_index("group")
     assert d.loc["control", "concordant"] == 3 and d.loc["control", "share_low"] < 0.5 < d.loc["control", "share_high"]
@@ -140,7 +141,7 @@ def test_sensitivity_scores(tmp_path):
 
 
 def test_mean_score_for_a_paired_study(tmp_path):
-    s = write_sleep_study(tmp_path, n_people=4)
+    s = replace(write_sleep_study(tmp_path, n_people=4), round_to=(0, 0.5, 1))    # with two readings mean and median are equal
     q, f = pd.read_csv(tmp_path / "diary.csv"), pd.read_csv(tmp_path / "fitbit.csv")
     f["tst_min"] = np.where(f.id == 1, f.id * 300 + f.night, f.tst_min)           # person 1: diary = device, every night
     q = q.merge(f, on=["id", "night"], how="left")
@@ -221,9 +222,12 @@ def test_unknown_answer_labels_are_listed(tmp_path):
         load_dataset(s, tmp_path)
 
 
-def test_implausible_values_and_lost_people_are_noted(tmp_path):
+def test_long_nights_are_kept_unless_a_study_sets_a_range(tmp_path):
     s = _break(tmp_path, lambda q, f: (q.assign(tst_diary=q.tst_diary.where(q.index != 0, 40)), f[f.id != 4]))
-    notes = " | ".join(load_dataset(s, tmp_path).notes)
+    kept = load_dataset(s, tmp_path)
+    assert kept.report["daily_relief_inhaler"].max() == 40 and not any("outside" in n for n in kept.notes)
+    assert read_settings("pmdata").valid_range is None and read_settings("insomnia").valid_range is None
+    notes = " | ".join(load_dataset(replace(s, valid_range=(0, 16)), tmp_path).notes)
     assert "1 reported values outside 0-16 hours" in notes and "1 people have answers but no device record" in notes
 
 

@@ -1,27 +1,36 @@
 # Frozen method: draft registration
 
-> **Status: draft, not frozen.** It becomes frozen when both authors agree, the code is tagged and this text is
-> registered on OSF. The one-page background is in [one-pager.md](one-pager.md).
+> **Status: draft, not frozen.** It becomes frozen when the code is tagged and this text is registered on OSF. The one-page background is in [one-pager.md](one-pager.md).
 
 ## 1. What we already know
 
 | Data | Role | Seen? |
 |---|---|---|
 | AAMOS-00 (asthma, 15 people with enough data) | Development. Every choice below was made with its results known. | Yes |
-| iPREDICT (asthma, 108 people started, 24 weeks) | Validation | No. Requested December 2026. We have read the publication, which reports that device and self-reported rescue use overlapped strongly. |
-| Insomnia wearable-feedback trial (ACTRN12619001636145, 113 randomised, about 29 diary nights each) | Validation | No. Requested 28 December 2026. We have read the publication. |
+| iPREDICT (asthma, 108 people started, 24 weeks) | New data, method applied unchanged | No. Requested December 2026. We have read the publication, which reports that device and self-reported rescue use overlapped strongly. |
+| Insomnia wearable-feedback trial (ACTRN12619001636145, 113 randomised, about 29 diary nights each) | New data, method applied unchanged | No. Requested 28 December 2026. We have read the publication. |
 | PMData (16 healthy adults, about 5 months, open: osf.io/vx4bk) | Worked example only. It counts towards no conclusion about a condition. | Yes, run 29 December 2026: 12 of the 15 people who could be assessed were concordant. |
 
-The PMData settings and night rules were committed before its two records were compared, and used the provisional sleep
-settings in section 4. Nothing in the method was changed afterwards. Any later change to those settings will be made with
-the PMData result known, and will be listed here.
+The PMData settings and night rules were committed before its two records were compared. Two sleep settings were changed
+afterwards, on 29 December 2026, with that result known:
+
+- **No upper limit on hours slept.** The first run treated anything over 16 hours as missing. Asthma drops no extreme
+  values, and long nights can be real. PMData has no night over 16 hours, so nothing was affected.
+- **Sleep is compared in categories, as asthma is.** The first run also compared the values as recorded and to the half
+  hour, which is finer than PMData's whole-hour answers.
+
+The same 12 of 15 people are concordant either way.
 
 ## 2. Question and requirement
 
 For how many people does the self-report follow the device record, day by day, when both measure the same quantity?
 
-We make no prediction about the share. There is no pass mark: a low share is a finding about the study, not a failure of
-the method.
+We make no prediction about the share, and there is no pass mark.
+
+**What this cannot show.** Nobody knows which real people report accurately, so no dataset, however large, can prove that
+the people we call concordant truly are. Running the method on more data shows where it can be used and how common
+concordance is there. It does not validate the method. What can be checked is how often it is wrong when the answer is
+known: in made-up studies, and when one person's answers are set against another person's device.
 
 **Requirement: the person and the device must measure the same quantity, over the same period, in the same unit.**
 Otherwise a low score cannot be read: it could mean poor reporting, or that the two were never measuring the same thing.
@@ -50,7 +59,7 @@ the requirement.
 | Step | Rule |
 |---|---|
 | Inhaler data | Count device puffs in five windows: last 12, 24 and 36 h, the 24 h ending 12 h before the answer, and yesterday. Each is read with the published categorisation methods, with and without days where both records are zero: 40 distinct analyses. |
-| Sleep data | One device value and one diary value per night, read as recorded, to the half hour and to the hour: 3 analyses. Values outside 0–16 h count as missing *(provisional)*. |
+| Sleep data | One device value and one diary value per night. As for the inhaler, the device value is put into the same categories as the answer. If the diary offers fixed answers, those are the categories: 1 analysis. If hours are typed freely there are none, so we use half hours and whole hours: 2 analyses. No night is dropped for being long or short. |
 | No device record in a window | Zero puffs |
 | Repeated device rows | Exact repeats dropped |
 | Score | Spearman correlation per analysis, turned into Fisher Z. A person's score is the **median**. A perfect correlation counts as the highest value (Z of 0.999). At least 3 answers per analysis. |
@@ -75,7 +84,7 @@ These never replace the main result.
 | Repeated device rows all kept, or puffs within 60 s merged | Inhaler |
 | Cut-off at 0.1, 0.25, 0.75 and 0.9 (from the scores in `people.csv`) | All |
 | Wider windows (adds the last 48 h, and the 24 h ending 24 h before the answer) | Inhaler |
-| Mean instead of median. It leaves perfect correlations out, because their Fisher Z is infinite; someone with only perfect ones gets no score | All |
+| Mean instead of median. It leaves perfect correlations out, because their Fisher Z is infinite; someone with only perfect ones gets no score. With one or two analyses it equals the median, so it says nothing new for sleep | Inhaler |
 
 We do **not** plan to fill in missing device data with random draws. In a made-up study with complete device data it
 found only 24 of 50 accurate people, against 50 of 50 without it.
@@ -83,13 +92,13 @@ found only 24 of 50 accurate people, against 50 of 50 without it.
 ## 7. What may still change once data arrive
 
 Only what is needed to read the files: file and column names, units, which sensor is which, and how answer labels map
-to numbers. These go in the study's settings file, are filled in from the data dictionary, and are committed before the
+to numbers, including codes that stand for a missing answer. These go in the study's settings file, are filled in from the data dictionary, and are committed before the
 test is run. Anything else is reported as a deviation, with the registered result alongside.
 
 ## 8. To do before freezing
 
-- [ ] Both authors agree the main score and the four AAMOS-00 users
-- [ ] Agree the sleep range and rounding (section 4)
+- [x] Main score and the four AAMOS-00 users: decided 28 December 2026
+- [x] Sleep categories, and no limit on hours: decided 29 December 2026
 - [ ] Merge the open PRs, tag the commit and write the tag here: `__________`
 - [ ] Register on OSF and write the link here: `__________`
 

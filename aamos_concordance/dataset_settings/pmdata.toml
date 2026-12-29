@@ -6,8 +6,9 @@ name = "pmdata"
 kind = "paired"
 description = "PMData: hours slept per night, daily app answer against Fitbit"
 unit = "hours"
-valid_range = [0, 16]        # anything outside is treated as missing
-round_to = [0, 0.5, 1]       # as recorded, to the half hour, to the hour (answers are whole hours already)
+round_to = [1]               # every answer is a whole hour, so the Fitbit is put into the same whole hours
+# Changed on 2026-12-29 after the first run, which also read the values as recorded and to the half hour and dropped
+# anything over 16 hours (there was nothing over 16). Same 12 of 15 people either way.
 
 [report]
 file = "report.csv"
