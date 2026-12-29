@@ -40,10 +40,18 @@ their Fitbit before answering, so agreement may be flattered: this is a worked e
 - **190** drops out when we remove windows with no device record, and when we keep only the dates the device was active, which leaves 19 answers.
 - **294 is borderline**: 0.54 against a cut-off of 0.5. Using the mean instead of the median drops it.
 
-**Do they just share a slow trend?** We set each person's answers against someone else's inhaler. 1 of 140 pairs passed: both
-people used a lot in the first month and then little. So we removed slow trends from the real pairs. The four now score 0.58
-(190), 0.50 (294, just under the cut-off), 0.61 (473) and 1.24 (702), and the false match falls to 0.02. The day-by-day match
-is real for all four, but 190 leans on its trend the most.
+**Do they just share a slow trend?** Partly. We set each person's answers against someone else's inhaler, and 1 of 140 pairs
+passed: both people used a lot in the first month and then little. So we took slow change out of the real pairs:
+
+| | Main score | Slow change removed |
+|---|---|---|
+| 190 | 0.85 | 0.26 |
+| 294 | 0.54 | 0.46 |
+| 473 | 0.63 | 0.49 |
+| 702 | 0.98 | 0.88 |
+
+A day-to-day match is still there for all four (corrected p = 0.0015), and the false match falls from 0.78 to 0.01. But most of
+190's agreement is that its answers and its inhaler both fell over time, and only 702 stays above 0.5.
 
 **What we must say in the paper:** both changes were made after seeing the first AAMOS-00 results. That makes AAMOS-00 the development data. The new studies will be the first asthma and insomnia data the method was not shaped on.
 
