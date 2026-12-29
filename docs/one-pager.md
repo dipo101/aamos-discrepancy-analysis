@@ -29,8 +29,12 @@ Nobody knows which real people report accurately, so we made up studies of 100 p
 It can still miss some: people who counted only the last 12 hours were found 42 % of the time.
 
 **On real sleep data (PMData, open):** 12 of the 15 healthy adults we could assess were concordant between the hours they
-reported and their Fitbit. None of 225 mismatched pairs (one person's answers, another's Fitbit) passed. They could see
-their Fitbit before answering, so agreement may be flattered: this is a worked example, not one of the paper's conditions.
+reported and their Fitbit. None of 225 mismatched pairs (one person's answers, another's Fitbit) passed. It is a worked
+example, not one of the paper's conditions, because these are healthy adults.
+
+**They could see their Fitbit before answering. We don't leave a study out for that.** In the insomnia trial, people who saw
+their Fitbit sleep every day had no meaningfully smaller average gap than people who didn't. That is some evidence, not
+proof, so we report it for each study and will compare the trial's two groups day by day.
 
 ## How firm are the four?
 

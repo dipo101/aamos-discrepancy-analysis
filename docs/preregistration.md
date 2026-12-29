@@ -50,6 +50,11 @@ the requirement.
 ## 3. Who is included
 
 - Everyone with both records. Nobody is removed for their results.
+- **A study is not left out because people could see their device.** We report whether they could. In the insomnia trial
+  (PMC10485571), one arm saw its Fitbit sleep every day and the other did not, and the average gap between diary and Fitbit
+  did not differ meaningfully between them (p > 0.40). Seeing the device does not guarantee concordance either: 3 of the 15
+  PMData people were not concordant. This is some evidence, not proof: it is about sleep, and about the average gap rather
+  than day-by-day agreement. Section 5 tests the second point.
 - iPREDICT: reliever sensors only. The maintenance inhaler has its own sensor.
 - Insomnia: the **control arm** is the primary analysis, because its Fitbit sleep was hidden from participants. The
   other arm is analysed separately.
