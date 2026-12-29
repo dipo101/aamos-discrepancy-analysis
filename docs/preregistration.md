@@ -50,11 +50,14 @@ the requirement.
 ## 3. Who is included
 
 - Everyone with both records. Nobody is removed for their results.
-- **A study is not left out because people could see their device.** We report whether they could. In the insomnia trial
-  (PMC10485571), one arm saw its Fitbit sleep every day and the other did not, and the average gap between diary and Fitbit
-  did not differ meaningfully between them (p > 0.40). Seeing the device does not guarantee concordance either: 3 of the 15
-  PMData people were not concordant. This is some evidence, not proof: it is about sleep, and about the average gap rather
-  than day-by-day agreement. Section 5 tests the second point.
+- For every study we report whether people could see their own device readings, which might raise agreement:
+  - **AAMOS-00: yes, at least some.** The inhaler sent its data through the FindAir app on the participant's own phone, and
+    end-of-study comments mention using it to track inhaler use. We have no evidence of its effect in asthma, so it is a
+    limitation.
+  - **Insomnia: one arm could, the other could not. Both are kept**, because the trial itself (PMC10485571) found that the
+    average gap between diary and Fitbit sleep did not differ meaningfully between them (p > 0.40). This applies to
+    insomnia only, and to the average gap rather than day-by-day agreement, which section 5 compares.
+  - **PMData: yes.** iPREDICT: to be checked when the data arrive.
 - iPREDICT: reliever sensors only. The maintenance inhaler has its own sensor.
 - Insomnia: the **control arm** is the primary analysis, because its Fitbit sleep was hidden from participants. The
   other arm is analysed separately.

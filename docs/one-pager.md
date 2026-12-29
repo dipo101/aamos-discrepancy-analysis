@@ -32,9 +32,16 @@ It can still miss some: people who counted only the last 12 hours were found 42 
 reported and their Fitbit. None of 225 mismatched pairs (one person's answers, another's Fitbit) passed. It is a worked
 example, not one of the paper's conditions, because these are healthy adults.
 
-**They could see their Fitbit before answering. We don't leave a study out for that.** In the insomnia trial, people who saw
-their Fitbit sleep every day had no meaningfully smaller average gap than people who didn't. That is some evidence, not
-proof, so we report it for each study and will compare the trial's two groups day by day.
+## Could people see their own recordings?
+
+If they could, they might copy them, which would raise agreement.
+
+- **Asthma: yes, at least some.** The FindAir app was on their own phones, and end-of-study comments mention using it to
+  track inhaler use. We don't know what effect this had, so it is a limitation.
+- **Insomnia: one group could, the other could not. We keep both**, because the trial's authors found no meaningful difference
+  between them in the average gap between diary and Fitbit. That is evidence for insomnia only. We will also compare the two
+  groups day by day.
+- **PMData: yes**, which is a limit on that example.
 
 ## How firm are the four?
 
