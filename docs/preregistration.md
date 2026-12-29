@@ -51,9 +51,9 @@ the requirement.
 
 - Everyone with both records. Nobody is removed for their results.
 - For every study we report whether people could see their own device readings, which might raise agreement:
-  - **AAMOS-00: yes, at least some.** The inhaler sent its data through the FindAir app on the participant's own phone, and
-    end-of-study comments mention using it to track inhaler use. We have no evidence of its effect in asthma, so it is a
-    limitation.
+  - **AAMOS-00: not known.** The inhaler sent its data through the FindAir app on the participant's own phone, and some
+    end-of-study comments mention the app. We do not know what it showed, or whether anyone looked before answering that
+    day's questionnaire. Possible influence on the answers is therefore a limitation.
   - **Insomnia: one arm could, the other could not. Both are kept**, because the trial itself (PMC10485571) found that the
     average gap between diary and Fitbit sleep did not differ meaningfully between them (p > 0.40). This applies to
     insomnia only, and to the average gap rather than day-by-day agreement, which section 5 compares.
