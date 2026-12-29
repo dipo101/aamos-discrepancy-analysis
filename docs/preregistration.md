@@ -8,15 +8,29 @@
 | Data | Role | Seen? |
 |---|---|---|
 | AAMOS-00 (asthma, 15 people with enough data) | Development. Every choice below was made with its results known. | Yes |
-| iPREDICT (asthma, 108 people started, 24 weeks) | Validation | No. Enquiry sent 28 December 2026. We have read the publication, which reports that device and self-reported rescue use overlapped strongly. |
+| iPREDICT (asthma, 108 people started, 24 weeks) | Validation | No. Requested December 2026. We have read the publication, which reports that device and self-reported rescue use overlapped strongly. |
 | Insomnia wearable-feedback trial (ACTRN12619001636145, 113 randomised, about 29 diary nights each) | Validation | No. Requested 28 December 2026. We have read the publication. |
 
-## 2. Question
+## 2. Question and requirement
 
 For how many people does the self-report follow the device record, day by day, when both measure the same quantity?
 
 We make no prediction about the share. There is no pass mark: a low share is a finding about the study, not a failure of
 the method.
+
+**Requirement: the person and the device must measure the same quantity, over the same period, in the same unit.**
+Otherwise a low score cannot be read: it could mean poor reporting, or that the two were never measuring the same thing.
+
+| Study | Person | Device | Meets it? |
+|---|---|---|---|
+| AAMOS-00 | puffs, past 24 h | puffs | Yes |
+| iPREDICT | rescue inhaler use, past 24 h | puffs | Expected. To confirm from the question wording and answer options |
+| Insomnia | hours slept that night | hours slept that night | Yes, but the wearable estimates sleep from movement and heart rate, so part of a gap may be its error |
+| COPS (Parkinson's) | how bad tremor felt, each hour | wrist movement, turned into tremor by a formula | **No. Excluded** |
+
+We ran COPS (doi:10.17605/OSF.IO/5XVWN) before excluding it: 1 of the 40 people who could be assessed was concordant.
+The mismatch was noted in these documents before that run. It is the reason for the exclusion, and the example behind
+the requirement.
 
 ## 3. Who is included
 
@@ -70,7 +84,6 @@ test is run. Anything else is reported as a deviation, with the registered resul
 
 - [ ] Both authors agree the main score and the four AAMOS-00 users
 - [ ] Agree the sleep range and rounding (section 4)
-- [ ] Decide whether Parkinson's is added. It would need its own section
 - [ ] Merge the open PRs, tag the commit and write the tag here: `__________`
 - [ ] Register on OSF and write the link here: `__________`
 
