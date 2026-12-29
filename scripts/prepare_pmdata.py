@@ -4,6 +4,9 @@
     python scripts/prepare_pmdata.py             # about 8 MB from osf.io/vx4bk into data/pmdata/
     python scripts/run_dataset.py pmdata
 
+Licence: the OSF page says CC BY 4.0 but the licence file inside says CC BY-NC 4.0; follow the stricter one. The data stay
+out of git.
+
 Night rules, fixed on 2026-12-29 before any answer was compared with a Fitbit record:
 
 * A night is named by the day the person woke up, as Fitbit does.
