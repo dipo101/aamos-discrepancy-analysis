@@ -1,6 +1,6 @@
 # One page for Kevin: what changed since October, and what we need to agree
 
-*28 December 2026. Results are from PR #35. The method in full is in [preregistration.md](preregistration.md).*
+*29 December 2026. Results are from PR #35, and PMData from PR #38. The method in full is in [preregistration.md](preregistration.md).*
 
 **The concordant users are now 190, 294, 473 and 702.** You last saw 190, 702 and 917.
 
@@ -28,6 +28,10 @@ We made up studies of 100 people where we know who is accurate.
 
 It can still miss some: people who counted only the last 12 hours were found 42 % of the time.
 
+**On real sleep data (PMData, open):** 12 of the 15 healthy adults we could assess were concordant between the hours they
+reported and their Fitbit. None of 225 mismatched pairs (one person's answers, another's Fitbit) passed. They could see
+their Fitbit before answering, so agreement may be flattered: this is a worked example, not one of the paper's conditions.
+
 ## How firm are the four?
 
 - **The same four** come out with wider windows, with Pearson, with at least 5 or 20 answers per score, without the Fostair users, and under every reading of duplicate rows.
@@ -52,4 +56,4 @@ The conditions are therefore asthma and insomnia. The insomnia and iPREDICT data
 2. For the sleep study: ignore nights over 16 hours, and compare the values as recorded, to the half hour and to the hour?
 3. Is it right to report the share of concordant people in each new study without setting a pass mark?
 
-Once you agree, we freeze the method and register it on OSF before opening any new data.
+Once you agree, we freeze the method and register it on OSF before opening the insomnia or iPREDICT data.
