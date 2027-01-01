@@ -33,6 +33,23 @@ def test_effective_is_effective_lookahead_without_the_lookahead_windows():
 
 
 def test_primary_spec_uses_the_set_without_lookahead():
-    assert PRIMARY.config_set == "effective"
-    assert set(PRIMARY.config_indices) < set(SummarySpec("effective_lookahead").config_indices)
+    assert PRIMARY.config_set == "plausible"
+    assert set(PRIMARY.config_indices) < set(SummarySpec("plausible_wide").config_indices) < set(SummarySpec("effective").config_indices)
+    assert set(SummarySpec("effective").config_indices) < set(SummarySpec("effective_lookahead").config_indices)
     assert not any(is_lookahead(generate_param_combinations()[i]) for i in PRIMARY.config_indices)
+
+
+def test_plausible_windows_are_five_readings_of_the_past_24_hours():
+    combos = generate_param_combinations()
+
+    def label(c):
+        if c["use_calendar_days"]:
+            return "yesterday" if c["timestamp_window"] == 24 else "day before"
+        return ("chunk" if c["use_daily_max_windows"] else "last") + f" {c['timestamp_window']}"
+
+    windows = {s: {label(combos[i]) for i in config_indices_for(s, "spearman")} for s in ("plausible", "plausible_wide", "effective")}
+    assert windows["plausible"] == {"last 12", "last 24", "last 36", "chunk 36", "yesterday"}
+    assert windows["plausible_wide"] - windows["plausible"] == {"last 48", "chunk 48"}
+    assert windows["effective"] - windows["plausible_wide"] == {"day before"}
+    # the other choices are untouched: 4 rank classes x 2 filters per window under A, 4 under C
+    assert len(config_indices_for("plausible", "spearman")) == 40 and len(config_indices_for("plausible", "spearman", "C")) == 20

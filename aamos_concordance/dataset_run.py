@@ -1,7 +1,7 @@
 """Run the frozen method on any dataset described by :mod:`aamos_concordance.datasets`.
 
 Same steps for everyone, whatever is measured: the person's summary Z is the
-mean over the primary configurations; its p-value comes from the
+median over the primary configurations, perfect correlations included; its p-value comes from the
 block-permutation null (:mod:`aamos_concordance.null_schemes`); Bonferroni
 counts the people of the same group with a usable Z; concordant means Z at
 least 0.5 and corrected p below 0.05. People too short to reach significance
@@ -27,7 +27,7 @@ import pandas as pd
 from scipy.stats import beta
 
 from . import definitions, engine
-from .batch import null_from_per_config
+from .batch import keep_perfect, null_from_per_config
 from .configs import generate_param_combinations
 from .datasets import REPORT_VALUE, Dataset, DatasetSettings
 from .null_schemes import block_length_for
@@ -37,6 +37,7 @@ from .worlds import PRIMARY_WORLD, WorldSpec, as_world
 
 CONCORDANT, NOT_CONCORDANT, NOT_ASSESSABLE = "concordant", "not concordant", "not assessable"
 MIN_PERMUTATIONS = 10_000
+NULL_COLUMN = f"null_{PRIMARY.measure}_z"
 PERMUTATIONS_PER_PERSON = 100   # five times the 1 / (alpha / n) a Bonferroni decision needs at all
 
 
@@ -75,16 +76,16 @@ def _person(job: Tuple) -> Dict:
         tables, order, values, configs = built
         out["n_used"] = tables.n_rows
         z = engine.run_patient(tables, np.arange(tables.n_rows, dtype=np.intp)[None, :], [-1], configs)["spearman_z"]
-        z = z[np.isfinite(z)]
+        z = keep_perfect(z[z.notna()])
         out["n_configs"] = len(z)
         if len(z) == 0:
             return out
-        out["observed_z"] = float(z.mean())
+        out["observed_z"] = float(z.median())
         out["block_length"] = block_length_for(world.null_scheme, tables.n_rows)
         parts = []
         for part, out["attainable_p"] in engine.iter_block_null(tables, order, values, range(n_perm), seed, out["block_length"],
                                                                 config_indices=configs):
-            parts.append(null_from_per_config(part)[["patient_id", "permutation_idx", "n_valid_configs", "null_mean_z"]])
+            parts.append(null_from_per_config(part, perfect=PRIMARY.perfect)[["patient_id", "permutation_idx", "n_valid_configs", NULL_COLUMN]])
         out["null"] = pd.concat(parts, ignore_index=True)
     return out
 
@@ -123,7 +124,7 @@ def run_dataset(
         nulls = [r["null"] for r in done if r["null"] is not None]
         columns = ["p_value", "p_bonferroni", "null_mean", "null_std", "resampling_risk", "n_patients_bonferroni"]
         if nulls:
-            p = permutation_p_values(t["observed_z"], pd.concat(nulls, ignore_index=True), null_column="null_mean_z").set_index("patient_id")
+            p = permutation_p_values(t["observed_z"], pd.concat(nulls, ignore_index=True), null_column=NULL_COLUMN).set_index("patient_id")
             t = t.join(p[columns])
         else:
             t[columns] = np.nan

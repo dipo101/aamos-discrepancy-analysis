@@ -102,9 +102,9 @@ def test_build_world_end_to_end_on_synthetic_data(sandbox):
     # observed statistic for the primary spec derives from the per-config table written
     per_config = pd.read_csv(d / "per_config_z.csv")
     from aamos_concordance.summary import observed_statistics, select
-    obs = observed_statistics(per_config, "spearman_z", PRIMARY.config_indices).set_index("patient_id")
+    obs = observed_statistics(per_config, "spearman_z", PRIMARY.config_indices, perfect=PRIMARY.perfect).set_index("patient_id")
     prim = select(summary, PRIMARY).set_index("patient_id")
-    assert np.allclose(prim["observed_z"], obs.loc[prim.index, "mean"], equal_nan=True)
+    assert np.allclose(prim["observed_z"], obs.loc[prim.index, PRIMARY.measure], equal_nan=True)
 
 
 # --------------------------------------------------------------------------
@@ -123,7 +123,7 @@ def test_baseline_union_observed_table_equals_v1(v1_definitions, data_dir, froze
     for t in ("spearman_z", "pearson_z"):
         a, b = m[f"{t}_v1"].to_numpy(float), m[f"{t}_e"].to_numpy()
         inf = np.isinf(a)
-        assert np.isnan(b[inf]).all()
+        assert np.array_equal(b[inf], a[inf])
         fin = np.isfinite(a) & np.isfinite(b)
         assert np.abs(a[fin] - b[fin]).max() < 1e-9
         assert (np.isnan(a) == np.isnan(b))[~inf].all()

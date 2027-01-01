@@ -1,6 +1,6 @@
 {
   "baseline": "span=union__case=A__null=block",
-  "spec": "effective/spearman/mean",
+  "spec": "plausible/spearman/median/perfect=keep",
   "threshold": 0.5,
   "rerun": [
     "span=D__case=A__dup=anchor30__null=block",
@@ -48,11 +48,24 @@
   ],
   "empty": [],
   "case_b_flagged": [
+    "span=D__case=B__dup=anchor30__null=block",
     "span=D__case=B__dup=anchor60__null=block",
+    "span=D__case=B__dup=chain30__null=block",
     "span=D__case=B__dup=chain60__null=block",
+    "span=D__case=B__null=block",
+    "span=Q__case=B__dup=anchor30__null=block",
+    "span=Q__case=B__dup=anchor60__null=block",
+    "span=Q__case=B__dup=chain30__null=block",
+    "span=Q__case=B__dup=chain60__null=block",
+    "span=Q__case=B__null=block",
+    "span=intersection__case=B__dup=anchor30__null=block",
     "span=intersection__case=B__dup=anchor60__null=block",
+    "span=intersection__case=B__dup=chain30__null=block",
     "span=intersection__case=B__dup=chain60__null=block",
+    "span=union__case=B__dup=anchor30__null=block",
     "span=union__case=B__dup=anchor60__null=block",
-    "span=union__case=B__dup=chain60__null=block"
+    "span=union__case=B__dup=chain30__null=block",
+    "span=union__case=B__dup=chain60__null=block",
+    "span=union__case=B__null=block"
   ]
 }

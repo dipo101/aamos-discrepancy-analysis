@@ -79,5 +79,5 @@ def test_record_run_provenance_tolerates_missing_data(tmp_path, monkeypatch):
     monkeypatch.delenv("AAMOS_DATA_DIR", raising=False)
     monkeypatch.setattr(data_mod, "DEFAULT_DATA_DIR", tmp_path / "none")
     monkeypatch.setattr(data_mod, "REPO_ROOT", tmp_path / "none")
-    path = cfg_mod.record_run_provenance(tmp_path, group_name="median_concordant", script="t.py")
+    path = cfg_mod.record_run_provenance(tmp_path, group_name="mean_concordant", script="t.py")
     assert json.loads(path.read_text())["data"] is None

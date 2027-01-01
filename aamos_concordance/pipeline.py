@@ -69,7 +69,8 @@ from .worlds import (
 DEFAULT_PATIENTS = [113, 190, 294, 328, 343, 398, 447, 454, 473, 514, 625, 701, 702, 917, 939]
 # Bumped when a change to the definitions or the null layout invalidates built worlds.
 # 2: v2 definitions, n_rows in the per-config null, duplicate reading applied to observed and null alike.
-BUILD_VERSION = 2
+# 3: perfect correlations recorded as +-inf instead of NaN, so the median over the plausible windows can keep them.
+BUILD_VERSION = 3
 
 
 def world_frames(

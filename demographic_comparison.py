@@ -8,7 +8,7 @@ for any given set of patient IDs, allowing validation of old results and
 generation of new comparison tables.
 
 Usage:
-    python demographic_comparison.py [--group concordant|median_concordant]
+    python demographic_comparison.py [--group concordant|mean_concordant]
 
 Groups are defined in config.py and selected via the --group argument.
 """
@@ -21,7 +21,7 @@ from typing import List, Dict, Optional, Tuple
 from aamos_concordance import load_raw
 from config import (
     add_world_argument, set_active_world, record_run_provenance,
-    GROUPS, ALL_PATIENTS, ASSESSED_PATIENTS,
+    GROUP_NAMES, GROUPS, ALL_PATIENTS, ASSESSED_PATIENTS,
     get_group_config, get_remaining_patients, get_output_dir
 )
 
@@ -357,7 +357,7 @@ def print_comparison_table(df: pd.DataFrame, title: str = "Demographic Compariso
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Demographic comparison analysis.")
-    parser.add_argument("--group", choices=list(GROUPS.keys()), default="concordant",
+    parser.add_argument("--group", choices=GROUP_NAMES, default="concordant",
                         help="Patient group definition to use (default: concordant)")
     add_world_argument(parser)
     args = parser.parse_args()

@@ -344,9 +344,12 @@ PERFECT_CORRELATION_TOLERANCE = 1e-9
 
 
 def _fisher_z(r: np.ndarray) -> np.ndarray:
+    """Fisher Z; a perfect correlation is +-inf, so each summary can decide whether to drop or keep it."""
     out = np.full(r.shape, np.nan)
     ok = np.isfinite(r) & (np.abs(r) < 1 - PERFECT_CORRELATION_TOLERANCE)
     out[ok] = np.arctanh(r[ok])
+    perfect = np.isfinite(r) & ~ok
+    out[perfect] = np.sign(r[perfect]) * np.inf
     return out
 
 

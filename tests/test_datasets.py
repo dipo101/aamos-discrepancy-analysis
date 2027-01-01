@@ -87,7 +87,7 @@ def test_aamos_through_the_new_path_reproduces_the_committed_main_result(data_di
     r = r.loc[c.index]
     for col in ("observed_z", "p_value", "p_bonferroni", "null_mean", "null_std", "attainable_p", "resampling_risk"):
         assert np.allclose(r[col].astype(float), c[col], rtol=0, atol=1e-12), col
-    assert r.index[r.status == CONCORDANT].tolist() and sorted(r.index[r.status == CONCORDANT]) == [190, 702]
+    assert r.index[r.status == CONCORDANT].tolist() and sorted(r.index[r.status == CONCORDANT]) == [190, 294, 473, 702]
     assert sorted(r.index[r.status == NOT_ASSESSABLE]) == [328, 398, 454, 917]
 
 
@@ -106,11 +106,10 @@ def test_inhaler_study_with_dates_labels_and_two_sensors(tmp_path):
     assert r.person.tolist() == [f"P-{p:03d}" for p in range(8)]        # study ids come back
     exact, unrelated = r[::2], r[1::2]
     assert (exact.p_bonferroni < 0.05).all() and (unrelated.status == NOT_CONCORDANT).all()
-    # KNOWN LIMITATION: these people report exactly what the device logged, yet some miss Z >= 0.5. The primary mean
-    # includes windows that end one or two days before the answer, and the one window that matches the question
-    # ("past 24 hours") correlates perfectly and is dropped as invalid. Open question for the frozen method.
+    # everyone who reports exactly what the device logged is found. The previous primary missed some of them: it
+    # averaged in windows that skip the past 24 hours and threw away the window that matched perfectly.
+    assert (exact.status == CONCORDANT).all()
     assert exact.observed_z.min() > unrelated.observed_z.max() + 0.3
-    assert (exact.status == CONCORDANT).any() and not (exact.status == CONCORDANT).all()
     assert (r.n_configs > 0).all() and (r.block_length == 7).any()
 
 

@@ -8,7 +8,7 @@ C. Embedding-Based Sentiment Classifier
 D. Inter-Method Agreement (Cohen's Kappa between B & C)
 
 Usage:
-    python sentiment_analysis.py [--group concordant|median_concordant]
+    python sentiment_analysis.py [--group concordant|mean_concordant]
 
 Groups are defined in config.py and selected via the --group argument.
 """
@@ -31,7 +31,7 @@ from sklearn.metrics import cohen_kappa_score
 from scipy import stats
 import openai
 from aamos_concordance import find_raw_file
-from config import GROUPS, FEEDBACK_PATIENTS, get_group_config, get_output_dir, add_world_argument, set_active_world, record_run_provenance
+from config import GROUPS, GROUP_NAMES, FEEDBACK_PATIENTS, get_group_config, get_output_dir, add_world_argument, set_active_world, record_run_provenance
 
 # Download NLTK data
 nltk.download('vader_lexicon', quiet=True)
@@ -737,7 +737,7 @@ def compute_fisher_exact_tests(feedback_df: pd.DataFrame) -> pd.DataFrame:
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Sentiment analysis.")
-    parser.add_argument("--group", choices=list(GROUPS.keys()), default="concordant",
+    parser.add_argument("--group", choices=GROUP_NAMES, default="concordant",
                         help="Patient group definition to use (default: concordant)")
     add_world_argument(parser)
     args = parser.parse_args()

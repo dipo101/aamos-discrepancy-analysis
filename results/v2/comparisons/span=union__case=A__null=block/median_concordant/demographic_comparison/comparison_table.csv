@@ -1,5 +1,0 @@
-Group,n,sex,age,bmi,questionnaire_puffs,inhaler_puffs,rcp3_imputed,rcp3_dropna
-Overall (n=22),22,"Female: 17 (77%), Male: 5 (23%)","18-29yo: 3 (14%), 30-39yo: 9 (41%), 40-49yo: 6 (27%), 50+yo: 4 (18%)","Normal: 7 (32%), Pre-obesity: 6 (27%), Obesity: 9 (41%)",3.02 (2.14),4.18 (2.59),1.1 (0.8),1.1 (0.8)
-Analysed (n=15),15,"Female: 11 (73%), Male: 4 (27%)","18-29yo: 2 (13%), 30-39yo: 5 (33%), 40-49yo: 5 (33%), 50+yo: 3 (20%)","Normal: 5 (33%), Pre-obesity: 4 (27%), Obesity: 6 (40%)",3.02 (2.01),4.19 (2.60),1.2 (0.8),1.2 (0.8)
-Median-Concordant (n=3),3,"Female: 1 (33%), Male: 2 (67%)","30-39yo: 1 (33%), 50+yo: 2 (67%)","Normal: 1 (33%), Pre-obesity: 1 (33%), Obesity: 1 (33%)",3.41 (1.81),5.32 (2.55),1.6 (1.3),1.6 (1.3)
-Remaining (n=8),8,"Female: 6 (75%), Male: 2 (25%)","18-29yo: 1 (12%), 30-39yo: 2 (25%), 40-49yo: 4 (50%), 50+yo: 1 (12%)","Normal: 2 (25%), Pre-obesity: 3 (38%), Obesity: 3 (38%)",2.91 (2.06),3.70 (2.40),1.2 (0.5),1.2 (0.5)

@@ -18,7 +18,9 @@ import pytest
 
 from aamos_concordance import null_from_per_config
 from aamos_concordance.engine import run_patient_exact, run_patient_sampled
-from aamos_concordance.summary import ALL_SPECS, PRIMARY, V1_SPEC, SummarySpec, available_specs, derive_concordant_sets, select
+from aamos_concordance.summary import (  # this world was summarised with the previous primary
+    PREVIOUS_PRIMARY as PRIMARY, PREVIOUS_SPECS as ALL_SPECS, V1_SPEC, SummarySpec, available_specs, derive_concordant_sets, select,
+)
 from aamos_concordance.worlds import (
     BASELINE, PER_CONFIG_Z, SUMMARY_CSV, concordant_sets_path, list_worlds, read_world_config, world_dir,
 )

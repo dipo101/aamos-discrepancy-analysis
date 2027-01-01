@@ -64,11 +64,14 @@ def _compare(ref: pd.DataFrame, eng: pd.DataFrame):
     assert len(m) == len(ref) == len(eng)
     for t in ("spearman_z", "pearson_z"):
         a, b = m[f"{t}_k"].to_numpy(), m[f"{t}_e"].to_numpy()
-        leak = np.abs(a) > LEAK  # kernel let a perfect correlation through; engine records NaN by design
-        assert (np.isnan(b)[leak]).all(), f"{t}: engine must treat |r|~1 as invalid"
-        same_nan = np.isnan(a) == np.isnan(b)
-        assert same_nan[~leak].all(), f"{t}: NaN pattern differs off the perfect-correlation boundary"
-        both = ~np.isnan(a) & ~np.isnan(b)
+        # A perfect correlation: the kernel drops it (NaN) or, a rounding error short of 1, lets it through; the
+        # engine marks it +-inf. That is the only difference allowed.
+        leak, perfect = np.abs(a) > LEAK, np.isinf(b)
+        assert perfect[leak].all() and (np.sign(a[leak]) == np.sign(b[leak])).all(), f"{t}: |r|~1 not marked as perfect"
+        assert (np.isnan(a) | leak)[perfect].all(), f"{t}: engine marked an imperfect correlation as perfect"
+        rest = ~perfect
+        assert (np.isnan(a) == np.isnan(b))[rest].all(), f"{t}: NaN pattern differs off the perfect-correlation boundary"
+        both = rest & ~np.isnan(a) & ~np.isnan(b)
         if both.any():
             assert np.abs(a[both] - b[both]).max() < 1e-12, t
     return m
@@ -137,7 +140,7 @@ def test_engine_observed_matches_v1_per_config_table(v1_definitions, raw_frames,
             # v1 kept the row (below the min_samples cut it is absent) ; +-inf in v1 is a perfect correlation
             present = ~np.isnan(a) | np.isinf(a)
             inf = np.isinf(a)
-            assert np.isnan(b[inf]).all()
+            assert np.array_equal(b[inf], a[inf])
             fin = present & ~inf
             if fin.any():
                 assert np.abs(a[fin] - b[fin]).max() < 1e-9, (pid, t)

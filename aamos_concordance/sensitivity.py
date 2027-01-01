@@ -38,7 +38,7 @@ from typing import Dict, Iterable, List, Optional, Sequence
 import pandas as pd
 
 from .summary import (
-    ALL_SPECS, ALPHA, DEFAULT_THRESHOLD, DEFAULT_THRESHOLDS, PRIMARY, SENSITIVITY_SPECS, SPEC_COLUMNS, V1_SPEC, SummarySpec,
+    ALL_SPECS, ALPHA, PREVIOUS_PRIMARY, PREVIOUS_SPECS, DEFAULT_THRESHOLD, DEFAULT_THRESHOLDS, PRIMARY, SENSITIVITY_SPECS, SPEC_COLUMNS, V1_SPEC, SummarySpec,
     concordant_set, select,
 )
 from .duplicates import DEFAULT_DUPLICATES, DUPLICATE_READINGS
@@ -195,8 +195,10 @@ def world_stability(
     return out.sort_values(["_d", "_o", "absence_case"]).drop(columns=["_o", "_d"]).reset_index(drop=True)
 
 
-ONE_AT_A_TIME_SPECS = [PRIMARY, SummarySpec("effective_lookahead", PRIMARY.correlation_type, PRIMARY.measure),
-                       *SENSITIVITY_SPECS, V1_SPEC]
+ONE_AT_A_TIME_SPECS = [PRIMARY, *SENSITIVITY_SPECS, PREVIOUS_PRIMARY, V1_SPEC]
+# what the archived shuffle grid was reported with
+PREVIOUS_ONE_AT_A_TIME_SPECS = [PREVIOUS_PRIMARY, SummarySpec("effective_lookahead", "spearman", "mean"),
+                                *[s for s in PREVIOUS_SPECS if s.min_rows != PREVIOUS_PRIMARY.min_rows or s.exclude != "none"], V1_SPEC]
 
 
 def spec_stability(
@@ -205,13 +207,13 @@ def spec_stability(
     specs: Sequence[SummarySpec] = ONE_AT_A_TIME_SPECS,
     threshold: float = DEFAULT_THRESHOLD,
 ) -> pd.DataFrame:
-    """The set under each one-at-a-time spec, compared with the primary spec in the same world (case B skipped)."""
+    """The set under each one-at-a-time spec, compared with the first of them in the same world (case B skipped)."""
     rows: List[Dict] = []
     for wid, summary in summaries.items():
         w = WorldSpec.parse(wid)
         if w.absence_case == "B":
             continue
-        ref = concordant_set(summary, PRIMARY, threshold)
+        ref = concordant_set(summary, specs[0], threshold)
         for spec in specs:
             s = select(summary, spec)
             if s.empty:
@@ -225,9 +227,10 @@ def spec_stability(
     return pd.DataFrame(rows, columns=cols)
 
 
-def null_scheme_comparison(*, spec: SummarySpec = PRIMARY, threshold: float = DEFAULT_THRESHOLD) -> pd.DataFrame:
+def null_scheme_comparison(*, spec: SummarySpec = PREVIOUS_PRIMARY, threshold: float = DEFAULT_THRESHOLD) -> pd.DataFrame:
     """Per patient, each block-null world next to its shuffle twin: same observed Z, two p-values.
 
+    Uses the previous primary spec, the one both kinds of world were summarised with.
     ``can_reach_significance`` is False when even the strongest possible
     result could not pass Bonferroni under the block null (too few answers).
     """

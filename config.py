@@ -9,13 +9,17 @@ summary spec (``config_set/correlation_type/measure``). Scripts import
 CLI arguments; ``set_active_world()`` re-points ``GROUPS`` and
 ``ASSESSED_PATIENTS`` in place so existing references keep working.
 
-Group names (for the active spec's configuration set and correlation type):
-    concordant          mean Fisher's Z >= 0.5 AND Bonferroni-significant (primary analysis)
-    median_concordant   median Fisher's Z >= 0.5 AND Bonferroni-significant (sensitivity analysis)
+Group names. ``concordant`` is always the analysis's own definition; the second
+group swaps the mean and the median as a check:
+    main analysis        concordant = median Fisher's Z >= 0.5 AND Bonferroni-significant,
+                         mean_concordant = the same with the mean
+    earlier analyses     concordant = mean, median_concordant = median
+    (v1 and the plain-shuffle worlds)
 
-The primary spec is ``aamos_concordance.summary.PRIMARY`` (effective/spearman).
-If a world has no null for it yet (the v1-derived baseline), loading falls
-back to the v1 spec (all/spearman) with a warning, and ``ACTIVE_SPEC`` says so.
+The primary spec is ``aamos_concordance.summary.PRIMARY`` (median over the
+plausible windows). Worlds summarised before it existed use the previous
+primary (effective/spearman), and ``ACTIVE_SPEC`` says so. A world with only
+v1's summary falls back to all/spearman with a warning.
 """
 
 from __future__ import annotations
@@ -28,7 +32,7 @@ import pandas as pd
 
 import warnings
 
-from aamos_concordance.summary import PRIMARY, V1_SPEC, SummarySpec, select
+from aamos_concordance.summary import PREVIOUS_PRIMARY, PRIMARY, V1_SPEC, SummarySpec, select
 from aamos_concordance.summary import assessed_patients as _assessed_from_summary
 from aamos_concordance.worlds import (
     PRIMARY_WORLD,
@@ -52,18 +56,20 @@ FEEDBACK_PATIENTS = [113, 190, 294, 343, 473, 514, 701, 702, 939]
 # Concordance threshold used across analyses
 CONCORDANCE_Z_THRESHOLD = 0.45  # Rounds to 0.5 at 1dp; corresponds to rho ~ 0.46
 
-_GROUP_META = {
-    "concordant": {
-        "measure": "mean",
-        "label": "Concordant",
-        "description": "Mean-concordant users (primary analysis)",
-    },
-    "median_concordant": {
-        "measure": "median",
-        "label": "Median-Concordant",
-        "description": "Median-concordant users (sensitivity analysis)",
-    },
+_LABELS = {
+    "concordant": ("Concordant", "{} (this analysis's definition)"),
+    "median_concordant": ("Median-Concordant", "{} (sensitivity analysis)"),
+    "mean_concordant": ("Mean-Concordant", "{} (sensitivity analysis)"),
 }
+GROUP_NAMES = tuple(_LABELS)
+
+
+def _group_specs(spec: SummarySpec) -> dict:
+    """``{group name: spec}``. Only a median can keep perfect correlations, so the mean always drops them."""
+    if spec.perfect == "keep":
+        return {"concordant": spec, "mean_concordant": replace(spec, measure="mean", perfect="drop")}
+    return {"concordant": replace(spec, measure="mean"), "median_concordant": replace(spec, measure="median")}
+
 
 ACTIVE_WORLD: WorldSpec = PRIMARY_WORLD
 ACTIVE_SPEC: SummarySpec = PRIMARY  # config_set/correlation_type actually in use; measure varies per group
@@ -77,11 +83,11 @@ NOT_ASSESSABLE_PATIENTS: list = []
 
 
 def _resolve_spec(sets: dict, world: WorldSpec, spec: Optional[SummarySpec]) -> SummarySpec:
-    """The spec whose sets will be used, falling back from PRIMARY to V1_SPEC with a warning."""
-    candidates = [spec] if spec is not None else [PRIMARY, V1_SPEC]
+    """The spec whose sets will be used: PRIMARY, the previous primary, or V1_SPEC with a warning."""
+    candidates = [spec] if spec is not None else [PRIMARY, PREVIOUS_PRIMARY, V1_SPEC]
     for cand in candidates:
-        if all(replace(cand, measure=m["measure"]).key in sets for m in _GROUP_META.values()):
-            if spec is None and cand != PRIMARY:
+        if all(sp.key in sets for sp in _group_specs(cand).values()):
+            if spec is None and cand == V1_SPEC:
                 warnings.warn(
                     f"World {world}: no null distribution for the primary summary spec {PRIMARY.null_key}; "
                     f"using {cand.null_key} (the v1 definition). Rerun the world's permutations with the "
@@ -105,14 +111,14 @@ def _load_world_groups(world: WorldSpec, spec: Optional[SummarySpec]) -> tuple[d
         )
     used = _resolve_spec(sets, world, spec)
     groups = {}
-    for name, meta in _GROUP_META.items():
-        key = replace(used, measure=meta["measure"]).key
+    for name, sp in _group_specs(used).items():
+        label, description = _LABELS[name]
         groups[name] = {
-            "patients": list(sets[key]),
-            "label": meta["label"],
-            "description": meta["description"],
-            "measure": meta["measure"],
-            "summary_spec": key,
+            "patients": list(sets[sp.key]),
+            "label": label,
+            "description": description.format(f"{sp.measure.capitalize()} Fisher's Z"),
+            "measure": sp.measure,
+            "summary_spec": sp.key,
             "world": world.world_id,
         }
     summary_path = world_dir(world) / SUMMARY_CSV
@@ -141,7 +147,8 @@ def set_active_world(world: "WorldSpec | str | None" = None, summary: "SummarySp
             spec = summary
         else:
             parts = summary.split("/")
-            spec = SummarySpec.parse("/".join([*parts[:2], "mean", *parts[2:]]))
+            measure = "median" if "perfect=keep" in parts else "mean"
+            spec = SummarySpec.parse("/".join([*parts[:2], measure, *parts[2:]]))
     groups, assessed, not_assessable, used = _load_world_groups(w, spec)
     GROUPS.clear()
     GROUPS.update(groups)

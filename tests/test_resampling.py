@@ -107,7 +107,7 @@ def test_p_values_sort_null_by_permutation_index_before_the_sequential_path():
 
 def test_committed_baseline_carries_risk_columns():
     from aamos_concordance.worlds import BASELINE, world_dir
-    from aamos_concordance.summary import PRIMARY, select
+    from aamos_concordance.summary import PREVIOUS_PRIMARY as PRIMARY, select
     s = select(pd.read_csv(world_dir(BASELINE) / "summary.csv"), PRIMARY).set_index("patient_id")
     assert set(s.index[s.null_is_exact]) == {328, 398, 454, 917}
     assert (s.loc[s.null_is_exact, "resampling_risk"] == 0).all()
@@ -124,7 +124,7 @@ def test_committed_worlds_risk_profile():
     with a 60 s window reading, where p_bonf sits at 0.026-0.049 on 10,000 draws; it is pinned so that any
     new exception fails."""
     from aamos_concordance.sensitivity import load_world_summaries
-    from aamos_concordance.summary import DEFAULT_THRESHOLD, PRIMARY, select
+    from aamos_concordance.summary import DEFAULT_THRESHOLD, PREVIOUS_PRIMARY as PRIMARY, select
     n_risky = 0
     for wid, s in load_world_summaries(null_scheme="shuffle").items():
         sampled = s[~s["null_is_exact"].astype(bool)]
