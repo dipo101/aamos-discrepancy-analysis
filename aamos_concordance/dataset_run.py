@@ -61,12 +61,21 @@ def _paired_tables(s: DatasetSettings, key: int, rep: pd.DataFrame, dev: pd.Data
     return tables, np.arange(len(m)), r, list(per_config)
 
 
+def definitions_for(s: DatasetSettings) -> definitions.Definitions:
+    """How this study's answers are to be read."""
+    return replace(definitions.CURRENT, self_report_top_code=s.top_answer, answers_in_bands=not s.typed_counts)
+
+
 def _events_tables(key: int, rep: pd.DataFrame, dev: pd.DataFrame, world: WorldSpec, spec: SummarySpec):
     q, inh, span = world_frames(world, rep, dev, key)
     if span is None or len(q) == 0:
         return None
-    tables = engine.precompute_patient(key, q, inh, generate_param_combinations(), world=world)
-    return tables, engine.chronological_order(q), q[REPORT_VALUE].to_numpy(float), spec.config_indices_in(world.absence_case)
+    combos = generate_param_combinations()
+    tables = engine.precompute_patient(key, q, inh, combos, world=world)
+    configs = spec.config_indices_in(world.absence_case)
+    if not definitions.ACTIVE.answers_in_bands:    # without bands the categorisation methods are all the same analysis
+        configs = [c for c in configs if combos[c]["categorization_method"] == "lower_bound"]
+    return tables, engine.chronological_order(q), q[REPORT_VALUE].to_numpy(float), configs
 
 
 def _person(job: Tuple) -> Dict:
@@ -75,7 +84,7 @@ def _person(job: Tuple) -> Dict:
     world = as_world(world_id)
     out = {"user_key": key, "n_answers": len(rep), "n_used": 0, "observed_z": np.nan, "n_configs": 0, "n_perfect": 0,
            "block_length": None, "attainable_p": np.nan, "null": None}
-    with definitions.use_definitions(replace(definitions.CURRENT, self_report_top_code=s.top_answer)):
+    with definitions.use_definitions(definitions_for(s)):
         built = _paired_tables(s, key, rep, dev, world) if s.kind == "paired" else _events_tables(key, rep, dev, world, spec)
         if built is None or built[0].n_rows == 0:
             return out

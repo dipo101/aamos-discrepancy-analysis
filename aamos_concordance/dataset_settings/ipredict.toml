@@ -2,14 +2,17 @@
 name = "ipredict"
 kind = "events"
 description = "Asthma: rescue inhaler use in the past 24 hours"
-unit = "puffs"
-# top_answer = 12          # only if the highest answer means "this many or more"
+unit = "uses"
+# The app asks "How many times did you use a rescue inhaler during the last 24 hours?" and takes a typed number
+# (Supplementary Figure 1 of doi:10.1177/17534666241266186). Nebuliser use is a separate question and is not used.
+typed_counts = true        # no answer ranges, so neither record is put into ranges
+use_gap_seconds = 120      # one use is often two puffs: puffs within 2 minutes of the one before are the same use
 
 [report]
 file = "FILL IN"
 person = "FILL IN"
 datetime = "FILL IN: when the answer was given"
-value = "FILL IN: rescue inhaler answer"
+value = "FILL IN: rescue inhaler answer, not the nebuliser one"
 
 [device]
 file = "FILL IN"
@@ -21,7 +24,3 @@ name = "FILL IN: which medication the sensor was on"
 # [device.keep]
 # medication_column = ["salbutamol", "albuterol"]
 
-# If answers are labels, list all of them with the lower bound of each band:
-# [answer_values]
-# "None" = 0
-# "1-2" = 1

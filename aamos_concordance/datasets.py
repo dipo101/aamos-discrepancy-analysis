@@ -33,6 +33,8 @@ from typing import List, Mapping, Optional, Sequence, Tuple
 import numpy as np
 import pandas as pd
 
+from .duplicates import _seconds, _window_keep
+
 SETTINGS_DIR = Path(__file__).resolve().parent / "dataset_settings"
 KINDS = ("events", "paired")
 REPORT_VALUE = "daily_relief_inhaler"
@@ -71,6 +73,8 @@ class DatasetSettings:
     primary_group: Optional[str] = None       # e.g. a trial arm; other groups are analysed separately
     answer_values: Optional[Mapping[str, float]] = None  # answer label -> number (the lower bound of a band)
     top_answer: Optional[float] = None        # events: the answer meaning "this many or more"
+    typed_counts: bool = False                # events: answers are typed numbers, so neither record is put into bands
+    use_gap_seconds: Optional[float] = None   # events: the question asks for uses; events this close to the one before are one use
     valid_range: Optional[Tuple[float, float]] = None    # paired: values outside are treated as missing
     round_to: Tuple[float, ...] = (0.0,)      # paired: 0 = as recorded, otherwise rounded to this step
     exclusions: Mapping[str, Tuple] = field(default_factory=dict)
@@ -89,6 +93,10 @@ class DatasetSettings:
             raise DatasetError(f"{self.name}: [report] needs the time of the answer to place its windows (`time` or `datetime`)")
         if self.kind == "paired" and self.device.value is None:
             raise DatasetError(f"{self.name}: [device] needs `value` for a paired dataset")
+        if self.kind == "paired" and (self.typed_counts or self.use_gap_seconds is not None):
+            raise DatasetError(f"{self.name}: typed_counts and use_gap_seconds are for events datasets")
+        if self.typed_counts and (self.answer_values is not None or self.top_answer is not None):
+            raise DatasetError(f"{self.name}: answers are either typed numbers (typed_counts) or labels (answer_values, top_answer)")
         if not self.round_to or any(r < 0 for r in self.round_to) or len(set(self.round_to)) != len(self.round_to):
             raise DatasetError(f"{self.name}: round_to needs distinct steps of 0 or more")
 
@@ -179,6 +187,16 @@ def _when(df: pd.DataFrame, c: Columns, label: str) -> pd.DataFrame:
     return pd.DataFrame({"day": day, "time": df[c.time].astype(str) if c.time else "00:00:00"})
 
 
+def _one_row_per_use(dev: pd.DataFrame, gap: float) -> pd.DataFrame:
+    """The first event of every run of events that follow each other within ``gap`` seconds (same person, same device name)."""
+    t = pd.Series(_seconds(dev), index=dev.index)
+    first = []
+    for _, rows in t.groupby([dev["user_key"], dev["name"]], sort=False):
+        rows = rows.sort_values(kind="stable")
+        first += list(rows.index[_window_keep(rows.to_numpy(), "chain", gap)])
+    return dev.loc[sorted(first)]
+
+
 def load_dataset(settings: DatasetSettings, directory: "str | Path") -> Dataset:
     """Read a study's files into the canonical frames and say what was left out."""
     s, d, notes = settings, Path(directory), []
@@ -260,6 +278,9 @@ def load_dataset(settings: DatasetSettings, directory: "str | Path") -> Dataset:
         if not np.array_equal(f["day"], f["day"].astype(int)):
             raise DatasetError(f"{s.name}: day numbers must be whole days")
         f["date"] = f["day"].astype("int64")
+    if s.use_gap_seconds is not None:
+        dev, n = _one_row_per_use(dev, s.use_gap_seconds), len(dev)
+        notes.append(f"{n - len(dev)} of {n} device rows came within {s.use_gap_seconds:g} s of the one before and count as the same use")
     people = rep.drop_duplicates("user_key")[["user_key", "person", "group"]].sort_values("user_key").reset_index(drop=True)
     if s.primary_group is not None and s.primary_group not in set(people["group"]):
         raise DatasetError(f"{s.name}: primary_group {s.primary_group!r} not found; groups are {sorted(people['group'].unique())}")
