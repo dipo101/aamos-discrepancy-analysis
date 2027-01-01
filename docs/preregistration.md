@@ -50,6 +50,15 @@ the requirement.
 ## 3. Who is included
 
 - Everyone with both records. Nobody is removed for their results.
+- For every study we report whether people could see their own device readings, which might raise agreement:
+  - **AAMOS-00: possible, but not recorded.** Participants used two apps: FindAir for the inhaler and Mobistudy for the
+    questionnaire. The study team confirms that someone could have checked FindAir before answering, most likely people who
+    connected their inhaler to the app every day. Neither the public dataset nor the raw FindAir data records when inhalers
+    were connected, so we cannot tell who did. This is a limitation.
+  - **Insomnia: one arm could, the other could not. Both are kept**, because the trial itself (PMC10485571) found that the
+    average gap between diary and Fitbit sleep did not differ meaningfully between them (p > 0.40). This applies to
+    insomnia only, and to the average gap rather than day-by-day agreement, which section 5 compares.
+  - **PMData: yes.** iPREDICT: to be checked when the data arrive.
 - iPREDICT: reliever sensors only. The maintenance inhaler has its own sensor.
 - Insomnia: the **control arm** is the primary analysis, because its Fitbit sleep was hidden from participants. The
   other arm is analysed separately.
@@ -73,6 +82,11 @@ the requirement.
 For each study and group: people included, assessable and concordant, and the share concordant among those assessable
 with an exact 95 % confidence interval.
 
+**Insomnia only: does seeing the device raise agreement?** One arm could see its Fitbit sleep every day and the other could
+not. We report the difference between the arms in the share concordant, with a 95 % confidence interval (Newcombe). The trial's authors
+found no meaningful difference in the average gap between diary and Fitbit, which is a different measure from following it
+day by day. An interval that includes zero would not prove that seeing the device has no effect.
+
 ## 6. Sensitivity checks
 
 These never replace the main result.
@@ -85,6 +99,27 @@ These never replace the main result.
 | Cut-off at 0.1, 0.25, 0.75 and 0.9 (from the scores in `people.csv`) | All |
 | Wider windows (adds the last 48 h, and the 24 h ending 24 h before the answer) | Inhaler |
 | Mean instead of median. It leaves perfect correlations out, because their Fisher Z is infinite; someone with only perfect ones gets no score. With one or two analyses it equals the median, so it says nothing new for sleep | Inhaler |
+
+Two further checks are run on **every** study with `scripts/check_dataset.py`:
+
+| Check | Question | How |
+|---|---|---|
+| Mismatched people | How often does the method call two unrelated records concordant? | Each person's answers are set against the devices of up to 15 others in the same group, lined up on their first answers and cut to the shorter record. Each pair is judged exactly as a real one. |
+| Slow trends | Do the two records match day by day, or do they only rise and fall together over weeks? | Each record's own running mean (29 answers, centred) is subtracted in every analysis, and the score and test are repeated. A sudden change is only partly removed. |
+
+Both were added on 29 December 2026 after seeing these AAMOS-00 and PMData results:
+
+| | AAMOS-00 | PMData |
+|---|---|---|
+| Mismatched pairs called concordant | 1 of 140 | 0 of 225 |
+| Mismatched pairs with uncorrected p < 0.05 | 20 % | 7 % |
+| Concordant people still at 0.5 or above without slow trends | 1 of 4 (702) | 12 of 12 |
+| Concordant people with corrected p < 0.05 without slow trends | 4 of 4 | 12 of 12 |
+
+At the size of the insomnia trial (two groups of 56, 35 nights), 1 of 1,514 made-up mismatched pairs was called concordant.
+
+The 20 % shows that the p-value alone is not enough when use changes slowly. The 0.5 cut-off is what stops nearly all of
+these pairs.
 
 We do **not** plan to fill in missing device data with random draws. In a made-up study with complete device data it
 found only 24 of 50 accurate people, against 50 of 50 without it.
@@ -108,6 +143,7 @@ test is run. Anything else is reported as a deviation, with the registered resul
 python scripts/run_dataset.py ipredict --check       # reads the files and lists problems; tests nothing
 python scripts/run_dataset.py ipredict --workers 6
 python scripts/run_dataset.py ipredict --workers 6 --score wide    # or --score mean
+python scripts/check_dataset.py ipredict mismatched --workers 6    # or trend
 ```
 
 A made-up study of 100 people takes under a minute on a laptop.

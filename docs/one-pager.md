@@ -29,8 +29,19 @@ Nobody knows which real people report accurately, so we made up studies of 100 p
 It can still miss some: people who counted only the last 12 hours were found 42 % of the time.
 
 **On real sleep data (PMData, open):** 12 of the 15 healthy adults we could assess were concordant between the hours they
-reported and their Fitbit. None of 225 mismatched pairs (one person's answers, another's Fitbit) passed. They could see
-their Fitbit before answering, so agreement may be flattered: this is a worked example, not one of the paper's conditions.
+reported and their Fitbit. None of 225 mismatched pairs (one person's answers, another's Fitbit) passed. It is a worked
+example, not one of the paper's conditions, because these are healthy adults.
+
+## Could people see their own recordings?
+
+If they could, they might copy them, which would raise agreement.
+
+- **Asthma: possible, but not recorded.** People could have checked the FindAir app before answering in Mobistudy, most
+  likely those who connected their inhaler every day. No sync times were kept, so we can't tell who did. It is a limitation.
+- **Insomnia: one group could, the other could not. We keep both**, because the trial's authors found no meaningful difference
+  between them in the average gap between diary and Fitbit. That is evidence for insomnia only. We will also compare the two
+  groups day by day.
+- **PMData: yes**, which is a limit on that example.
 
 ## How firm are the four?
 
