@@ -1,0 +1,133 @@
+"""Block-permutation null: valid arrangements, validity under autocorrelation, and no change to the shuffle path."""
+
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+import pytest
+from scipy.stats import rankdata
+
+from aamos_concordance.engine import run_patient_blocks, run_patient_sampled, sampled_permutations
+from aamos_concordance.null_schemes import BLOCK_LENGTHS, attainable_p, block_permutations
+from aamos_concordance.pipeline import generate_world_null, observed_per_config_table
+from aamos_concordance.sensitivity import load_world_summaries
+from aamos_concordance.worlds import BASELINE, V2_DIR, WorldSpec, all_world_specs, list_worlds, null_scheme_world_specs
+from tests.synthetic import make_dataset
+
+
+@pytest.mark.parametrize("n,length", [(1, 7), (6, 7), (7, 7), (20, 7), (30, 4), (30, 1)])
+def test_every_row_is_a_permutation(n, length):
+    P = block_permutations(np.arange(n), length, 42, range(50))
+    assert P.shape == (50, n)
+    assert (np.sort(P, axis=1) == np.arange(n)).all()
+
+
+def test_neighbours_stay_together_inside_blocks():
+    n, length = 70, 7
+    P = block_permutations(np.arange(n), length, 1, range(200))
+    follows = ((P[:, 1:] - P[:, :-1]) % n == 1).mean()
+    assert follows >= (length - 1) * (n // length) / (n - 1) - 1e-12   # only block joins can break a pair
+    shuffled = sampled_permutations(n, 1, range(200))
+    assert ((shuffled[:, 1:] - shuffled[:, :-1]) % n == 1).mean() < 0.05
+
+
+def test_blocks_follow_time_order_not_row_order():
+    order = np.array([3, 0, 4, 1, 5, 2])                     # row 3 is earliest
+    P = block_permutations(order, 3, 0, range(300))
+    in_time = P[:, order]                                    # source row for each chronological slot
+    rank = np.empty(6, int); rank[order] = np.arange(6)
+    steps = (rank[in_time[:, 1:]] - rank[in_time[:, :-1]]) % 6
+    assert (steps[:, [0, 1, 3, 4]] == 1).all()               # inside both blocks, consecutive in time
+    with pytest.raises(ValueError):
+        block_permutations([0, 0, 1], 2, 0, [0])
+    with pytest.raises(ValueError):
+        block_permutations([0, 1], 0, 0, [0])
+
+
+def test_result_does_not_depend_on_chunking():
+    whole = block_permutations(np.arange(40), 7, 42, range(20))
+    assert np.array_equal(whole, np.vstack([block_permutations(np.arange(40), 7, 42, r) for r in (range(0, 6), range(6, 20))]))
+
+
+def test_attainable_p_exposes_short_records():
+    few = block_permutations(np.arange(9), 7, 0, range(2000))
+    many = block_permutations(np.arange(120), 7, 0, range(2000))
+    assert attainable_p(np.arange(9.0), few) > 0.04          # two blocks: about 1 in 18
+    assert attainable_p(np.arange(120.0), many) == pytest.approx(1 / 2001)
+
+
+def _false_positive_rates(phi, n=80, reps=250, K=299):
+    g = np.random.default_rng(7)
+    hits = np.zeros(2)
+    for _ in range(reps):
+        x = np.zeros((2, n))
+        x[:, 0] = g.standard_normal(2)
+        for i in range(1, n):
+            x[:, i] = phi * x[:, i - 1] + np.sqrt(1 - phi ** 2) * g.standard_normal(2)
+        a, b = (rankdata(v) - (n + 1) / 2 for v in x)
+        seed = int(g.integers(1 << 30))
+        for j, P in enumerate((np.argsort(g.random((K, n)), axis=1), block_permutations(np.arange(n), 7, seed, range(K)))):
+            z = b[P] @ a
+            c = z.mean()
+            hits[j] += (np.sum(np.abs(z - c) >= abs(a @ b - c)) + 1) / (K + 1) < 0.05
+    return hits / reps
+
+
+def test_blocks_control_false_positives_where_the_shuffle_does_not():
+    shuffle, block = _false_positive_rates(0.7)
+    assert shuffle > 0.15        # independent but drifting signals: three or more times the nominal 5 %
+    assert block < 0.11 and block < shuffle / 2
+    shuffle0, block0 = _false_positive_rates(0.0)
+    assert block0 < 0.09 and shuffle0 < 0.09
+
+
+def test_block_world_changes_only_the_null():
+    q, inh = make_dataset(3)
+    pid = int(q.user_key.value_counts().idxmax())
+    base, block = WorldSpec("union", "A"), WorldSpec("union", "A", null_scheme="block7")
+    pd.testing.assert_frame_equal(observed_per_config_table(base, q, inh, [pid]), observed_per_config_table(block, q, inh, [pid]))
+    null, modes = generate_world_null(block, q, inh, [pid], n_perm=60)
+    assert modes[pid]["mode"] == "sampled" and modes[pid]["block_length"] == 7 and 0 < modes[pid]["attainable_p"] <= 1
+    # same table as calling the engine directly, whatever row order the questionnaire arrives in
+    qq, ii = q[q.user_key == pid], inh[inh.user_key == pid]
+    direct, _ = run_patient_blocks(pid, qq, ii, 0, 60, 42, 7, chunk=17)
+    pd.testing.assert_frame_equal(null.reset_index(drop=True), direct)
+    assert not np.allclose(direct["spearman_z"], run_patient_sampled(pid, qq, ii, 0, 60, 42)["spearman_z"], equal_nan=True)
+
+
+def test_world_ids_and_grid_are_unchanged_by_the_new_axis():
+    w = WorldSpec("Q", "B", 4, "chain60", "block7")
+    assert w.world_id == "span=Q__case=B__k=04__dup=chain60__null=block7" and WorldSpec.parse(w.world_id) == w
+    assert BASELINE.null_scheme == "shuffle" and "null_scheme" not in BASELINE.to_dict() and w.to_dict()["null_scheme"] == "block7"
+    for bad in ("span=Q__case=A__null=shuffle", "span=Q__case=A__null=block5"):
+        with pytest.raises(ValueError):
+            WorldSpec.parse(bad)
+    grid = all_world_specs()
+    assert len(grid) == 336 and {x.null_scheme for x in grid} == {"shuffle"}
+    extra = null_scheme_world_specs()
+    assert len(extra) == len(set(extra)) == 22 and {x.null_scheme for x in extra} == set(BLOCK_LENGTHS)
+
+
+def test_grid_outputs_ignore_block_worlds():
+    loaded = load_world_summaries()
+    assert len(loaded) == 336 and not any("__null=" in k for k in loaded)
+    assert set(loaded) <= set(list_worlds())
+
+
+def test_committed_block_null_headline():
+    n = pd.read_csv(V2_DIR / "sensitivity" / "null_schemes.csv")
+    sets = {k: (g[g.concordant_shuffle].patient_id.tolist(), g[g.concordant_block].patient_id.tolist())
+            for k, g in n.groupby(["null_scheme", "world_id"])}
+    for scheme in BLOCK_LENGTHS:                            # the length does not matter on the baseline span
+        assert sets[(scheme, "span=union__case=A")] == ([190, 702, 917], [190, 702])
+        assert sets[(scheme, "span=union__case=C")] == ([294, 473, 702], [294, 473, 702])
+    for span in ("Q", "D", "intersection"):
+        assert sets[("block7", f"span={span}__case=C")][1] == [294, 473, 702]
+    base = n[(n.world_id == "span=union__case=A") & (n.null_scheme == "block7")].set_index("patient_id")
+    assert sorted(base.index[~base.can_reach_significance]) == [328, 398, 454, 917]   # too few answers to judge
+    # 190 is lost under D and intersection because only 19 of its answers remain, not because agreement is weaker
+    d = n[(n.world_id == "span=D__case=A") & (n.patient_id == 190)].iloc[0]
+    assert not d.can_reach_significance and d.observed_z > 0.5
+    # no deciding A or C call rests on Monte Carlo error
+    deciding = n[(n.observed_z >= 0.5) & ~n.world_id.str.contains("case=B") & n.can_reach_significance]
+    assert (deciding.resampling_risk_block < 1e-3).all()

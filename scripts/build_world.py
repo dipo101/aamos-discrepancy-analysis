@@ -24,13 +24,14 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from aamos_concordance import load_raw  # noqa: E402
 from aamos_concordance.pipeline import DEFAULT_PATIENTS, build_world, is_current_build  # noqa: E402
-from aamos_concordance.worlds import BASELINE, all_world_specs, as_world, world_dir  # noqa: E402
+from aamos_concordance.worlds import BASELINE, all_world_specs, as_world, null_scheme_world_specs, world_dir  # noqa: E402
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--world", nargs="*", default=None, help=f"world id(s) (default: {BASELINE})")
     parser.add_argument("--all", action="store_true", help="every world of the grid (span x case x imputation x duplicates)")
+    parser.add_argument("--null-schemes", action="store_true", help="the worlds that check the test with a block-permutation null")
     parser.add_argument("--skip-current", action="store_true", help="skip worlds already built with the current build version")
     parser.add_argument("--shard", default=None, help="i/n: build every n-th world starting at i (parallel processes)")
     parser.add_argument("--patients", nargs="*", type=int, default=DEFAULT_PATIENTS)
@@ -38,9 +39,9 @@ def main(argv=None) -> int:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--exact-max", type=int, default=20000)
     args = parser.parse_args(argv)
-    if args.all and args.world:
-        parser.error("--all and --world are exclusive")
-    worlds = all_world_specs() if args.all else [as_world(w) for w in (args.world or [str(BASELINE)])]
+    if sum(map(bool, (args.all, args.world, args.null_schemes))) > 1:
+        parser.error("--all, --world and --null-schemes are exclusive")
+    worlds = all_world_specs() if args.all else null_scheme_world_specs() if args.null_schemes else [as_world(w) for w in (args.world or [str(BASELINE)])]
     if args.shard:
         i, n = (int(x) for x in args.shard.split("/"))
         worlds = worlds[i::n]

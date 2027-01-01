@@ -55,6 +55,8 @@ Permutation sources:
 * :func:`distinct_permutations` enumerates every distinct arrangement of the
   self-report multiset, for exact tests on small-n patients (the plan's
   exact-enumeration case). Patient 454 has 840; 917 has a few hundred.
+* :func:`null_schemes.block_permutations` permutes blocks of consecutive
+  answers instead, for worlds whose ``null_scheme`` is not ``shuffle``.
 
 Numerical note: the coefficients are computed with the same centring and
 normalisation scipy uses, but summation order differs, so values agree with
@@ -78,6 +80,7 @@ from scipy.stats import rankdata
 from .categorization import DEFAULT_TOP_CATEGORY_FALLBACK, build_categorize_fn, categorize_columns
 from .configs import CATEGORIZATION_METHODS, _window_key, generate_param_combinations
 from .join import join_questionnaire_with_inhaler
+from .null_schemes import attainable_p, block_permutations
 from .permutation import CORRELATION_TYPES, MIN_ROWS_FOR_CORRELATION
 from .worlds import BASELINE, WorldSpec, as_world
 
@@ -453,6 +456,29 @@ def run_patient_sampled(
     if not parts:
         return pd.DataFrame({c: pd.Series(dtype=t) for c, t in zip(PER_CONFIG_COLUMNS, _PER_CONFIG_DTYPES)})
     return pd.concat(parts, ignore_index=True).sort_values(["permutation_idx", "config_idx"], kind="stable").reset_index(drop=True)
+
+
+def run_patient_blocks(
+    patient_id: int,
+    questionnaire_df: pd.DataFrame,
+    inhaler_df: pd.DataFrame,
+    perm_start: int,
+    perm_end: int,
+    random_seed: int,
+    block_length: int,
+    *,
+    param_combinations: Optional[Sequence[Dict]] = None,
+    chunk: int = 2000,
+    world: "WorldSpec | str | None" = None,
+) -> Tuple[pd.DataFrame, float]:
+    """Like :func:`run_patient_sampled` under a block permutation null. Returns (table, attainable p)."""
+    tables = precompute_patient(patient_id, questionnaire_df, inhaler_df, param_combinations, world=world)
+    order = np.lexsort((pd.to_timedelta(questionnaire_df["time"].astype(str)).to_numpy(), questionnaire_df["date"].to_numpy()))
+    idx = list(range(perm_start, perm_end))
+    P = block_permutations(order, block_length, random_seed, idx)
+    parts = [run_patient(tables, P[i:i + chunk], idx[i:i + chunk]) for i in range(0, len(idx), chunk)]
+    table = pd.concat(parts, ignore_index=True)
+    return table, attainable_p(questionnaire_df["daily_relief_inhaler"].to_numpy(dtype=float), P)
 
 
 def run_patient_exact(
