@@ -415,9 +415,13 @@ def run_patient(
     spearman = np.empty((n_cfg, K))
     pearson = np.empty((n_cfg, K))
     n_rows = np.empty((n_cfg, K), dtype=np.int16)
+    done: Dict[Tuple, Dict[str, np.ndarray]] = {}  # configurations with identical inputs (inert filter, equal windows)
     for j, ci in enumerate(cfg_ids):
         d, s, use_filter, keep = tables.per_config[ci]
-        z = evaluate_config(d, s, use_filter, P, keep)
+        key = (d.tobytes(), s.tobytes(), use_filter, keep.tobytes())
+        if key not in done:
+            done[key] = evaluate_config(d, s, use_filter, P, keep)
+        z = done[key]
         spearman[j] = z["spearman"]
         pearson[j] = z["pearson"]
         n_rows[j] = z["n_rows"]

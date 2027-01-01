@@ -8,10 +8,13 @@ import pytest
 from scipy.stats import rankdata
 
 from aamos_concordance.engine import run_patient_blocks, run_patient_sampled, sampled_permutations
-from aamos_concordance.null_schemes import BLOCK_LENGTHS, attainable_p, block_permutations
+from aamos_concordance.null_schemes import BLOCK_LENGTHS, attainable_p, block_length_for, block_permutations
 from aamos_concordance.pipeline import generate_world_null, observed_per_config_table
 from aamos_concordance.sensitivity import load_world_summaries
-from aamos_concordance.worlds import BASELINE, V2_DIR, WorldSpec, all_world_specs, list_worlds, null_scheme_world_specs
+from aamos_concordance.summary import PRIMARY, concordant_set, select
+from aamos_concordance.worlds import (
+    BASELINE, PRIMARY_WORLD, V2_DIR, WorldSpec, all_world_specs, list_worlds, null_scheme_world_specs, read_world_config, world_dir,
+)
 from tests.synthetic import make_dataset
 
 
@@ -102,16 +105,54 @@ def test_world_ids_and_grid_are_unchanged_by_the_new_axis():
     for bad in ("span=Q__case=A__null=shuffle", "span=Q__case=A__null=block5"):
         with pytest.raises(ValueError):
             WorldSpec.parse(bad)
-    grid = all_world_specs()
-    assert len(grid) == 336 and {x.null_scheme for x in grid} == {"shuffle"}
+    for scheme in ("block", "shuffle"):
+        grid = all_world_specs(null_scheme=scheme)
+        assert len(grid) == 336 and {x.null_scheme for x in grid} == {scheme}
     extra = null_scheme_world_specs()
     assert len(extra) == len(set(extra)) == 22 and {x.null_scheme for x in extra} == set(BLOCK_LENGTHS)
 
 
-def test_grid_outputs_ignore_block_worlds():
-    loaded = load_world_summaries()
+def test_length_rule():
+    assert [block_length_for("block", n) for n in (9, 29, 55, 56, 173)] == [4, 4, 4, 7, 7]
+    assert block_length_for("shuffle", 100) is None and block_length_for("block14", 9) == 14
+
+
+def test_the_rule_can_detect_agreement_in_a_29_answer_record_and_fixed_7_cannot():
+    n, m = 29, 56                                            # the insomnia trial's control arm
+    floor = {length: m * attainable_p(np.arange(float(n)), block_permutations(np.arange(n), length, 0, range(10000))) for length in (4, 7)}
+    assert floor[4] < 0.05 < floor[7]
+
+
+def test_shuffle_grid_is_kept_apart():
+    loaded = load_world_summaries(null_scheme="shuffle")
     assert len(loaded) == 336 and not any("__null=" in k for k in loaded)
     assert set(loaded) <= set(list_worlds())
+
+
+def test_main_world_uses_the_rule_and_marks_who_can_be_assessed():
+    d = world_dir(PRIMARY_WORLD)
+    modes = read_world_config(PRIMARY_WORLD)["null_modes"]
+    assert all(m["block_length"] == block_length_for("block", m["n_rows"]) for m in modes.values())
+    s = select(pd.read_csv(d / "summary.csv"), PRIMARY).set_index("patient_id")
+    shuffled = select(pd.read_csv(world_dir(BASELINE) / "summary.csv"), PRIMARY).set_index("patient_id")
+    assert sorted(s.index[~s.assessable]) == [328, 398, 454, 917]
+    assert concordant_set(s.reset_index(), PRIMARY) == [190, 702]
+    assert np.allclose(s["observed_z"], shuffled.loc[s.index, "observed_z"], atol=1e-12)  # only the test changed
+
+
+def test_identical_configurations_are_evaluated_once_without_changing_the_result(monkeypatch):
+    from aamos_concordance import engine
+    q, inh = make_dataset(3)
+    pid = int(q.user_key.value_counts().idxmax())
+    tables = engine.precompute_patient(pid, q[q.user_key == pid], inh[inh.user_key == pid], world="span=union__case=C")
+    P = sampled_permutations(tables.n_rows, 0, range(5))
+    calls = []
+    real = engine.evaluate_config
+    monkeypatch.setattr(engine, "evaluate_config", lambda *a: calls.append(1) or real(*a))
+    out = engine.run_patient(tables, P, range(5)).set_index(["config_idx", "permutation_idx"])["spearman_z"]
+    assert len(calls) <= 66                                  # the inert zero filter doubles every configuration
+    for ci in (0, 40, 131):
+        assert np.array_equal(out.loc[ci].to_numpy(), real(*tables.per_config[ci][:3], P, tables.per_config[ci][3])["spearman"], equal_nan=True)
 
 
 def test_committed_block_null_headline():
@@ -125,9 +166,60 @@ def test_committed_block_null_headline():
         assert sets[("block7", f"span={span}__case=C")][1] == [294, 473, 702]
     base = n[(n.world_id == "span=union__case=A") & (n.null_scheme == "block7")].set_index("patient_id")
     assert sorted(base.index[~base.can_reach_significance]) == [328, 398, 454, 917]   # too few answers to judge
-    # 190 is lost under D and intersection because only 19 of its answers remain, not because agreement is weaker
-    d = n[(n.world_id == "span=D__case=A") & (n.patient_id == 190)].iloc[0]
-    assert not d.can_reach_significance and d.observed_z > 0.5
+    # 190 keeps only 19 answers under D and intersection. Its Z does not fall, but the evidence is too thin:
+    # blocks of 7 cannot reach significance at all; the rule's blocks of 4 barely can, and it does not pass.
+    d = n[(n.world_id == "span=D__case=A") & (n.patient_id == 190)].set_index("null_scheme")
+    assert (d.observed_z > 0.5).all() and not d.concordant_block.any()
+    assert not d.can_reach_significance["block7"] and d.can_reach_significance["block"]
+    assert d.p_bonferroni_block["block"] == pytest.approx(0.175, abs=0.001)
     # no deciding A or C call rests on Monte Carlo error
-    deciding = n[(n.observed_z >= 0.5) & ~n.world_id.str.contains("case=B") & n.can_reach_significance]
+    fixed = n[n.null_scheme != "block"]                      # the main grid has its own check below
+    deciding = fixed[(fixed.observed_z >= 0.5) & ~fixed.world_id.str.contains("case=B") & fixed.can_reach_significance]
     assert (deciding.resampling_risk_block < 1e-3).all()
+
+
+# --------------------------------------------------------------------------
+# Committed grid of the main analysis
+# --------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def main_grid():
+    return load_world_summaries()
+
+
+def test_committed_main_grid_matches_recomputation(main_grid):
+    from aamos_concordance.sensitivity import grid
+    committed = pd.read_csv(V2_DIR / "sensitivity" / "grid.csv", keep_default_na=False)
+    fresh = grid(main_grid)
+    assert len(main_grid) == 336 and len(committed) == len(fresh)
+    for col in fresh.columns:
+        a, b = committed[col].astype(str).tolist(), fresh[col].astype(str).tolist()
+        assert a == b, col
+
+
+def test_committed_main_grid_headline():
+    ws = pd.read_csv(V2_DIR / "sensitivity" / "world_stability.csv", keep_default_na=False).set_index("world_id")
+    assert len(ws) == 84
+    a, b, c = (ws[ws.absence_case == k] for k in "ABC")
+    # A: the duplicate reading never matters; 190 has only 19 answers left under D and intersection
+    assert set(a[a.span.isin(["union", "Q"])].concordant) == {"190 702"} and set(a[a.span.isin(["D", "intersection"])].concordant) == {"702"}
+    windows = c.duplicates.isin(["anchor30", "chain30", "anchor60", "chain60"])
+    assert set(c[~windows].concordant) == {"294 473 702"} and set(c[windows].concordant) == {"473 702"}
+    assert all("702" in s.split() for s in [*a.concordant, *c.concordant])   # 702 is concordant in every A and C world
+    assert set(b.concordant) == {"", "702"}
+    ss = pd.read_csv(V2_DIR / "sensitivity" / "spec_stability.csv", keep_default_na=False)
+    main = ss[ss.world_id == PRIMARY_WORLD.world_id].set_index("spec")["concordant"].to_dict()
+    assert main.pop("effective_lookahead/spearman/mean") == "702" and main.pop("all/spearman/mean") == "294 473 702"
+    assert len(main) == 5 and set(main.values()) == {"190 702"}
+
+
+def test_main_grid_calls_do_not_rest_on_monte_carlo_error(main_grid):
+    """Known exceptions, pinned: 702 under C with a 60 s window reading, and 190 in one case B imputation."""
+    unsettled = set()
+    for wid, s in main_grid.items():
+        stopped = s[s.sequential_stopped.astype(bool)]
+        assert stopped.sequential_matches_full.astype(bool).all(), wid
+        p = select(s, PRIMARY)
+        p = p[(p.observed_z >= 0.5) & p.assessable.astype(bool) & (p.resampling_risk > 1e-3)]
+        unsettled |= {(WorldSpec.parse(wid).absence_case, WorldSpec.parse(wid).imputation, int(x)) for x in p.patient_id}
+    assert unsettled == {("C", None, 702), ("B", 6, 190)}

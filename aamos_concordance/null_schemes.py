@@ -15,10 +15,16 @@ consecutive answers, and the blocks are permuted. In the same simulation
 blocks of 7 give 3-8 % throughout, including when there is no
 autocorrelation.
 
-* ``shuffle`` (default, omitted from the world id): v1's test, unchanged.
-* ``block7``: blocks of 7 consecutive answers (about a week of daily answers).
-* ``block4``, ``block14``: shorter and longer blocks, to show the result does
-  not hinge on the length.
+* ``block`` (**primary**): blocks of 7 answers (about a week) for a record of
+  56 or more, blocks of 4 for a shorter one. The rule depends on the record
+  length only and was fixed on 2026-12-28, before any validation data arrived.
+  56 is eight blocks of 7. Fewer blocks leave too few arrangements: with 29
+  answers and 56 patients, blocks of 7 cannot pass Bonferroni whatever the
+  agreement, while blocks of 4 can.
+* ``shuffle`` (omitted from the world id, so ids from before the axis existed
+  keep their meaning): v1's test, kept as a comparison.
+* ``block7``, ``block4``, ``block14``: one fixed length for everyone, to show
+  the result does not hinge on it.
 
 Blocks are of consecutive *answers*, not calendar days, so a run of missed
 questionnaires sits inside a block. Few blocks means few arrangements: a
@@ -29,13 +35,24 @@ That is a property of the data, not a failure of the test, and
 
 from __future__ import annotations
 
-from typing import Dict, Sequence
+from typing import Dict, Optional, Sequence
 
 import numpy as np
 
 BLOCK_LENGTHS: Dict[str, int] = {"block7": 7, "block4": 4, "block14": 14}
-NULL_SCHEMES = ("shuffle", *BLOCK_LENGTHS)
-DEFAULT_NULL_SCHEME = "shuffle"
+PRIMARY_NULL_SCHEME = "block"
+NULL_SCHEMES = ("shuffle", PRIMARY_NULL_SCHEME, *BLOCK_LENGTHS)
+DEFAULT_NULL_SCHEME = "shuffle"  # the one a world id leaves out, not the primary one
+LONG_RECORD, LONG_BLOCK, SHORT_BLOCK = 56, 7, 4
+
+
+def block_length_for(null_scheme: str, n_answers: int) -> Optional[int]:
+    """Block length a scheme uses for a record of ``n_answers``; ``None`` for the plain shuffle."""
+    if null_scheme == "shuffle":
+        return None
+    if null_scheme == PRIMARY_NULL_SCHEME:
+        return LONG_BLOCK if n_answers >= LONG_RECORD else SHORT_BLOCK
+    return BLOCK_LENGTHS[null_scheme]
 
 
 def block_permutations(time_order: Sequence[int], block_length: int, random_seed: int, perm_indices: Sequence[int]) -> np.ndarray:

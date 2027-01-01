@@ -42,25 +42,32 @@ from .summary import (
     concordant_set, select,
 )
 from .duplicates import DEFAULT_DUPLICATES, DUPLICATE_READINGS
-from .null_schemes import DEFAULT_NULL_SCHEME
-from .worlds import BASELINE, SUMMARY_CSV, WorldSpec, list_worlds, read_world_config, world_dir
+from .null_schemes import DEFAULT_NULL_SCHEME, PRIMARY_NULL_SCHEME
+from .worlds import BASELINE, PRIMARY_WORLD, SUMMARY_CSV, WorldSpec, list_worlds, read_world_config, world_dir
 
 
-def load_world_summaries(world_ids: Optional[Iterable[str]] = None) -> Dict[str, pd.DataFrame]:
-    """``{world_id: summary}`` for every built world of the grid that has a summary.csv.
+def load_world_summaries(world_ids: Optional[Iterable[str]] = None, *, null_scheme: str = PRIMARY_NULL_SCHEME) -> Dict[str, pd.DataFrame]:
+    """``{world_id: summary}`` for every built world of one null scheme's grid that has a summary.csv.
 
-    Worlds with a non-default null scheme answer a different question (is the
-    test itself valid?) and are left out unless named in ``world_ids``; see
-    :func:`null_scheme_comparison`.
+    A grid never mixes null schemes; :func:`null_scheme_comparison` is what
+    sets them side by side.
     """
     out = {}
     if world_ids is None:
-        world_ids = [wid for wid in list_worlds() if WorldSpec.parse(wid).null_scheme == DEFAULT_NULL_SCHEME]
+        world_ids = [wid for wid in list_worlds() if WorldSpec.parse(wid).null_scheme == null_scheme]
     for wid in world_ids:
         p = world_dir(wid) / SUMMARY_CSV
         if p.exists():
             out[wid] = pd.read_csv(p)
     return out
+
+
+def grid_baseline(summaries: Dict[str, pd.DataFrame]) -> str:
+    """The union / case A / artefact world of the null scheme the summaries share."""
+    schemes = {WorldSpec.parse(wid).null_scheme for wid in summaries}
+    if len(schemes) > 1:
+        raise ValueError(f"summaries mix null schemes {sorted(schemes)}; compare them with null_scheme_comparison")
+    return replace(BASELINE, null_scheme=schemes.pop()).world_id if schemes else PRIMARY_WORLD.world_id
 
 
 def _fmt(members: Sequence[int]) -> str:
@@ -72,9 +79,10 @@ def grid(
     *,
     specs: Iterable[SummarySpec] = ALL_SPECS,
     thresholds: Sequence[float] = DEFAULT_THRESHOLDS,
-    baseline: str = BASELINE.world_id,
+    baseline: Optional[str] = None,
 ) -> pd.DataFrame:
     """The full sensitivity grid with exact-set comparison against the baseline world."""
+    baseline = baseline or grid_baseline(summaries)
     if baseline not in summaries:
         raise ValueError(f"baseline world {baseline!r} has no summary among the loaded worlds")
     rows: List[Dict] = []
@@ -153,9 +161,11 @@ def world_stability(
     *,
     spec: SummarySpec = PRIMARY,
     threshold: float = DEFAULT_THRESHOLD,
-    baseline: str = BASELINE.world_id,
+    baseline: Optional[str] = None,
 ) -> pd.DataFrame:
     """Item 16 marginal: the set under every world at one spec and threshold; B collapsed to k-of-n."""
+    baseline = baseline or grid_baseline(summaries)
+    null_scheme = WorldSpec.parse(baseline).null_scheme
     g = grid(summaries, specs=[spec], thresholds=[threshold], baseline=baseline)
     non_b = g[g.absence_case != "B"][["world_id", "span", "absence_case", "duplicates", "n_concordant", "concordant", "n_assessed", "changed", "joiners", "leavers"]].copy()
     non_b["imputations"] = ""
@@ -167,7 +177,8 @@ def world_stability(
         always = bs[bs.n_concordant == n]["patient_id"].tolist()
         ever = bs[bs.n_concordant > 0]["patient_id"].tolist()
         b_rows.append({
-            "world_id": f"span={span}__case=B" + ("" if dup == DEFAULT_DUPLICATES else f"__dup={dup}"),
+            "world_id": f"span={span}__case=B" + ("" if dup == DEFAULT_DUPLICATES else f"__dup={dup}")
+                        + ("" if null_scheme == DEFAULT_NULL_SCHEME else f"__null={null_scheme}"),
             "span": span, "absence_case": "B",
             "duplicates": dup,
             "n_concordant": len(always), "concordant": _fmt(sorted(always)),
@@ -264,7 +275,7 @@ def worlds_to_rerun(
     *,
     spec: SummarySpec = PRIMARY,
     threshold: float = DEFAULT_THRESHOLD,
-    baseline: str = BASELINE.world_id,
+    baseline: Optional[str] = None,
 ) -> Dict[str, List[str]]:
     """Item 18: exact-set comparison with the baseline at the primary spec and threshold.
 

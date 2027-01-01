@@ -31,7 +31,7 @@ import warnings
 from aamos_concordance.summary import PRIMARY, V1_SPEC, SummarySpec, select
 from aamos_concordance.summary import assessed_patients as _assessed_from_summary
 from aamos_concordance.worlds import (
-    BASELINE,
+    PRIMARY_WORLD,
     SUMMARY_CSV,
     WorldSpec,
     as_world,
@@ -65,11 +65,15 @@ _GROUP_META = {
     },
 }
 
-ACTIVE_WORLD: WorldSpec = BASELINE
+ACTIVE_WORLD: WorldSpec = PRIMARY_WORLD
 ACTIVE_SPEC: SummarySpec = PRIMARY  # config_set/correlation_type actually in use; measure varies per group
 GROUPS: dict = {}
 # Patients with a valid observed statistic and a null distribution in the active world (15 in v1)
 ASSESSED_PATIENTS: list = []
+# Those of them with too few answers to reach significance whatever their agreement (block-permutation
+# worlds only; empty under the plain shuffle). They are neither concordant nor discordant, so
+# get_remaining_patients() leaves them out of the comparison group.
+NOT_ASSESSABLE_PATIENTS: list = []
 
 
 def _resolve_spec(sets: dict, world: WorldSpec, spec: Optional[SummarySpec]) -> SummarySpec:
@@ -92,7 +96,7 @@ def _resolve_spec(sets: dict, world: WorldSpec, spec: Optional[SummarySpec]) -> 
     )
 
 
-def _load_world_groups(world: WorldSpec, spec: Optional[SummarySpec]) -> tuple[dict, list, SummarySpec]:
+def _load_world_groups(world: WorldSpec, spec: Optional[SummarySpec]) -> tuple[dict, list, list, SummarySpec]:
     sets = load_concordant_sets().get(world.world_id)
     if sets is None:
         raise RuntimeError(
@@ -112,12 +116,14 @@ def _load_world_groups(world: WorldSpec, spec: Optional[SummarySpec]) -> tuple[d
             "world": world.world_id,
         }
     summary_path = world_dir(world) / SUMMARY_CSV
-    assessed = []
+    assessed, not_assessable = [], []
     if summary_path.exists():
         summary = pd.read_csv(summary_path)
         in_spec = select(summary, used)  # an exclusion spec assesses fewer patients
         assessed = _assessed_from_summary(in_spec if not in_spec.empty else summary)
-    return groups, assessed, used
+        if "assessable" in in_spec.columns:
+            not_assessable = sorted(int(p) for p in in_spec.loc[~in_spec["assessable"].astype(bool), "patient_id"])
+    return groups, assessed, not_assessable, used
 
 
 def set_active_world(world: "WorldSpec | str | None" = None, summary: "SummarySpec | str | None" = None) -> WorldSpec:
@@ -136,16 +142,17 @@ def set_active_world(world: "WorldSpec | str | None" = None, summary: "SummarySp
         else:
             parts = summary.split("/")
             spec = SummarySpec.parse("/".join([*parts[:2], "mean", *parts[2:]]))
-    groups, assessed, used = _load_world_groups(w, spec)
+    groups, assessed, not_assessable, used = _load_world_groups(w, spec)
     GROUPS.clear()
     GROUPS.update(groups)
     ASSESSED_PATIENTS[:] = assessed
+    NOT_ASSESSABLE_PATIENTS[:] = not_assessable
     ACTIVE_WORLD = w
     ACTIVE_SPEC = used
     return w
 
 
-set_active_world(BASELINE)
+set_active_world(PRIMARY_WORLD)
 
 
 def get_group_config(group_name: str) -> dict:
@@ -157,9 +164,9 @@ def get_group_config(group_name: str) -> dict:
 
 
 def get_remaining_patients(group_name: str) -> list:
-    """Get the remaining assessed patients (those NOT in the concordant group)."""
-    concordant = set(get_group_config(group_name)["patients"])
-    return [p for p in ASSESSED_PATIENTS if p not in concordant]
+    """Patients tested and not found concordant: the assessed ones outside the group, minus NOT_ASSESSABLE_PATIENTS."""
+    leave_out = set(get_group_config(group_name)["patients"]) | set(NOT_ASSESSABLE_PATIENTS)
+    return [p for p in ASSESSED_PATIENTS if p not in leave_out]
 
 
 def get_output_dir(group_name: str, analysis_type: str, world: "WorldSpec | str | None" = None) -> Path:
@@ -170,8 +177,8 @@ def get_output_dir(group_name: str, analysis_type: str, world: "WorldSpec | str 
 def add_world_argument(parser) -> None:
     """Add the standard ``--world`` and ``--summary`` options to an argparse parser."""
     parser.add_argument(
-        "--world", default=str(BASELINE),
-        help="world id whose concordant sets and output folder to use (default: baseline span=union__case=A)",
+        "--world", default=str(PRIMARY_WORLD),
+        help=f"world id whose concordant sets and output folder to use (default: the main analysis, {PRIMARY_WORLD})",
     )
     parser.add_argument(
         "--summary", default=None,
@@ -203,5 +210,6 @@ def record_run_provenance(output_dir: Path, *, group_name: str, script: str, con
         "group": group_name,
         "group_patients": get_group_config(group_name)["patients"],
         "assessed_patients": list(ASSESSED_PATIENTS),
+        "not_assessable_patients": list(NOT_ASSESSABLE_PATIENTS),
     }
     return write_sidecar(output_dir / "RUN", config=config, data=data, extra=extra)

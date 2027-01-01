@@ -1,0 +1,138 @@
+{
+  "absence_case": "B",
+  "build_version": 2,
+  "built_by": "build_world.py",
+  "definitions": {
+    "closed_chunk_end": true,
+    "self_report_top_code": 12
+  },
+  "duplicates": "anchor30",
+  "imputation": 8,
+  "null_engine": "vectorised",
+  "null_modes": {
+    "113": {
+      "attainable_p": 9.999000099990002e-05,
+      "block_length": 7,
+      "mode": "sampled",
+      "n_permutations": 10000,
+      "n_rows": 158,
+      "seed": 42
+    },
+    "190": {
+      "attainable_p": 0.0031996800319968005,
+      "block_length": 4,
+      "mode": "sampled",
+      "n_permutations": 10000,
+      "n_rows": 19,
+      "seed": 42
+    },
+    "294": {
+      "attainable_p": 9.999000099990002e-05,
+      "block_length": 7,
+      "mode": "sampled",
+      "n_permutations": 10000,
+      "n_rows": 173,
+      "seed": 42
+    },
+    "328": {
+      "attainable_p": 0.023397660233976603,
+      "block_length": 4,
+      "mode": "sampled",
+      "n_permutations": 10000,
+      "n_rows": 17,
+      "seed": 42
+    },
+    "343": {
+      "attainable_p": 9.999000099990002e-05,
+      "block_length": 7,
+      "mode": "sampled",
+      "n_permutations": 10000,
+      "n_rows": 93,
+      "seed": 42
+    },
+    "398": {
+      "attainable_p": 0.0046995300469953,
+      "block_length": 4,
+      "mode": "sampled",
+      "n_permutations": 10000,
+      "n_rows": 25,
+      "seed": 42
+    },
+    "447": {
+      "attainable_p": 9.999000099990002e-05,
+      "block_length": 7,
+      "mode": "sampled",
+      "n_permutations": 10000,
+      "n_rows": 89,
+      "seed": 42
+    },
+    "454": {
+      "attainable_p": 0.507949205079492,
+      "block_length": 4,
+      "mode": "sampled",
+      "n_permutations": 10000,
+      "n_rows": 2,
+      "seed": 42
+    },
+    "473": {
+      "attainable_p": 9.999000099990002e-05,
+      "block_length": 7,
+      "mode": "sampled",
+      "n_permutations": 10000,
+      "n_rows": 69,
+      "seed": 42
+    },
+    "514": {
+      "attainable_p": 9.999000099990002e-05,
+      "block_length": 4,
+      "mode": "sampled",
+      "n_permutations": 10000,
+      "n_rows": 36,
+      "seed": 42
+    },
+    "625": {
+      "attainable_p": 0.0105989401059894,
+      "block_length": 4,
+      "mode": "sampled",
+      "n_permutations": 10000,
+      "n_rows": 16,
+      "seed": 42
+    },
+    "701": {
+      "attainable_p": 9.999000099990002e-05,
+      "block_length": 4,
+      "mode": "sampled",
+      "n_permutations": 10000,
+      "n_rows": 30,
+      "seed": 42
+    },
+    "702": {
+      "attainable_p": 9.999000099990002e-05,
+      "block_length": 7,
+      "mode": "sampled",
+      "n_permutations": 10000,
+      "n_rows": 120,
+      "seed": 42
+    },
+    "917": {
+      "attainable_p": 0.05729427057294271,
+      "block_length": 4,
+      "mode": "sampled",
+      "n_permutations": 10000,
+      "n_rows": 9,
+      "seed": 42
+    },
+    "939": {
+      "attainable_p": 9.999000099990002e-05,
+      "block_length": 7,
+      "mode": "sampled",
+      "n_permutations": 10000,
+      "n_rows": 158,
+      "seed": 42
+    }
+  },
+  "null_scheme": "block",
+  "null_source": "results/v2/worlds/span=D__case=B__k=08__dup=anchor30__null=block/null.parquet",
+  "span": "D",
+  "world_id": "span=D__case=B__k=08__dup=anchor30__null=block"
+}

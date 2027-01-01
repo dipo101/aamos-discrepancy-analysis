@@ -390,7 +390,7 @@ def main():
 
     groups = {
         'Overall (n=22)': ALL_PATIENTS,
-        'Assessed (n=15)': ASSESSED_PATIENTS,
+        f'Analysed (n={len(ASSESSED_PATIENTS)})': ASSESSED_PATIENTS,
         f'{group_label} (n={n_conc})': concordant_patients,
         f'Remaining (n={n_rem})': remaining_patients
     }

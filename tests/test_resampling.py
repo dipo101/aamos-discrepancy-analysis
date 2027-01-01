@@ -118,7 +118,7 @@ def test_committed_baseline_carries_risk_columns():
 
 
 def test_committed_worlds_risk_profile():
-    """Across all worlds and specs every sequential stop agrees with the full sample, and concordance calls
+    """Plain-shuffle grid. Across all worlds and specs every sequential stop agrees with the full sample, and concordance calls
     under the primary spec do not depend on Monte Carlo error: wherever the observed Z clears the threshold
     (so significance decides), the resampling risk is negligible. The one known exception is 702 under case C
     with a 60 s window reading, where p_bonf sits at 0.026-0.049 on 10,000 draws; it is pinned so that any
@@ -126,7 +126,7 @@ def test_committed_worlds_risk_profile():
     from aamos_concordance.sensitivity import load_world_summaries
     from aamos_concordance.summary import DEFAULT_THRESHOLD, PRIMARY, select
     n_risky = 0
-    for wid, s in load_world_summaries().items():
+    for wid, s in load_world_summaries(null_scheme="shuffle").items():
         sampled = s[~s["null_is_exact"].astype(bool)]
         stopped = sampled[sampled["sequential_stopped"].astype(bool)]
         assert stopped["sequential_matches_full"].astype(bool).all(), wid

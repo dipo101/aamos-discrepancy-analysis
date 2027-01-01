@@ -11,6 +11,7 @@ from aamos_concordance import worlds
 from aamos_concordance.sensitivity import (
     case_b_stability,
     grid,
+    grid_baseline,
     load_world_summaries,
     spec_stability,
     threshold_curve,
@@ -104,18 +105,36 @@ def test_load_world_summaries_reads_built_worlds(tmp_path, monkeypatch):
         _summary([(1, 0.9, True)]).to_csv(d / "summary.csv", index=False)
         worlds.register_world(wid)
     worlds.register_world("span=Q__case=A")  # registered but no summary yet
-    loaded = load_world_summaries()
-    assert set(loaded) == {"span=union__case=A", "span=D__case=A"}
+    main = "span=union__case=A__null=block"
+    _summary([(1, 0.9, True)]).to_csv(worlds.world_dir(main, create=True) / "summary.csv", index=False)
+    worlds.register_world(main)
+    assert set(load_world_summaries(null_scheme="shuffle")) == {"span=union__case=A", "span=D__case=A"}
+    assert set(load_world_summaries()) == {main}  # the main analysis by default, never a mixture
+
+
+def test_grid_baseline_follows_the_null_scheme(toy_worlds):
+    assert grid_baseline(toy_worlds) == "span=union__case=A"
+    block = {f"{wid}__null=block": s for wid, s in toy_worlds.items()}
+    assert grid_baseline(block) == "span=union__case=A__null=block" == worlds.PRIMARY_WORLD.world_id
+    a, b = world_stability(toy_worlds), world_stability(block)
+    assert b["world_id"].tolist() == [f"{w}__null=block" for w in a["world_id"]]
+    pd.testing.assert_frame_equal(a.drop(columns="world_id"), b.drop(columns="world_id"))
+    with pytest.raises(ValueError, match="mix null schemes"):
+        grid({**toy_worlds, **block})
 
 
 # --------------------------------------------------------------------------
-# Committed grid over the real worlds
+# Committed comparison grid: v1's plain shuffle over the real worlds (sensitivity/shuffle/)
 # --------------------------------------------------------------------------
+
+SHUFFLE = worlds.V2_DIR / "sensitivity" / "shuffle"
+
 
 def test_committed_grid_matches_recomputation():
-    sens = worlds.V2_DIR / "sensitivity"
+    sens = SHUFFLE
     committed = pd.read_csv(sens / "grid.csv", keep_default_na=False)
-    fresh = grid(load_world_summaries())
+    summaries = load_world_summaries(null_scheme="shuffle")
+    fresh = grid(summaries)
     fresh["imputation"] = fresh["imputation"].astype(str)
     fresh["threshold"] = fresh["threshold"].astype(float)
     committed["threshold"] = committed["threshold"].astype(float)
@@ -123,7 +142,7 @@ def test_committed_grid_matches_recomputation():
     fresh["changed"] = fresh["changed"].astype(bool)
     pd.testing.assert_frame_equal(committed, fresh, check_dtype=False)
     listing = json.loads((sens / "worlds_to_rerun.json").read_text())
-    fresh = worlds_to_rerun(load_world_summaries())
+    fresh = worlds_to_rerun(summaries)
     assert {k: listing[k] for k in fresh} == fresh
     assert BASELINE.world_id not in listing["rerun"]
     # A worlds that lose 917 (other spans, real/resolution readings) and every C world, whose set always differs
@@ -157,7 +176,7 @@ def test_committed_grid_matches_recomputation():
 
 
 def test_committed_world_stability_headline():
-    ws = pd.read_csv(worlds.V2_DIR / "sensitivity" / "world_stability.csv", keep_default_na=False).set_index("world_id")
+    ws = pd.read_csv(SHUFFLE / "world_stability.csv", keep_default_na=False).set_index("world_id")
     assert len(ws) == 84  # 7 duplicate readings x 4 spans x (A, B collapsed, C)
     assert ws.loc["span=union__case=A", "concordant"] == "190 702 917"
     assert ws.loc["span=D__case=A", "changed"] == False
@@ -174,13 +193,13 @@ def test_committed_world_stability_headline():
                 assert ws.loc[f"span={span}__case=B{suffix}", "n_concordant"] == 0
     assert ws.loc["span=union__case=B", "imputations"] == "398:5/10; 702:5/10"
     assert ws.loc["span=union__case=B__dup=anchor60", "concordant"] == "398 702"
-    cb = pd.read_csv(worlds.V2_DIR / "sensitivity" / "case_b_stability.csv")
+    cb = pd.read_csv(SHUFFLE / "case_b_stability.csv")
     core = cb[cb.patient_id.isin([294, 473, 702])]
     assert (core["n_significant"] == 10).all()  # B moves the threshold, not significance
 
 
 def test_committed_spec_stability_headline():
-    ss = pd.read_csv(worlds.V2_DIR / "sensitivity" / "spec_stability.csv", keep_default_na=False)
+    ss = pd.read_csv(SHUFFLE / "spec_stability.csv", keep_default_na=False)
     base = ss[ss.world_id == "span=union__case=A"].set_index("spec")["concordant"].to_dict()
     assert base == {
         "effective/spearman/mean": "190 702 917",

@@ -15,9 +15,12 @@ sensitivity analysis varies around the fixed 132-configuration multiverse:
                     ``real``, ``resolution``, or a 30/60 s anchored/chained window
                     (see :mod:`aamos_concordance.duplicates`);
 * ``null_scheme``   how the null rearranges the self-reports: ``shuffle`` (v1;
-                    default, omitted from the world id) or time-ordered blocks
-                    (see :mod:`aamos_concordance.null_schemes`). It changes
-                    p-values only, never an observed statistic.
+                    omitted from the world id) or time-ordered blocks, of which
+                    ``block`` is the primary (see
+                    :mod:`aamos_concordance.null_schemes`). It changes p-values
+                    only, never an observed statistic.
+
+:data:`PRIMARY_WORLD` (``span=union__case=A__null=block``) is the main analysis.
 
 The baseline world ``span=union__case=A`` is the published v1 analysis and must
 reproduce it exactly (``tests/test_regression_v1.py``). v1 trimmed nothing,
@@ -61,7 +64,7 @@ from pathlib import Path
 from typing import Dict, Iterable, Iterator, List, Optional
 
 from .duplicates import DEFAULT_DUPLICATES, DUPLICATE_READINGS
-from .null_schemes import DEFAULT_NULL_SCHEME, NULL_SCHEMES
+from .null_schemes import DEFAULT_NULL_SCHEME, NULL_SCHEMES, PRIMARY_NULL_SCHEME
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RESULTS_ROOT = REPO_ROOT / "results"
@@ -140,21 +143,23 @@ class WorldSpec:
         return self.world_id
 
 
-BASELINE = WorldSpec()
+BASELINE = WorldSpec()  # v1's choices, plain shuffle; the reference for v1 comparisons and the cloud scripts
+PRIMARY_WORLD = WorldSpec(null_scheme=PRIMARY_NULL_SCHEME)  # the main analysis: the same data, block-permutation test
 N_IMPUTATIONS = 10
 
 
-def all_world_specs(n_imputations: int = N_IMPUTATIONS, duplicates: Iterable[str] = DUPLICATE_READINGS) -> List[WorldSpec]:
-    """Every world of the grid: span x case (x imputation for B) x duplicate reading, baseline first.
+def all_world_specs(n_imputations: int = N_IMPUTATIONS, duplicates: Iterable[str] = DUPLICATE_READINGS,
+                    null_scheme: str = PRIMARY_NULL_SCHEME) -> List[WorldSpec]:
+    """Every world of the grid: span x case (x imputation for B) x duplicate reading, the main analysis first.
 
-    Worlds with a non-default null scheme are not part of the grid; see :func:`null_scheme_world_specs`.
+    One grid per ``null_scheme``; the fixed-length checks are in :func:`null_scheme_world_specs`.
     """
     out = []
     for dup in duplicates:
         for span in ("union", "Q", "D", "intersection"):
             for case in ABSENCE_CASES:
                 ks = range(n_imputations) if case == "B" else [None]
-                out.extend(WorldSpec(span, case, k, dup) for k in ks)
+                out.extend(WorldSpec(span, case, k, dup, null_scheme) for k in ks)
     return out
 
 
