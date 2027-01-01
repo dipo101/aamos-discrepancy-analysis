@@ -9,7 +9,8 @@
 
 Files are read from data/<name>/ (AAMOS-00: data/raw/) unless --data-dir is
 given. Results go to results/datasets/<name>/: people.csv (one row per person)
-and summary.csv; a sensitivity check gets its own subfolder. Both folders are git-ignored because data agreements may not
+and summary.csv, plus comparison.csv (difference in the share concordant)
+when a study has a primary group and others; a sensitivity check gets its own subfolder. Both folders are git-ignored because data agreements may not
 allow person-level results to be published.
 """
 
@@ -25,7 +26,7 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from aamos_concordance import write_sidecar  # noqa: E402
 from aamos_concordance.data import sha256_of  # noqa: E402
-from aamos_concordance.dataset_run import SCORES, describe, permutations_needed, run_dataset  # noqa: E402
+from aamos_concordance.dataset_run import SCORES, compare_groups, describe, permutations_needed, run_dataset  # noqa: E402
 from aamos_concordance.datasets import DatasetError, load_dataset, read_settings  # noqa: E402
 from aamos_concordance.worlds import PRIMARY_WORLD, as_world  # noqa: E402
 
@@ -72,10 +73,16 @@ def main(argv=None) -> int:
     summary = describe(result)
     config = {"dataset": s.name, "world": world if s.kind == "events" else None, "score": SCORES[args.score].key, "n_perm": args.n_perm, "notes": ds.notes}
     data = {"data_dir": str(directory), "sha256": {f: sha256_of(directory / f) for f in {s.report.file, s.device.file}}}
-    for name, frame in (("people.csv", result), ("summary.csv", summary)):
+    tables = {"people.csv": result, "summary.csv": summary}
+    if s.primary_group is not None and len(summary) > 1:
+        tables["comparison.csv"] = compare_groups(summary, s.primary_group)
+    for name, frame in tables.items():
         frame.to_csv(out / name, index=False)
         write_sidecar(out / name, config=config, data=data, extra={"script": "run_dataset.py"})
-    print(f"\n{summary.round(3).to_string(index=False)}\n\nWrote {out}/ in {time.time() - t0:.0f}s")
+    for name, frame in tables.items():
+        if name != "people.csv":
+            print(f"\n{frame.round(3).to_string(index=False)}")
+    print(f"\nWrote {out}/ in {time.time() - t0:.0f}s")
     return 0
 
 

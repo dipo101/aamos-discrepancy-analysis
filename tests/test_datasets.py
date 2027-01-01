@@ -9,7 +9,7 @@ import pandas as pd
 import pytest
 
 from aamos_concordance import pipeline, summary as summary_module
-from aamos_concordance.dataset_run import CONCORDANT, NOT_ASSESSABLE, NOT_CONCORDANT, SCORES, describe, permutations_needed, run_dataset
+from aamos_concordance.dataset_run import CONCORDANT, NOT_ASSESSABLE, NOT_CONCORDANT, SCORES, compare_groups, describe, permutations_needed, run_dataset
 from aamos_concordance.datasets import SETTINGS_DIR, Columns, DatasetError, DatasetSettings, load_dataset, read_settings
 from aamos_concordance.definitions import CURRENT
 from aamos_concordance.summary import MEAN_SPEC, PRIMARY, WIDE_SPEC, select
@@ -241,3 +241,20 @@ def test_templates_refuse_to_run_until_filled_in(tmp_path):
     assert {p.stem for p in SETTINGS_DIR.glob("*.toml")} == {"aamos00", "ipredict", "insomnia", "pmdata"}
     with pytest.raises(DatasetError, match="available"):
         read_settings("nope")
+
+
+@pytest.mark.parametrize("k1, n1, k0, n0, expected", [
+    (56, 70, 48, 80, (0.2000, 0.0524, 0.3339)),     # Newcombe (1998), Table II, method 10, examples a, c and h
+    (6, 7, 2, 7, (0.5714, 0.0582, 0.8062)),
+    (10, 10, 0, 10, (1.0, 0.6075, 1.0)),
+])
+def test_difference_between_groups_matches_the_published_examples(k1, n1, k0, n0, expected):
+    table = pd.DataFrame({"group": ["control", "feedback"], "assessable": [n0, n1], "concordant": [k0, k1]})
+    r = compare_groups(table, "control").iloc[0]
+    assert (r.group, r.compared_with) == ("feedback", "control")
+    np.testing.assert_allclose(r[["difference", "low", "high"]].astype(float), expected, atol=6e-5)
+
+
+def test_difference_is_blank_when_a_group_has_nobody_to_assess():
+    table = pd.DataFrame({"group": ["control", "feedback"], "assessable": [0, 5], "concordant": [0, 3]})
+    assert compare_groups(table, "control")[["difference", "low", "high"]].isna().all(axis=None)

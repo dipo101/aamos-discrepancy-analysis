@@ -8,14 +8,14 @@ unit = "hours"
 primary_group = "FILL IN: label of the control arm"
 # No night is dropped for being long or short, as for the inhaler counts in AAMOS-00.
 # The Fitbit is put into the diary's own categories. If the diary offers fixed answers, use those. If hours are typed
-# freely there are none, so these two are ours: half hours and whole hours.
+# freely or worked out there are none, so these two are ours: half hours and whole hours.
 round_to = [0.5, 1]
 
 [report]
 file = "FILL IN"
 person = "FILL IN"
 day = "FILL IN: study day or date of the night"
-value = "FILL IN: diary total sleep time"
+value = "FILL IN: diary total sleep time, the one the trial's authors compared with the Fitbit (asked or worked out)"
 group = "FILL IN: trial arm"
 # scale = 0.016666666666666666   # if the diary is in minutes
 
