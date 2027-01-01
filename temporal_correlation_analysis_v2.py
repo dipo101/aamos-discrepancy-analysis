@@ -31,7 +31,7 @@ from config import GROUPS, GROUP_NAMES, ASSESSED_PATIENTS, get_group_config, get
 DATA_DIR = Path(__file__).parent
 
 # Analysis parameters
-WINDOW_SIZE = 30  # days
+WINDOW_SIZE = 30  # consecutive answers (about a month for someone who answers daily)
 
 # =============================================================================
 # DATA LOADING
@@ -92,6 +92,9 @@ def calculate_rolling_correlation(
     """
     Calculate rolling Spearman correlation for a single user.
     
+    A window where the inhaler count or the answer never changes has no correlation. It is returned as NaN, not 0:
+    0 would say the two did not match, when in fact it cannot be told.
+
     Returns:
         Tuple of (dates, correlations, fisher_z_values, p_values, sample_sizes)
     """
@@ -108,19 +111,11 @@ def calculate_rolling_correlation(
         n = len(window)
         
         if n >= 5:  # Minimum samples for correlation
-            try:
-                corr, p = stats.spearmanr(
-                    window['inhaler_usage'], 
-                    window['daily_relief_inhaler']
-                )
-                if np.isnan(corr):
-                    corr = 0
-                    p = 1
-                fisher_z = fisher_z_transform(corr)
-            except:
-                corr = 0
-                p = 1
-                fisher_z = 0
+            corr, p = stats.spearmanr(
+                window['inhaler_usage'], 
+                window['daily_relief_inhaler']
+            )
+            fisher_z = fisher_z_transform(corr)  # NaN stays NaN
         else:
             corr = np.nan
             p = np.nan
@@ -171,6 +166,8 @@ def compute_weighted_group_summary(rolling_df: pd.DataFrame) -> pd.DataFrame:
     """
     Compute weighted mean Fisher's Z per date, with proper weighting by (n-3).
     
+    A date where nobody has a score keeps a row of NaN, so the plotted line breaks there.
+
     Returns DataFrame with columns: date, weighted_mean_z, weighted_mean_r, se_z, ci_lower_r, ci_upper_r
     """
     results = []
@@ -183,6 +180,7 @@ def compute_weighted_group_summary(rolling_df: pd.DataFrame) -> pd.DataFrame:
         day_data = day_data[np.isfinite(day_data['fisher_z'])].copy()
         
         if len(day_data) == 0:
+            results.append({'date': date, 'n_patients': 0})
             continue
         
         # Weights = n - 3 (inverse variance weighting)
@@ -228,9 +226,9 @@ def plot_group_comparison(
     optimal_summary: pd.DataFrame,
     remaining_summary: pd.DataFrame,
     save_path: Path,
-    group_label: str = "Concordant",
-    n_concordant: int = 3,
-    n_remaining: int = 12
+    group_label: str,
+    n_concordant: int,
+    n_remaining: int,
 ):
     """
     Plot group comparison (Part a) - for main text.
@@ -265,7 +263,7 @@ def plot_group_comparison(
     
     ax.set_xlabel('Days in Study', fontsize=12)
     ax.set_ylabel('Fisher Z-transformed Spearman Correlation', fontsize=12)
-    ax.set_title('Temporal Correlation Analysis: 30-Day Rolling Spearman Correlation\n(Weighted by sample size, 95% CI)', fontsize=13)
+    ax.set_title(f'Temporal Correlation Analysis: Rolling Spearman Correlation over {WINDOW_SIZE} Answers\n(Weighted by sample size, 95% CI)', fontsize=13)
     ax.legend(loc='upper right', fontsize=9)
     
     # Dynamic y-axis limits based on data
@@ -350,7 +348,8 @@ def plot_individual_optimal_users(
     for ax in axes:
         ax.set_ylim(y_min, y_max)
     
-    fig.suptitle('Individual Concordant Users vs Remaining Group (Fisher Z)', fontsize=14, y=1.02)
+    fig.suptitle('Individual Concordant Users vs Remaining Group (Fisher Z)\n'
+                 'Gaps: inhaler use or answers did not change over the window, so there is no score', fontsize=13, y=1.05)
     plt.tight_layout()
     plt.savefig(save_path, dpi=300, bbox_inches='tight')
     plt.close()
@@ -394,13 +393,15 @@ def main():
     print(f"Loaded {len(df)} observations from {df['user_key'].nunique()} patients")
     
     # Calculate rolling correlations
-    print(f"\nCalculating {WINDOW_SIZE}-day rolling correlations...")
+    print(f"\nCalculating rolling correlations over {WINDOW_SIZE} answers...")
     
     concordant_rolling = get_group_rolling_correlations(df, CONCORDANT_PATIENTS, WINDOW_SIZE)
     remaining_rolling = get_group_rolling_correlations(df, REMAINING_PATIENTS, WINDOW_SIZE)
 
     print(f"{group_label} group: {len(concordant_rolling)} data points")
     print(f"Remaining group: {len(remaining_rolling)} data points")
+    for label, rolling in ((group_label, concordant_rolling), ("Remaining", remaining_rolling)):
+        print(f"{label}: {int(rolling['fisher_z'].isna().sum())} windows have no score (inhaler use or answers did not change)")
 
     print("\nComputing weighted group summaries...")
     concordant_summary = compute_weighted_group_summary(concordant_rolling)
@@ -414,7 +415,10 @@ def main():
     plot_group_comparison(
         concordant_summary,
         remaining_summary,
-        OUTPUT_DIR / "temporal_correlation_group_comparison.png"
+        OUTPUT_DIR / "temporal_correlation_group_comparison.png",
+        group_label=group_label,
+        n_concordant=concordant_rolling['user_key'].nunique(),
+        n_remaining=remaining_rolling['user_key'].nunique(),
     )
 
     plot_individual_optimal_users(
