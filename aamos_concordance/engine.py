@@ -477,12 +477,30 @@ def run_patient_blocks(
 ) -> Tuple[pd.DataFrame, float]:
     """Like :func:`run_patient_sampled` under a block permutation null. Returns (table, attainable p)."""
     tables = precompute_patient(patient_id, questionnaire_df, inhaler_df, param_combinations, world=world)
-    order = np.lexsort((pd.to_timedelta(questionnaire_df["time"].astype(str)).to_numpy(), questionnaire_df["date"].to_numpy()))
-    idx = list(range(perm_start, perm_end))
+    order = chronological_order(questionnaire_df)
+    parts, floor = [], None
+    for part, floor in iter_block_null(tables, order, questionnaire_df["daily_relief_inhaler"].to_numpy(dtype=float),
+                                       range(perm_start, perm_end), random_seed, block_length, chunk=chunk):
+        parts.append(part)
+    return pd.concat(parts, ignore_index=True), floor
+
+
+def chronological_order(questionnaire_df: pd.DataFrame) -> np.ndarray:
+    """Row positions sorted by day, then time of day."""
+    return np.lexsort((pd.to_timedelta(questionnaire_df["time"].astype(str)).to_numpy(), questionnaire_df["date"].to_numpy()))
+
+
+def iter_block_null(tables: PatientTables, order: np.ndarray, values: np.ndarray, perm_indices: Sequence[int],
+                    random_seed: int, block_length: int, *, config_indices: Optional[Sequence[int]] = None, chunk: int = 2000):
+    """Yield ``(per-config table, attainable p)`` for a block null, one chunk of permutations at a time.
+
+    The attainable p is that of the whole set of permutations, repeated with every chunk.
+    """
+    idx = list(perm_indices)
     P = block_permutations(order, block_length, random_seed, idx)
-    parts = [run_patient(tables, P[i:i + chunk], idx[i:i + chunk]) for i in range(0, len(idx), chunk)]
-    table = pd.concat(parts, ignore_index=True)
-    return table, attainable_p(questionnaire_df["daily_relief_inhaler"].to_numpy(dtype=float), P)
+    floor = attainable_p(values, P)
+    for i in range(0, len(idx), chunk):
+        yield run_patient(tables, P[i:i + chunk], idx[i:i + chunk], config_indices), floor
 
 
 def run_patient_exact(

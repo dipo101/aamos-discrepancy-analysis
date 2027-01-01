@@ -1,0 +1,26 @@
+# AAMOS-00: relief inhaler puffs, smart inhaler against the daily questionnaire. The development dataset.
+name = "aamos00"
+kind = "events"
+description = "Asthma: relief inhaler puffs in the past 24 hours"
+unit = "puffs"
+# the 15 people with enough data for the published analysis
+people = [113, 190, 294, 328, 343, 398, 447, 454, 473, 514, 625, 701, 702, 917, 939]
+# answers are bands stored as their lower bound (0, 1, 3, 5, 9, 12); 12 means "12 or more"
+top_answer = 12
+
+[report]
+file = "anonym_aamos00_dailyquestionnaire_dt.csv"
+person = "user_key"
+day = "date"
+time = "time"
+value = "daily_relief_inhaler"
+
+[device]
+file = "anonym_aamos00_smartinhaler_dt.csv"
+person = "user_key"
+day = "date"
+time = "time"
+name = "name"
+
+[exclusions]
+fostair = [514, 917, 939]   # maintenance and reliever therapy: the device logs maintenance puffs too

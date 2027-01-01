@@ -1,0 +1,27 @@
+# iPREDICT (AstraZeneca), requested 2026-12-28. TEMPLATE: every "FILL IN" waits for the data dictionary.
+name = "ipredict"
+kind = "events"
+description = "Asthma: rescue inhaler use in the past 24 hours"
+unit = "puffs"
+# top_answer = 12          # only if the highest answer means "this many or more"
+
+[report]
+file = "FILL IN"
+person = "FILL IN"
+datetime = "FILL IN: when the answer was given"
+value = "FILL IN: rescue inhaler answer"
+
+[device]
+file = "FILL IN"
+person = "FILL IN"
+datetime = "FILL IN: time of each actuation"
+name = "FILL IN: which medication the sensor was on"
+
+# Reliever sensors only; Symbicort has its own sensor.
+# [device.keep]
+# medication_column = ["salbutamol", "albuterol"]
+
+# If answers are labels, list all of them with the lower bound of each band:
+# [answer_values]
+# "None" = 0
+# "1-2" = 1
