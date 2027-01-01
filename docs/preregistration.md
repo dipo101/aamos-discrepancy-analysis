@@ -1,6 +1,6 @@
 # Frozen method
 
-> **Status: frozen at tag `v2.0.0`, 1 January 2027.** Not yet registered on OSF; the text for that is in [osf-registration.md](osf-registration.md). The one-page background is in [one-pager.md](one-pager.md).
+> **Status: frozen at tag `v2.0.0`, 1 January 2027** (commit `49e21f6`), before any insomnia or iPREDICT data were received. The public tag is the dated record; the method is not on a registry. The one-page background is in [one-pager.md](one-pager.md).
 
 ## 1. What we already know
 
@@ -130,15 +130,14 @@ found only 24 of 50 accurate people, against 50 of 50 without it.
 
 Only what is needed to read the files: file and column names, units, which sensor is which, and how answer labels map
 to numbers, including codes that stand for a missing answer. These go in the study's settings file, are filled in from the data dictionary, and are committed before the
-test is run. Anything else is reported as a deviation, with the registered result alongside.
+test is run. Anything else is reported as a deviation, with the result under the frozen method alongside.
 
 ## 8. Freezing
 
 - [x] Main score and the four AAMOS-00 users: decided 28 December 2026
 - [x] Sleep categories, and no limit on hours: decided 29 December 2026
 - [x] iPREDICT uses and typed numbers, and which insomnia diary total: decided 1 January 2027, before any of the data arrived
-- [x] Code tagged `v2.0.0`
-- [ ] Register on OSF and write the link here: `__________`
+- [x] Code tagged `v2.0.0` on commit `49e21f6471f0270d909f5a2ca95564d3008180f5`: 1 January 2027. The tag is never moved or deleted.
 
 ## 9. Run
 
