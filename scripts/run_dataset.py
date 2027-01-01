@@ -4,10 +4,12 @@
     python scripts/run_dataset.py insomnia --check             # read the files and report; no testing
     python scripts/run_dataset.py insomnia --workers 5
     python scripts/run_dataset.py ipredict --world span=union__case=C__null=block
+    python scripts/run_dataset.py ipredict --score wide        # sensitivity: two more windows
+    python scripts/run_dataset.py ipredict --score mean        # sensitivity: mean instead of median
 
 Files are read from data/<name>/ (AAMOS-00: data/raw/) unless --data-dir is
 given. Results go to results/datasets/<name>/: people.csv (one row per person)
-and summary.csv. Both folders are git-ignored because data agreements may not
+and summary.csv; a sensitivity check gets its own subfolder. Both folders are git-ignored because data agreements may not
 allow person-level results to be published.
 """
 
@@ -23,7 +25,7 @@ sys.path.insert(0, str(REPO_ROOT))
 
 from aamos_concordance import write_sidecar  # noqa: E402
 from aamos_concordance.data import sha256_of  # noqa: E402
-from aamos_concordance.dataset_run import describe, permutations_needed, run_dataset  # noqa: E402
+from aamos_concordance.dataset_run import SCORES, describe, permutations_needed, run_dataset  # noqa: E402
 from aamos_concordance.datasets import DatasetError, load_dataset, read_settings  # noqa: E402
 from aamos_concordance.worlds import PRIMARY_WORLD, as_world  # noqa: E402
 
@@ -34,6 +36,7 @@ def main(argv=None) -> int:
     parser.add_argument("--data-dir", type=Path, default=None)
     parser.add_argument("--check", action="store_true", help="load and describe the data without running the test")
     parser.add_argument("--world", default=str(PRIMARY_WORLD), help="events datasets: how device events are read")
+    parser.add_argument("--score", choices=tuple(SCORES), default="main", help="main, or a sensitivity check: wide (events only), mean")
     parser.add_argument("--n-perm", type=int, default=None, help="default: 10,000, or 100 per person if that is more")
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--out", type=Path, default=None)
@@ -58,14 +61,16 @@ def main(argv=None) -> int:
         return 0
 
     t0 = time.time()
-    result = run_dataset(ds, world=args.world, n_perm=args.n_perm, workers=args.workers)
+    result = run_dataset(ds, world=args.world, score=args.score, n_perm=args.n_perm, workers=args.workers)
     world = as_world(args.world).world_id
     out = args.out or REPO_ROOT / "results" / "datasets" / s.name
     if s.kind == "events" and world != str(PRIMARY_WORLD):
         out = out / world
+    if args.score != "main":
+        out = out / f"score={args.score}"
     out.mkdir(parents=True, exist_ok=True)
     summary = describe(result)
-    config = {"dataset": s.name, "world": world if s.kind == "events" else None, "n_perm": args.n_perm, "notes": ds.notes}
+    config = {"dataset": s.name, "world": world if s.kind == "events" else None, "score": SCORES[args.score].key, "n_perm": args.n_perm, "notes": ds.notes}
     data = {"data_dir": str(directory), "sha256": {f: sha256_of(directory / f) for f in {s.report.file, s.device.file}}}
     for name, frame in (("people.csv", result), ("summary.csv", summary)):
         frame.to_csv(out / name, index=False)

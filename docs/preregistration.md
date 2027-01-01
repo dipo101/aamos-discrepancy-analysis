@@ -68,8 +68,8 @@ These never replace the main result.
 | Dates limited to the questionnaire period, the device period, or both | Inhaler |
 | Repeated device rows all kept, or puffs within 60 s merged | Inhaler |
 | Cut-off at 0.1, 0.25, 0.75 and 0.9 (from the scores in `people.csv`) | All |
-| Wider windows (adds the last 48 h, and the 24 h ending 24 h before the answer) | Inhaler *(to add to the code)* |
-| Mean instead of median | All *(to add to the code)* |
+| Wider windows (adds the last 48 h, and the 24 h ending 24 h before the answer) | Inhaler |
+| Mean instead of median. It leaves perfect correlations out, because their Fisher Z is infinite; someone with only perfect ones gets no score | All |
 
 We do **not** plan to fill in missing device data with random draws. In a made-up study with complete device data it
 found only 24 of 50 accurate people, against 50 of 50 without it.
@@ -84,8 +84,7 @@ test is run. Anything else is reported as a deviation, with the registered resul
 
 - [ ] Both authors agree the main score and the four AAMOS-00 users
 - [ ] Agree the sleep range and rounding (section 4)
-- [ ] Add the two missing checks to `scripts/run_dataset.py` (section 6)
-- [ ] Merge PRs #31 to #35, tag the commit and write the tag here: `__________`
+- [ ] Merge the open PRs, tag the commit and write the tag here: `__________`
 - [ ] Register on OSF and write the link here: `__________`
 
 ## 9. Run
@@ -93,6 +92,7 @@ test is run. Anything else is reported as a deviation, with the registered resul
 ```bash
 python scripts/run_dataset.py ipredict --check       # reads the files and lists problems; tests nothing
 python scripts/run_dataset.py ipredict --workers 6
+python scripts/run_dataset.py ipredict --workers 6 --score wide    # or --score mean
 ```
 
 A made-up study of 100 people takes under a minute on a laptop.
