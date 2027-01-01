@@ -86,4 +86,5 @@ studies a validation, and we set no pass mark.
   their hours freely there are no set answers, so we use half hours and whole hours.
 - **No night is dropped for being long.** Asthma drops no extreme values either.
 
-Next, we freeze the method and register it on OSF before opening the insomnia or iPREDICT data.
+The method was frozen on 1 January 2027 (tag `v2.0.0`), before we received the insomnia or iPREDICT data. Any later change is
+reported as a deviation.

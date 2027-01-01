@@ -8,7 +8,7 @@ Everything below runs from this repo on a laptop (all 336 worlds in a few hours)
 users and under every reading of duplicate rows. 294 is borderline (0.54 against a cut-off of 0.5).
 
 The October version gave 190, 702 and 917. [One page on what changed](docs/one-pager.md) ·
-[Draft registration of the method for new studies](docs/preregistration.md)
+[Frozen method for new studies](docs/preregistration.md)
 
 > [!IMPORTANT]
 > **Three participants (514, 917, 939) use Fostair, which the protocol lists as a relief inhaler, i.e. they are on
