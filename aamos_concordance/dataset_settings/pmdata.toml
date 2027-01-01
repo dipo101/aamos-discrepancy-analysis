@@ -1,0 +1,23 @@
+# PMData (osf.io/vx4bk): 16 healthy adults, November 2019 to March 2020. An open worked example, not one of the
+# paper's conditions. Fixed on 2026-12-29 from each file on its own, before any report was compared with a Fitbit.
+# People could see their Fitbit before answering, which may raise agreement.
+# scripts/prepare_pmdata.py downloads the files and writes report.csv and device.csv; its docstring has the night rules.
+name = "pmdata"
+kind = "paired"
+description = "PMData: hours slept per night, daily app answer against Fitbit"
+unit = "hours"
+round_to = [1]               # every answer is a whole hour, so the Fitbit is put into the same whole hours
+# Changed on 2026-12-29 after the first run, which also read the values as recorded and to the half hour and dropped
+# anything over 16 hours (there was nothing over 16). Same 12 of 15 people either way.
+
+[report]
+file = "report.csv"
+person = "person"
+day = "day"
+value = "hours"
+
+[device]
+file = "device.csv"
+person = "person"
+day = "day"
+value = "main_sleep_hours"   # sensitivity checks: all_sleep_hours, main_in_bed_hours

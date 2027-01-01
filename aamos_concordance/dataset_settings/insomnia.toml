@@ -6,9 +6,10 @@ description = "Insomnia: total sleep time per night, sleep diary against Fitbit"
 unit = "hours"
 # The control arm's Fitbit sleep was hidden from participants, so it is the primary analysis.
 primary_group = "FILL IN: label of the control arm"
-# PROVISIONAL, to be agreed before the data arrive:
-valid_range = [0, 16]        # anything outside is treated as missing
-round_to = [0, 0.5, 1]       # as recorded, to the half hour, to the hour
+# No night is dropped for being long or short, as for the inhaler counts in AAMOS-00.
+# The Fitbit is put into the diary's own categories. If the diary offers fixed answers, use those. If hours are typed
+# freely there are none, so these two are ours: half hours and whole hours.
+round_to = [0.5, 1]
 
 [report]
 file = "FILL IN"

@@ -1,6 +1,6 @@
-# One page for Kevin: what changed since October, and what we need to agree
+# One page for Kevin: what changed since October
 
-*28 December 2026. Results are from PR #35. The method in full is in [preregistration.md](preregistration.md).*
+*29 December 2026. Results are from PR #35, and PMData from PR #38. The method in full is in [preregistration.md](preregistration.md).*
 
 **The concordant users are now 190, 294, 473 and 702.** You last saw 190, 702 and 917.
 
@@ -16,9 +16,9 @@ The five windows are the last 12, 24 and 36 hours, the 24 hours ending 12 hours 
 
 **917 did not become discordant.** With 9 answers, no result could be significant, so 917 cannot be assessed. The same goes for 328, 398 and 454. The comparison is now 4 concordant against 7 others.
 
-## Does the new score work?
+## How often is the score wrong when we know the answer?
 
-We made up studies of 100 people where we know who is accurate.
+Nobody knows which real people report accurately, so we made up studies of 100 people where we do.
 
 | | Accurate people found | Wrongly called concordant |
 |---|---|---|
@@ -28,6 +28,10 @@ We made up studies of 100 people where we know who is accurate.
 
 It can still miss some: people who counted only the last 12 hours were found 42 % of the time.
 
+**On real sleep data (PMData, open):** 12 of the 15 healthy adults we could assess were concordant between the hours they
+reported and their Fitbit. None of 225 mismatched pairs (one person's answers, another's Fitbit) passed. They could see
+their Fitbit before answering, so agreement may be flattered: this is a worked example, not one of the paper's conditions.
+
 ## How firm are the four?
 
 - **The same four** come out with wider windows, with Pearson, with at least 5 or 20 answers per score, without the Fostair users, and under every reading of duplicate rows.
@@ -36,7 +40,20 @@ It can still miss some: people who counted only the last 12 hours were found 42 
 - **190** drops out when we remove windows with no device record, and when we keep only the dates the device was active, which leaves 19 answers.
 - **294 is borderline**: 0.54 against a cut-off of 0.5. Using the mean instead of the median drops it.
 
-**What we must say in the paper:** both changes were made after seeing the first AAMOS-00 results. That makes AAMOS-00 the development data, and the new studies the real test.
+**Do they just share a slow trend?** Partly. We set each person's answers against someone else's inhaler, and 1 of 140 pairs
+passed: both people used a lot in the first month and then little. So we took slow change out of the real pairs:
+
+| | Main score | Slow change removed |
+|---|---|---|
+| 190 | 0.85 | 0.26 |
+| 294 | 0.54 | 0.46 |
+| 473 | 0.63 | 0.49 |
+| 702 | 0.98 | 0.88 |
+
+A day-to-day match is still there for all four (corrected p = 0.0015), and the false match falls from 0.78 to 0.01. But most of
+190's agreement is that its answers and its inhaler both fell over time, and only 702 stays above 0.5.
+
+**What we must say in the paper:** both changes were made after seeing the first AAMOS-00 results. That makes AAMOS-00 the development data. The new studies will be the first asthma and insomnia data the method was not shaped on.
 
 ## When the method applies
 
@@ -46,10 +63,16 @@ We left it out because a low score there could mean poor reporting, a poor tremo
 
 The conditions are therefore asthma and insomnia. The insomnia and iPREDICT data are requested, not yet received.
 
-## What we need from you
+## What more data can and cannot tell us
 
-1. Are you happy with the new score, and with these four as the main result?
-2. For the sleep study: ignore nights over 16 hours, and compare the values as recorded, to the half hour and to the hour?
-3. Is it right to report the share of concordant people in each new study without setting a pass mark?
+Running the method on more studies shows where it can be used, and how common concordance is in each. It cannot prove that
+the people we call concordant truly report accurately, because no study knows that. We therefore do not call the new
+studies a validation, and we set no pass mark.
 
-Once you agree, we freeze the method and register it on OSF before opening any new data.
+## Decided for the sleep study
+
+- **Categories, as for asthma.** The Fitbit's hours are put into the same categories as the diary answers. If people typed
+  their hours freely there are no set answers, so we use half hours and whole hours.
+- **No night is dropped for being long.** Asthma drops no extreme values either.
+
+Next, we freeze the method and register it on OSF before opening the insomnia or iPREDICT data.
