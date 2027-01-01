@@ -37,7 +37,7 @@ example, not one of the paper's conditions, because these are healthy adults.
 If they could, they might copy them, which would raise agreement.
 
 - **Asthma: possible, but not recorded.** People could have checked the FindAir app before answering in Mobistudy, most
-  likely those who connected their inhaler every day. The dataset doesn't show who did, so it is a limitation.
+  likely those who connected their inhaler every day. No sync times were kept, so we can't tell who did. It is a limitation.
 - **Insomnia: one group could, the other could not. We keep both**, because the trial's authors found no meaningful difference
   between them in the average gap between diary and Fitbit. That is evidence for insomnia only. We will also compare the two
   groups day by day.
