@@ -258,3 +258,56 @@ def test_difference_between_groups_matches_the_published_examples(k1, n1, k0, n0
 def test_difference_is_blank_when_a_group_has_nobody_to_assess():
     table = pd.DataFrame({"group": ["control", "feedback"], "assessable": [0, 5], "concordant": [0, 3]})
     assert compare_groups(table, "control")[["difference", "low", "high"]].isna().all(axis=None)
+
+
+def write_uses_study(folder, n_people=6, days=90, seed=2):
+    """People type how many times they used the inhaler; a use is one or two puffs, 45-64 s apart. Even-numbered people are exact."""
+    g = np.random.default_rng(seed)
+    q, dev = [], []
+    for p in range(n_people):
+        for d in range(1, days + 1):
+            uses = int(g.poisson(1.5))
+            for start in g.choice(np.arange(0, 126), uses, replace=False) * 600:          # at least 10 minutes apart, before 21:00
+                for s in [start, start + 45 + int(g.integers(20))][:1 + (g.random() < 0.65)]:
+                    dev.append((p, d, f"{s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}", "salbutamol"))
+            q.append((p, d, "22:00:00", uses if p % 2 == 0 else int(g.poisson(1.5))))
+    pd.DataFrame(q, columns=["id", "day", "time", "times_used"]).to_csv(folder / "diary.csv", index=False)
+    pd.DataFrame(dev, columns=["id", "day", "time", "drug"]).sample(frac=1, random_state=1).to_csv(folder / "sensor.csv", index=False)
+    return DatasetSettings(
+        name="made-up uses", kind="events", description="", unit="uses", typed_counts=True, use_gap_seconds=120,
+        report=Columns("diary.csv", "id", day="day", time="time", value="times_used"),
+        device=Columns("sensor.csv", "id", day="day", time="time", name="drug"))
+
+
+def test_puffs_become_uses_and_typed_numbers_stay_numbers(tmp_path):
+    s = write_uses_study(tmp_path)
+    ds, puffs = load_dataset(s, tmp_path), load_dataset(replace(s, use_gap_seconds=None), tmp_path)
+    # uses recovered from the puffs equal what exact people typed
+    typed = ds.report[ds.report.user_key == 2].set_index("date")["daily_relief_inhaler"]
+    used = ds.device[ds.device.user_key == 2].groupby("date").size().reindex(typed.index, fill_value=0)
+    assert (typed == used).all() and len(puffs.device) > 1.4 * len(ds.device)
+    assert any("count as the same use" in n for n in ds.notes)
+    r, banded, every_puff = (run_dataset(d, n_perm=1000) for d in (ds, replace(ds, settings=replace(s, typed_counts=False)), puffs))
+    assert (r.n_configs == 10).all()                                     # five windows, with and without days of two zeros
+    assert (r.status[::2] == CONCORDANT).all() and (r.status[1::2] == NOT_CONCORDANT).all()
+    assert (r.n_perfect[::2] >= 2).all()                                 # the 24 hours before the answer match exactly
+    assert (r.observed_z[::2] > banded.observed_z[::2]).all()            # 1 and 2 are different answers, not one band
+    assert (every_puff.n_perfect == 0).all()
+
+
+def test_a_use_is_a_run_of_puffs_each_close_to_the_one_before(tmp_path):
+    s = write_uses_study(tmp_path, n_people=2, days=5)
+    times = ["23:59:00", "08:00:00", "08:01:30", "08:03:30", "08:05:31", "08:05:31"]
+    pd.DataFrame({"id": 1, "day": [1, 2, 2, 2, 2, 2], "time": times, "drug": "a"}).to_csv(tmp_path / "sensor.csv", index=False)
+    assert load_dataset(s, tmp_path).device["time"].tolist() == ["23:59:00", "08:00:00", "08:05:31"]
+    pd.DataFrame({"id": 1, "day": [1, 2, 2], "time": ["23:59:00", "00:00:30", "00:01:00"], "drug": ["a", "a", "b"]}).to_csv(tmp_path / "sensor.csv", index=False)
+    assert load_dataset(s, tmp_path).device["time"].tolist() == ["23:59:00", "00:01:00"]      # across midnight; another inhaler is another use
+
+
+def test_typed_counts_cannot_be_mixed_with_labels_or_nights(tmp_path):
+    with pytest.raises(DatasetError, match="either typed numbers"):
+        replace(write_uses_study(tmp_path), top_answer=12)
+    with pytest.raises(DatasetError, match="for events"):
+        replace(write_sleep_study(tmp_path), typed_counts=True)
+    s = read_settings("ipredict")
+    assert s.typed_counts and s.use_gap_seconds == 120 and not read_settings("aamos00").typed_counts

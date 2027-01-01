@@ -151,7 +151,11 @@ def categorize_columns(
     goes to the top category, i.e. whatever the step function returns for
     an unbounded count. Under ``definitions.V1`` it is range-checked like a
     count, which puts it in the 9-to-12 band.
+
+    Where answers are typed numbers (``answers_in_bands`` off) nothing is categorised.
     """
+    if not definitions.ACTIVE.answers_in_bands:
+        return df["inhaler_usage"].astype(float), df["daily_relief_inhaler"].astype(float)
     fn = build_categorize_fn(df, method, top_category_fallback=top_category_fallback)
     device = df["inhaler_usage"].apply(fn)
     report = df["daily_relief_inhaler"].apply(fn)

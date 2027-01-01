@@ -21,7 +21,7 @@ from scipy.stats import rankdata
 
 from . import definitions, engine
 from .batch import keep_perfect
-from .dataset_run import CONCORDANT, NOT_ASSESSABLE, _events_tables, _paired_tables, permutations_needed, run_dataset
+from .dataset_run import CONCORDANT, NOT_ASSESSABLE, _events_tables, _paired_tables, definitions_for, permutations_needed, run_dataset
 from .datasets import REPORT_VALUE, Dataset
 from .null_schemes import block_length_for, block_permutations
 from .summary import ALPHA, PRIMARY, permutation_p_values
@@ -128,7 +128,7 @@ def _trend_person(job: Tuple) -> Tuple[Dict, pd.DataFrame | None]:
     s, key, rep, dev, n_perm, seed = job
     world = as_world(PRIMARY_WORLD)
     row = {"user_key": key, "n_used": 0, "observed_z": np.nan, "z_no_trend": np.nan}
-    with definitions.use_definitions(replace(definitions.CURRENT, self_report_top_code=s.top_answer)):
+    with definitions.use_definitions(definitions_for(s)):
         built = _paired_tables(s, key, rep, dev, world) if s.kind == "paired" else _events_tables(key, rep, dev, world, PRIMARY)
     if built is None or built[0].n_rows == 0:
         return row, None

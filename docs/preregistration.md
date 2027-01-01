@@ -1,13 +1,13 @@
-# Frozen method: draft registration
+# Frozen method
 
-> **Status: draft, not frozen.** It becomes frozen when the code is tagged and this text is registered on OSF. The one-page background is in [one-pager.md](one-pager.md).
+> **Status: frozen at tag `v2.0.0`, 1 January 2027.** Not yet registered on OSF; the text for that is in [osf-registration.md](osf-registration.md). The one-page background is in [one-pager.md](one-pager.md).
 
 ## 1. What we already know
 
 | Data | Role | Seen? |
 |---|---|---|
 | AAMOS-00 (asthma, 15 people with enough data) | Development. Every choice below was made with its results known. | Yes |
-| iPREDICT (asthma, 108 people started, 24 weeks) | New data, method applied unchanged | No. Requested December 2026. We have read the publication, which reports that device and self-reported rescue use overlapped strongly. |
+| iPREDICT (asthma, 108 people started, 24 weeks) | New data, method applied unchanged | No. Requested December 2026. We have read the publication and its supplement. It reports that device and self-reported rescue use overlapped strongly. |
 | Insomnia wearable-feedback trial (ACTRN12619001636145, 113 randomised, about 29 diary nights each) | New data, method applied unchanged | No. Requested 28 December 2026. We have read the publication. |
 | PMData (16 healthy adults, about 5 months, open: osf.io/vx4bk) | Worked example only. It counts towards no conclusion about a condition. | Yes, run 29 December 2026: 12 of the 15 people who could be assessed were concordant. |
 
@@ -38,7 +38,7 @@ Otherwise a low score cannot be read: it could mean poor reporting, or that the 
 | Study | Person | Device | Meets it? |
 |---|---|---|---|
 | AAMOS-00 | puffs, past 24 h | puffs | Yes |
-| iPREDICT | rescue inhaler use, past 24 h | puffs | Expected. To confirm from the question wording and answer options |
+| iPREDICT | number of times a rescue inhaler was used, past 24 h, typed | puffs, grouped into uses | Yes. The app screens (Supplementary Figure 1 of the paper) show that nebuliser use is a separate question, which we do not use |
 | Insomnia | hours slept that night: the diary total that the trial's authors compared with the Fitbit, asked directly or worked out from other diary answers | hours slept that night | Yes, but the wearable estimates sleep from movement and heart rate, so part of a gap may be its error |
 | PMData | hours slept, answered daily | hours slept that night | Yes, with the same limit. People could also see their Fitbit before answering, which may raise agreement |
 | COPS (Parkinson's) | how bad tremor felt, each hour | wrist movement, turned into tremor by a formula | **No. Excluded** |
@@ -68,6 +68,7 @@ the requirement.
 | Step | Rule |
 |---|---|
 | Inhaler data | Count device puffs in five windows: last 12, 24 and 36 h, the 24 h ending 12 h before the answer, and yesterday. Each is read with the published categorisation methods, with and without days where both records are zero: 40 distinct analyses. |
+| iPREDICT | The question asks for uses, and one use is often two puffs. A puff within 2 minutes of the one before counts as the same use. Answers are typed numbers, so both records are compared as they are and not in AAMOS-00's answer ranges: 10 distinct analyses. |
 | Sleep data | One device value and one diary value per night. As for the inhaler, the device value is put into the same categories as the answer. If the diary offers fixed answers, those are the categories: 1 analysis. Otherwise (hours typed freely, or worked out) there are none, so we use half hours and whole hours: 2 analyses. No night is dropped for being long or short. |
 | No device record in a window | Zero puffs |
 | Repeated device rows | Exact repeats dropped |
@@ -95,7 +96,8 @@ These never replace the main result.
 |---|---|
 | Windows with no device record dropped instead of counted as zero | Inhaler |
 | Dates limited to the questionnaire period, the device period, or both | Inhaler |
-| Repeated device rows all kept, or puffs within 60 s merged | Inhaler |
+| Repeated device rows all kept, or puffs within 60 s merged | AAMOS-00 |
+| Every puff counted instead of uses (`--every-puff`) | iPREDICT |
 | Cut-off at 0.1, 0.25, 0.75 and 0.9 (from the scores in `people.csv`) | All |
 | Wider windows (adds the last 48 h, and the 24 h ending 24 h before the answer) | Inhaler |
 | Mean instead of median. It leaves perfect correlations out, because their Fisher Z is infinite; someone with only perfect ones gets no score. With one or two analyses it equals the median, so it says nothing new for sleep | Inhaler |
@@ -130,11 +132,12 @@ Only what is needed to read the files: file and column names, units, which senso
 to numbers, including codes that stand for a missing answer. These go in the study's settings file, are filled in from the data dictionary, and are committed before the
 test is run. Anything else is reported as a deviation, with the registered result alongside.
 
-## 8. To do before freezing
+## 8. Freezing
 
 - [x] Main score and the four AAMOS-00 users: decided 28 December 2026
 - [x] Sleep categories, and no limit on hours: decided 29 December 2026
-- [ ] Merge the open PRs, tag the commit and write the tag here: `__________`
+- [x] iPREDICT uses and typed numbers, and which insomnia diary total: decided 1 January 2027, before any of the data arrived
+- [x] Code tagged `v2.0.0`
 - [ ] Register on OSF and write the link here: `__________`
 
 ## 9. Run

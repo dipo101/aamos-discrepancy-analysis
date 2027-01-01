@@ -18,6 +18,9 @@ refactor to the verbatim v1 code with ``use_definitions(V1)``):
   merging two distinct answers. Affects 4 answers (patients 113 and 473).
   It also makes the upper-bound hybrid its own Spearman class (80
   effective configurations instead of 60; see :mod:`aamos_concordance.configs`).
+
+``answers_in_bands`` is not a correction but a fact about the study. AAMOS-00 asked for a range of puffs, so both records
+go into those ranges. Where people type a number there are no ranges, and both records stay as they are.
 """
 
 from __future__ import annotations
@@ -31,6 +34,7 @@ from typing import Iterator, Optional
 class Definitions:
     closed_chunk_end: bool = True
     self_report_top_code: Optional[float] = 12
+    answers_in_bands: bool = True
 
 
 CURRENT = Definitions()
