@@ -39,7 +39,7 @@ Otherwise a low score cannot be read: it could mean poor reporting, or that the 
 |---|---|---|---|
 | AAMOS-00 | puffs, past 24 h | puffs | Yes |
 | iPREDICT | rescue inhaler use, past 24 h | puffs | Expected. To confirm from the question wording and answer options |
-| Insomnia | hours slept that night | hours slept that night | Yes, but the wearable estimates sleep from movement and heart rate, so part of a gap may be its error |
+| Insomnia | hours slept that night: the diary total that the trial's authors compared with the Fitbit, asked directly or worked out from other diary answers | hours slept that night | Yes, but the wearable estimates sleep from movement and heart rate, so part of a gap may be its error |
 | PMData | hours slept, answered daily | hours slept that night | Yes, with the same limit. People could also see their Fitbit before answering, which may raise agreement |
 | COPS (Parkinson's) | how bad tremor felt, each hour | wrist movement, turned into tremor by a formula | **No. Excluded** |
 
@@ -68,7 +68,7 @@ the requirement.
 | Step | Rule |
 |---|---|
 | Inhaler data | Count device puffs in five windows: last 12, 24 and 36 h, the 24 h ending 12 h before the answer, and yesterday. Each is read with the published categorisation methods, with and without days where both records are zero: 40 distinct analyses. |
-| Sleep data | One device value and one diary value per night. As for the inhaler, the device value is put into the same categories as the answer. If the diary offers fixed answers, those are the categories: 1 analysis. If hours are typed freely there are none, so we use half hours and whole hours: 2 analyses. No night is dropped for being long or short. |
+| Sleep data | One device value and one diary value per night. As for the inhaler, the device value is put into the same categories as the answer. If the diary offers fixed answers, those are the categories: 1 analysis. Otherwise (hours typed freely, or worked out) there are none, so we use half hours and whole hours: 2 analyses. No night is dropped for being long or short. |
 | No device record in a window | Zero puffs |
 | Repeated device rows | Exact repeats dropped |
 | Score | Spearman correlation per analysis, turned into Fisher Z. A person's score is the **median**. A perfect correlation counts as the highest value (Z of 0.999). At least 3 answers per analysis. |
@@ -83,7 +83,7 @@ For each study and group: people included, assessable and concordant, and the sh
 with an exact 95 % confidence interval.
 
 **Insomnia only: does seeing the device raise agreement?** One arm could see its Fitbit sleep every day and the other could
-not. We report the difference between the arms in the share concordant, with a 95 % confidence interval (Newcombe). The trial's authors
+not. We report the difference between the arms in the share concordant, with a 95 % confidence interval (Newcombe; `run_dataset.py` writes it to `comparison.csv`). The trial's authors
 found no meaningful difference in the average gap between diary and Fitbit, which is a different measure from following it
 day by day. An interval that includes zero would not prove that seeing the device has no effect.
 

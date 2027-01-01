@@ -30,7 +30,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
-from scipy.stats import beta
+from scipy.stats import beta, norm
 
 from . import definitions, engine
 from .batch import keep_perfect, null_from_per_config
@@ -162,4 +162,29 @@ def describe(result: pd.DataFrame) -> pd.DataFrame:
                      "share_low": (beta.ppf(0.025, k, n - k + 1) if k else 0.0) if n else np.nan,
                      "share_high": (beta.ppf(0.975, k + 1, n - k) if k < n else 1.0) if n else np.nan,
                      "median_answers": float(g.n_used.median())})
+    return pd.DataFrame(rows)
+
+
+def _wilson(k: int, n: int) -> Tuple[float, float]:
+    z2 = norm.ppf(0.975) ** 2
+    middle, half = k + z2 / 2, np.sqrt(z2 * (k * (n - k) / n + z2 / 4))
+    return (middle - half) / (n + z2), (middle + half) / (n + z2)
+
+
+def compare_groups(summary: pd.DataFrame, primary: str) -> pd.DataFrame:
+    """Each other group against the primary one: difference in the share concordant, with Newcombe's 95 % interval.
+
+    Newcombe (1998, method 10) joins the two Wilson intervals, so it holds for small groups and shares near 0 or 1.
+    Takes the table from :func:`describe`.
+    """
+    s = summary.set_index("group")
+    rows = []
+    for group in s.index.drop(primary):
+        (k1, n1), (k0, n0) = ((int(s.concordant[g]), int(s.assessable[g])) for g in (group, primary))
+        row = {"group": group, "compared_with": primary, "difference": np.nan, "low": np.nan, "high": np.nan}
+        if n1 and n0:
+            p1, p0, (l1, u1), (l0, u0) = k1 / n1, k0 / n0, _wilson(k1, n1), _wilson(k0, n0)
+            d = p1 - p0
+            row |= {"difference": d, "low": d - np.hypot(p1 - l1, u0 - p0), "high": d + np.hypot(u1 - p1, p0 - l0)}
+        rows.append(row)
     return pd.DataFrame(rows)
