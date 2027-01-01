@@ -1,0 +1,98 @@
+# Frozen method: draft registration
+
+> **Status: draft, not frozen.** It becomes frozen when both authors agree, the code is tagged and this text is
+> registered on OSF. The one-page background is in [one-pager.md](one-pager.md).
+
+## 1. What we already know
+
+| Data | Role | Seen? |
+|---|---|---|
+| AAMOS-00 (asthma, 15 people with enough data) | Development. Every choice below was made with its results known. | Yes |
+| iPREDICT (asthma, 108 people started, 24 weeks) | Validation | No. Requested December 2026. We have read the publication, which reports that device and self-reported rescue use overlapped strongly. |
+| Insomnia wearable-feedback trial (ACTRN12619001636145, 113 randomised, about 29 diary nights each) | Validation | No. Requested 28 December 2026. We have read the publication. |
+
+## 2. Question and requirement
+
+For how many people does the self-report follow the device record, day by day, when both measure the same quantity?
+
+We make no prediction about the share. There is no pass mark: a low share is a finding about the study, not a failure of
+the method.
+
+**Requirement: the person and the device must measure the same quantity, over the same period, in the same unit.**
+Otherwise a low score cannot be read: it could mean poor reporting, or that the two were never measuring the same thing.
+
+| Study | Person | Device | Meets it? |
+|---|---|---|---|
+| AAMOS-00 | puffs, past 24 h | puffs | Yes |
+| iPREDICT | rescue inhaler use, past 24 h | puffs | Expected. To confirm from the question wording and answer options |
+| Insomnia | hours slept that night | hours slept that night | Yes, but the wearable estimates sleep from movement and heart rate, so part of a gap may be its error |
+| COPS (Parkinson's) | how bad tremor felt, each hour | wrist movement, turned into tremor by a formula | **No. Excluded** |
+
+We ran COPS (doi:10.17605/OSF.IO/5XVWN) before excluding it: 1 of the 40 people who could be assessed was concordant.
+The mismatch was noted in these documents before that run. It is the reason for the exclusion, and the example behind
+the requirement.
+
+## 3. Who is included
+
+- Everyone with both records. Nobody is removed for their results.
+- iPREDICT: reliever sensors only. The maintenance inhaler has its own sensor.
+- Insomnia: the **control arm** is the primary analysis, because its Fitbit sleep was hidden from participants. The
+  other arm is analysed separately.
+
+## 4. The method
+
+| Step | Rule |
+|---|---|
+| Inhaler data | Count device puffs in five windows: last 12, 24 and 36 h, the 24 h ending 12 h before the answer, and yesterday. Each is read with the published categorisation methods, with and without days where both records are zero: 40 distinct analyses. |
+| Sleep data | One device value and one diary value per night, read as recorded, to the half hour and to the hour: 3 analyses. Values outside 0–16 h count as missing *(provisional)*. |
+| No device record in a window | Zero puffs |
+| Repeated device rows | Exact repeats dropped |
+| Score | Spearman correlation per analysis, turned into Fisher Z. A person's score is the **median**. A perfect correlation counts as the highest value (Z of 0.999). At least 3 answers per analysis. |
+| Test | Two-tailed permutation test centred on the null's own mean. Blocks of consecutive answers are shuffled: 7 answers for records of 56 or more, otherwise 4. 10,000 permutations, or 100 per person if that is more. Seed 42. |
+| Correction | Bonferroni over the people with a score in the same group |
+| **Concordant** | Score ≥ 0.5 **and** corrected p < 0.05 |
+| **Not assessable** | So few answers, or so little variation, that no result could reach corrected p < 0.05. Reported separately and never counted as discordant. |
+
+## 5. What we report
+
+For each study and group: people included, assessable and concordant, and the share concordant among those assessable
+with an exact 95 % confidence interval.
+
+## 6. Sensitivity checks
+
+These never replace the main result.
+
+| Check | Studies |
+|---|---|
+| Windows with no device record dropped instead of counted as zero | Inhaler |
+| Dates limited to the questionnaire period, the device period, or both | Inhaler |
+| Repeated device rows all kept, or puffs within 60 s merged | Inhaler |
+| Cut-off at 0.1, 0.25, 0.75 and 0.9 (from the scores in `people.csv`) | All |
+| Wider windows (adds the last 48 h, and the 24 h ending 24 h before the answer) | Inhaler *(to add to the code)* |
+| Mean instead of median | All *(to add to the code)* |
+
+We do **not** plan to fill in missing device data with random draws. In a made-up study with complete device data it
+found only 24 of 50 accurate people, against 50 of 50 without it.
+
+## 7. What may still change once data arrive
+
+Only what is needed to read the files: file and column names, units, which sensor is which, and how answer labels map
+to numbers. These go in the study's settings file, are filled in from the data dictionary, and are committed before the
+test is run. Anything else is reported as a deviation, with the registered result alongside.
+
+## 8. To do before freezing
+
+- [ ] Both authors agree the main score and the four AAMOS-00 users
+- [ ] Agree the sleep range and rounding (section 4)
+- [ ] Add the two missing checks to `scripts/run_dataset.py` (section 6)
+- [ ] Merge PRs #31 to #35, tag the commit and write the tag here: `__________`
+- [ ] Register on OSF and write the link here: `__________`
+
+## 9. Run
+
+```bash
+python scripts/run_dataset.py ipredict --check       # reads the files and lists problems; tests nothing
+python scripts/run_dataset.py ipredict --workers 6
+```
+
+A made-up study of 100 people takes under a minute on a laptop.
